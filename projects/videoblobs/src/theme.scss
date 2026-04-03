@@ -1,0 +1,179 @@
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 800;
+  src: url('./assets/fonts/montserrat-v12-latin-800.eot');
+  src: local('Montserrat ExtraBold'), local('Montserrat-ExtraBold'),
+    url('./assets/fonts/montserrat-v12-latin-800.eot?#iefix') format('embedded-opentype'),
+    url('./assets/fonts/montserrat-v12-latin-800.woff2') format('woff2'),
+    url('./assets/fonts/montserrat-v12-latin-800.woff') format('woff'),
+    url('./assets/fonts/montserrat-v12-latin-800.ttf') format('truetype'),
+    url('./assets/fonts/montserrat-v12-latin-800.svg#Montserrat') format('svg');
+}
+
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 400;
+  src: url('./assets/fonts/open-sans-v15-latin-regular.eot');
+  src: local('Open Sans Regular'), local('OpenSans-Regular'),
+    url('./assets/fonts/open-sans-v15-latin-regular.eot?#iefix') format('embedded-opentype'),
+    url('./assets/fonts/open-sans-v15-latin-regular.woff2') format('woff2'),
+    url('./assets/fonts/open-sans-v15-latin-regular.woff') format('woff'),
+    url('./assets/fonts/open-sans-v15-latin-regular.ttf') format('truetype'),
+    url('./assets/fonts/open-sans-v15-latin-regular.svg#OpenSans') format('svg');
+}
+
+
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 700;
+  src: url('./assets/fonts/open-sans-v15-latin-700.eot');
+  src: local('Open Sans Bold'), local('OpenSans-Bold'),
+    url('./assets/fonts/open-sans-v15-latin-700.eot?#iefix') format('embedded-opentype'),
+    url('./assets/fonts/open-sans-v15-latin-700.woff2') format('woff2'),
+    url('./assets/fonts/open-sans-v15-latin-700.woff') format('woff'),
+    url('./assets/fonts/open-sans-v15-latin-700.ttf') format('truetype'),
+    url('./assets/fonts/open-sans-v15-latin-700.svg#OpenSans') format('svg');
+}
+
+:root {
+  
+  /** primary **/
+  --ion-color-primary: #263238;
+  --ion-color-primary-rgb: 38, 50, 56;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #020E14;
+  --ion-color-primary-tint: #4A565C;
+  --ion-color-primary-hover: #0D191F;
+  --ion-color-primary-active: #000005;
+
+  /** secondary **/
+  --ion-color-secondary: #0D47A1;
+  --ion-color-secondary-rgb: 13, 71, 161;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #00237D;
+  --ion-color-secondary-tint: #316BC5;
+
+  /** tertiary **/
+  --ion-color-tertiary: #009ce6;
+  --ion-color-tertiary-rgb: 0, 156, 230;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #0078C2;
+  --ion-color-tertiary-tint: #24C0FF;
+
+  /** success **/
+  --ion-color-success: #10dc60;
+  --ion-color-success-rgb: 16, 220, 96;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #0ec254;
+  --ion-color-success-tint: #28e070;
+
+  /** warning **/
+  --ion-color-warning: #ffce00;
+  --ion-color-warning-rgb: 255, 206, 0;
+  --ion-color-warning-contrast: #ffffff;
+  --ion-color-warning-contrast-rgb: 255, 255, 255;
+  --ion-color-warning-shade: #e0b500;
+  --ion-color-warning-tint: #ffd31a;
+
+  /** danger **/
+  --ion-color-danger: #f04141;
+  --ion-color-danger-rgb: 245, 61, 61;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #d33939;
+  --ion-color-danger-tint: #f25454;
+
+  /** dark **/
+  --ion-color-dark: #1F1F1F;
+  --ion-color-dark-rgb: 31, 31, 31;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #000000;
+  --ion-color-dark-tint: #676767;
+  --ion-color-dark-hover: #1A1A1A;
+  --ion-color-dark-active: #111111;
+
+  /** medium **/
+  --ion-color-medium: #989aa2;
+  --ion-color-medium-rgb: 152, 154, 162;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #86888f;
+  --ion-color-medium-tint: #a2a4ab;
+
+  /** light **/
+  --ion-color-light: #f4f5f6;
+  --ion-color-light-rgb: 244, 245, 246;
+  --ion-color-light-contrast: #000000;
+  --ion-color-light-contrast-rgb: 0, 0, 0;
+  --ion-color-light-shade-light: #E5E6E7;
+  --ion-color-light-shade: #D0D1D2;
+  --ion-color-light-tint: #ffffff;
+  --ion-color-light-hover: #EAEBEC;
+  --ion-color-light-active: #E0E1E2;
+
+  --ion-font-family: 'Open Sans', -apple-system, sans-serif;
+  --ion-title-font-family: 'Montserrat', -apple-system, sans-serif;
+  --ion-background-color: #ffffff;
+  --ion-background-rgb: 255, 255, 255;
+  --ion-text-color: #141414;
+  --ion-text-color: 20, 20, 20;
+  --ion-backdrop-color: var(--ion-color-dark);
+  --ion-overlay-background-color: var(--ion-color-dark);
+  --ion-border-color: var(--ion-color-tertiary);
+  --ion-box-shadow-color: var(--ion-color-tertiary);
+  --ion-tab-bar-background: var(--ion-color-primary);
+  --ion-tab-bar-background-focused: var(--ion-color-light);
+  --ion-tab-bar-border-color: var(--ion-color-tertiary);
+  --ion-tab-bar-color: var(--ion-color-light);
+  --ion-tab-bar-color-activated: var(--ion-color-tertiary);
+  --ion-toolbar-background: var(--ion-color-primary);
+  --ion-toolbar-border-color: var(--ion-color-tertiary);
+  --ion-toolbar-color: var(--ion-color-light);
+  --ion-toolbar-color-activated: var(--ion-color-light);
+  --ion-toolbar-color-unchecked: var(--ion-color-light-shade);
+  --ion-toolbar-color-checked: var(--ion-color-tint);
+  --ion-item-background: var(--ion-color-light);
+  --ion-item-background-activated: var(--ion-color-light-shade);
+  --ion-item-border-color: var(--ion-color-tertiary);
+  --ion-placeholder-color: var(--ion-color-tertiary-tint);
+
+  --tile-size: 100%;
+  @media (min-width: 400px) {
+      --tile-size: 50%;
+  }
+
+  @media (min-width: 720px) {
+      --tile-size: 33.3333%
+  }
+
+  @media (min-width: 960px) {
+      --tile-size: 25%;
+  }
+
+  @media (min-width: 1200px) {
+      --tile-size: 25%;
+  }
+
+  @media (min-width: 1440px) {
+      --tile-size: 20%;
+  }
+
+  @media (min-width: 1680px) {
+      --tile-size: 16.6667%;
+  }
+
+  @media (min-width: 1920px) {
+      --tile-size: 14.2857%;
+  }
+
+  --zig-zag-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 120 120'%3E%3Cpolygon fill='%23009ce6' points='120 120 60 120 90 90 120 60 120 0 120 0 60 60 0 0 0 60 30 90 60 120 120 120 '/%3E%3C/svg%3E");
+  --triangle-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='453' height='377.5' viewBox='0 0 1080 900'%3E%3Cg fill-opacity='0.06'%3E%3Cpolygon fill='%23444' points='90 150 0 300 180 300'/%3E%3Cpolygon points='90 150 180 0 0 0'/%3E%3Cpolygon fill='%23AAA' points='270 150 360 0 180 0'/%3E%3Cpolygon fill='%23DDD' points='450 150 360 300 540 300'/%3E%3Cpolygon fill='%23999' points='450 150 540 0 360 0'/%3E%3Cpolygon points='630 150 540 300 720 300'/%3E%3Cpolygon fill='%23DDD' points='630 150 720 0 540 0'/%3E%3Cpolygon fill='%23444' points='810 150 720 300 900 300'/%3E%3Cpolygon fill='%23FFF' points='810 150 900 0 720 0'/%3E%3Cpolygon fill='%23DDD' points='990 150 900 300 1080 300'/%3E%3Cpolygon fill='%23444' points='990 150 1080 0 900 0'/%3E%3Cpolygon fill='%23DDD' points='90 450 0 600 180 600'/%3E%3Cpolygon points='90 450 180 300 0 300'/%3E%3Cpolygon fill='%23666' points='270 450 180 600 360 600'/%3E%3Cpolygon fill='%23AAA' points='270 450 360 300 180 300'/%3E%3Cpolygon fill='%23DDD' points='450 450 360 600 540 600'/%3E%3Cpolygon fill='%23999' points='450 450 540 300 360 300'/%3E%3Cpolygon fill='%23999' points='630 450 540 600 720 600'/%3E%3Cpolygon fill='%23FFF' points='630 450 720 300 540 300'/%3E%3Cpolygon points='810 450 720 600 900 600'/%3E%3Cpolygon fill='%23DDD' points='810 450 900 300 720 300'/%3E%3Cpolygon fill='%23AAA' points='990 450 900 600 1080 600'/%3E%3Cpolygon fill='%23444' points='990 450 1080 300 900 300'/%3E%3Cpolygon fill='%23222' points='90 750 0 900 180 900'/%3E%3Cpolygon points='270 750 180 900 360 900'/%3E%3Cpolygon fill='%23DDD' points='270 750 360 600 180 600'/%3E%3Cpolygon points='450 750 540 600 360 600'/%3E%3Cpolygon points='630 750 540 900 720 900'/%3E%3Cpolygon fill='%23444' points='630 750 720 600 540 600'/%3E%3Cpolygon fill='%23AAA' points='810 750 720 900 900 900'/%3E%3Cpolygon fill='%23666' points='810 750 900 600 720 600'/%3E%3Cpolygon fill='%23999' points='990 750 900 900 1080 900'/%3E%3Cpolygon fill='%23999' points='180 0 90 150 270 150'/%3E%3Cpolygon fill='%23444' points='360 0 270 150 450 150'/%3E%3Cpolygon fill='%23FFF' points='540 0 450 150 630 150'/%3E%3Cpolygon points='900 0 810 150 990 150'/%3E%3Cpolygon fill='%23222' points='0 300 -90 450 90 450'/%3E%3Cpolygon fill='%23FFF' points='0 300 90 150 -90 150'/%3E%3Cpolygon fill='%23FFF' points='180 300 90 450 270 450'/%3E%3Cpolygon fill='%23666' points='180 300 270 150 90 150'/%3E%3Cpolygon fill='%23222' points='360 300 270 450 450 450'/%3E%3Cpolygon fill='%23FFF' points='360 300 450 150 270 150'/%3E%3Cpolygon fill='%23444' points='540 300 450 450 630 450'/%3E%3Cpolygon fill='%23222' points='540 300 630 150 450 150'/%3E%3Cpolygon fill='%23AAA' points='720 300 630 450 810 450'/%3E%3Cpolygon fill='%23666' points='720 300 810 150 630 150'/%3E%3Cpolygon fill='%23FFF' points='900 300 810 450 990 450'/%3E%3Cpolygon fill='%23999' points='900 300 990 150 810 150'/%3E%3Cpolygon points='0 600 -90 750 90 750'/%3E%3Cpolygon fill='%23666' points='0 600 90 450 -90 450'/%3E%3Cpolygon fill='%23AAA' points='180 600 90 750 270 750'/%3E%3Cpolygon fill='%23444' points='180 600 270 450 90 450'/%3E%3Cpolygon fill='%23444' points='360 600 270 750 450 750'/%3E%3Cpolygon fill='%23999' points='360 600 450 450 270 450'/%3E%3Cpolygon fill='%23666' points='540 600 630 450 450 450'/%3E%3Cpolygon fill='%23222' points='720 600 630 750 810 750'/%3E%3Cpolygon fill='%23FFF' points='900 600 810 750 990 750'/%3E%3Cpolygon fill='%23222' points='900 600 990 450 810 450'/%3E%3Cpolygon fill='%23DDD' points='0 900 90 750 -90 750'/%3E%3Cpolygon fill='%23444' points='180 900 270 750 90 750'/%3E%3Cpolygon fill='%23FFF' points='360 900 450 750 270 750'/%3E%3Cpolygon fill='%23AAA' points='540 900 630 750 450 750'/%3E%3Cpolygon fill='%23FFF' points='720 900 810 750 630 750'/%3E%3Cpolygon fill='%23222' points='900 900 990 750 810 750'/%3E%3Cpolygon fill='%23222' points='1080 300 990 450 1170 450'/%3E%3Cpolygon fill='%23FFF' points='1080 300 1170 150 990 150'/%3E%3Cpolygon points='1080 600 990 750 1170 750'/%3E%3Cpolygon fill='%23666' points='1080 600 1170 450 990 450'/%3E%3Cpolygon fill='%23DDD' points='1080 900 1170 750 990 750'/%3E%3C/g%3E%3C/svg%3E");
+}

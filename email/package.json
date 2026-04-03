@@ -1,0 +1,19 @@
+{
+  "name": "email-generator",
+  "version": "1.0.0",
+  "description": "",
+  "main": "generate.js",
+  "scripts": {
+    "build": "tsc && rm -rf dist && mkdir dist && node generate.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "handlebars": "^4.1.2",
+    "mjml": "^4.4.0-beta.1"
+  },
+  "dependencies": {
+    "hbs": "^4.0.4"
+  }
+}

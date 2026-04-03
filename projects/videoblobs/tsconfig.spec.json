@@ -1,0 +1,27 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../../out-tsc/spec",
+    "types": [
+      "jasmine",
+      "node"
+    ],
+    "paths": {
+      "@base/*": ["../shared/app/*"],
+      "@categories": ["./src/app/constants/categories.constant"],
+      "@environment": ["./src/environments/environment"],
+      "@memezone/*": ["projects/memezone/src/app/*"],
+      "@musicblobs/*": ["projects/musicblobs/src/app/*"],
+      "@thebestsites/*": ["projects/thebestsites/src/app/*"],
+      "@videoblobs/*": ["./src/app/*"]
+    }
+  },
+  "files": [
+    "src/test.ts",
+    "src/polyfills.ts"
+  ],
+  "include": [
+    "**/*.spec.ts",
+    "**/*.d.ts"
+  ]
+}

@@ -1,0 +1,48 @@
+<ion-content>
+  <app-ad-takeover></app-ad-takeover>
+  <div *ngIf="media && !media.offline; else waiting" class="video-page animated fadeIn faster">
+    <app-video-player #videoPlayer [media]="media" [style.height]="videoPlayerMaxHeight"></app-video-player>
+    <ion-row class="border-top">
+      <ion-col>
+        <h1 class="title-border">{{ media.title }}</h1>
+      </ion-col>
+    </ion-row>
+    <ion-row class="margin-bottom-mobile">
+      <ion-col class="stats-col">
+        <app-video-stats class="mobile-center video-page" [media]="media" [videoPage]="true"></app-video-stats>
+      </ion-col>
+      <ion-col class="buttons-col">
+        <app-video-buttons [media]="media"></app-video-buttons>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col class="meta-description-comments">
+        <ion-card class="ion-no-margin ion-margin-bottom">
+          <ion-card-header>
+            <ion-card-title class="card-title">{{ 'Meta.Meta' | translate }}</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <app-video-meta [media]="media"></app-video-meta>
+          </ion-card-content>
+        </ion-card>
+        <ion-card class="ion-no-margin ion-margin-bottom description">
+          <ion-card-header>
+            <ion-card-title class="card-title">{{ 'Description' | translate }}</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <app-video-description [media]="media"></app-video-description>
+          </ion-card-content>
+        </ion-card>
+        <app-comment-card class="video-page" *ngIf="media.id" [conversationId]="media.id"></app-comment-card>
+        <app-ad class="layer-ad after-comments-ad" type="layer" style="width: 100%;"></app-ad>
+      </ion-col>
+      <ion-col class="ad-col" *ngIf="showSideAd">
+        <app-ad class="sticky" [type]="sidebarAdType"></app-ad>
+      </ion-col>
+    </ion-row>
+  </div>
+</ion-content>
+
+<ng-template #waiting>
+  <app-waiting-animation></app-waiting-animation>
+</ng-template>

@@ -1,0 +1,1 @@
+../../../../shared/app/models/short-link.model.ts

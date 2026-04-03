@@ -1,0 +1,97 @@
+:host {
+  --home-slide-0: url('/assets/images/scenes/welcome-scene-xxxl-0.min.png');
+  --home-slide-1: url('/assets/images/scenes/welcome-scene-xxxl-1.min.png');
+  --home-slide-2: url('/assets/images/scenes/welcome-scene-xxxl-2.min.png');
+
+  @media (max-width: 2525px) {
+    --home-slide-0: url('/assets/images/scenes/welcome-scene-xxl-0.min.png');
+    --home-slide-1: url('/assets/images/scenes/welcome-scene-xxl-1.min.png');
+    --home-slide-2: url('/assets/images/scenes/welcome-scene-xxl-2.min.png');
+  }
+
+  @media (max-width: 2000px) {
+    --home-slide-0: url('/assets/images/scenes/welcome-scene-xl-0.min.png');
+    --home-slide-1: url('/assets/images/scenes/welcome-scene-xl-1.min.png');
+    --home-slide-2: url('/assets/images/scenes/welcome-scene-xl-2.min.png');
+  }
+
+  @media (max-width: 1609px) {
+    --home-slide-0: url('/assets/images/scenes/welcome-scene-lg-0.min.png');
+    --home-slide-1: url('/assets/images/scenes/welcome-scene-lg-1.min.png');
+    --home-slide-2: url('/assets/images/scenes/welcome-scene-lg-2.min.png');
+  }
+
+  @media (max-width: 1260px) {
+    --home-slide-0: url('/assets/images/scenes/welcome-scene-md-0.min.png');
+    --home-slide-1: url('/assets/images/scenes/welcome-scene-md-1.min.png');
+    --home-slide-2: url('/assets/images/scenes/welcome-scene-md-2.min.png');
+  }
+
+  @media (max-width: 890px) {
+    --home-slide-0: url('/assets/images/scenes/welcome-scene-sm-0.min.png');
+    --home-slide-1: url('/assets/images/scenes/welcome-scene-sm-1.min.png');
+    --home-slide-2: url('/assets/images/scenes/welcome-scene-sm-2.min.png');
+  }
+
+  @media (max-width: 690px) {
+    --home-slide-0: url('/assets/images/scenes/welcome-scene-xs-0.min.png');
+    --home-slide-1: url('/assets/images/scenes/welcome-scene-xs-1.min.png');
+    --home-slide-2: url('/assets/images/scenes/welcome-scene-xs-2.min.png');
+  }
+
+  @media (max-width: 469px) {
+    --home-slide-0: url('/assets/images/scenes/welcome-scene-xxs-0.min.png');
+    --home-slide-1: url('/assets/images/scenes/welcome-scene-xxs-1.min.png');
+    --home-slide-2: url('/assets/images/scenes/welcome-scene-xxs-2.min.png');
+  }
+}
+
+body.webp {
+  :host {
+    --home-slide-0: url('/assets/images/scenes/welcome-scene-xxxl-0.min.webp');
+    --home-slide-1: url('/assets/images/scenes/welcome-scene-xxxl-1.min.webp');
+    --home-slide-2: url('/assets/images/scenes/welcome-scene-xxxl-2.min.webp');
+
+    @media (max-width: 2525px) {
+      --home-slide-0: url('/assets/images/scenes/welcome-scene-xxl-0.min.webp');
+      --home-slide-1: url('/assets/images/scenes/welcome-scene-xxl-1.min.webp');
+      --home-slide-2: url('/assets/images/scenes/welcome-scene-xxl-2.min.webp');
+    }
+
+    @media (max-width: 2000px) {
+      --home-slide-0: url('/assets/images/scenes/welcome-scene-xl-0.min.webp');
+      --home-slide-1: url('/assets/images/scenes/welcome-scene-xl-1.min.webp');
+      --home-slide-2: url('/assets/images/scenes/welcome-scene-xl-2.min.webp');
+    }
+
+    @media (max-width: 1609px) {
+      --home-slide-0: url('/assets/images/scenes/welcome-scene-lg-0.min.webp');
+      --home-slide-1: url('/assets/images/scenes/welcome-scene-lg-1.min.webp');
+      --home-slide-2: url('/assets/images/scenes/welcome-scene-lg-2.min.webp');
+    }
+
+    @media (max-width: 1260px) {
+      --home-slide-0: url('/assets/images/scenes/welcome-scene-md-0.min.webp');
+      --home-slide-1: url('/assets/images/scenes/welcome-scene-md-1.min.webp');
+      --home-slide-2: url('/assets/images/scenes/welcome-scene-md-2.min.webp');
+    }
+
+    @media (max-width: 890px) {
+      --home-slide-0: url('/assets/images/scenes/welcome-scene-sm-0.min.webp');
+      --home-slide-1: url('/assets/images/scenes/welcome-scene-sm-1.min.webp');
+      --home-slide-2: url('/assets/images/scenes/welcome-scene-sm-2.min.webp');
+    }
+
+    @media (max-width: 690px) {
+      --home-slide-0: url('/assets/images/scenes/welcome-scene-xs-0.min.webp');
+      --home-slide-1: url('/assets/images/scenes/welcome-scene-xs-1.min.webp');
+      --home-slide-2: url('/assets/images/scenes/welcome-scene-xs-2.min.webp');
+    }
+
+    @media (max-width: 469px) {
+      --home-slide-0: url('/assets/images/scenes/welcome-scene-xxs-0.min.webp');
+      --home-slide-1: url('/assets/images/scenes/welcome-scene-xxs-1.min.webp');
+      --home-slide-2: url('/assets/images/scenes/welcome-scene-xxs-2.min.webp');
+    }
+  }
+}

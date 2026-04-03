@@ -1,0 +1,12 @@
+<ion-content class="history-page page-content" appMiniPlayer scrollEvents="true" (ionScroll)="ionScroll($event)">
+  <app-unavailable-animation *ngIf="showUnavailableAnimation" [title]="noResultsTitle | translate"
+    [description]="noResultsDesc | translate"></app-unavailable-animation>
+  <app-waiting-animation *ngIf="showWaitingAnimation" class="animated fastest" [class.fadeOut]="hasData">
+  </app-waiting-animation>
+  <app-video-listing [items]="items" (nextBatch)="nextBatch($event.e, $event.items)" [scrollTop]="scrollTop">
+    <app-page-titlebar [barTitle]="barTitle | translate:titleParams" [trackingCount]="trackingCount"
+      iconAnimation="tada" iconName="play" iconColor="success" [otherUser]="otherUser" [pageType]="pageType" [preferenceTag]="uid" [slug]="slug"
+      [loading]="titlebarLoading" [hideLeaderboard]="titlebarHideLeaderboard">
+    </app-page-titlebar>
+  </app-video-listing> <!-- TODO below should be publicUser instead of user-->
+</ion-content>

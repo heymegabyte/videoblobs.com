@@ -1,0 +1,28 @@
+:host {
+    display: block;
+    height: calc(100% - 112px);
+
+    .global-sidebar-your-pages {
+        display: block;
+        overflow: hidden;
+    }
+
+    .menu-icon {
+        width: 35px;
+        margin-left: 14px;
+        margin-right: -9px;
+        display: none;
+    }
+
+    @media (max-width: 1199px) {
+        .menu-icon {
+            display: block;
+        }
+    }
+
+    .side-bar-legal {
+        line-height: 1;
+        font-size: 14px;
+        color: var(--ion-color-light);
+    }
+}

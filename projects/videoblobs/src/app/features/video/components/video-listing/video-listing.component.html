@@ -1,0 +1,38 @@
+<ng-container *ngIf="items.length > 0; else loadingContainer">
+  <div class="toolbar-container">
+    <ng-container *ngTemplateOutlet="contentTemplate"></ng-container>
+  </div>
+  <app-ad-takeover [isList]="true" [scrollTop]="scrollTop"></app-ad-takeover>
+  <ng-container *ngIf="shadowSupport; else fallbackList">
+    <ion-virtual-scroll [items]="items" [approxItemHeight]="itemSize">
+      <ng-container *virtualItem="let item; let itemBounds = bounds;">
+        <app-video-result class="animated fadeIn fastest" [media]="item"></app-video-result>
+      </ng-container>
+    </ion-virtual-scroll>
+  </ng-container>
+  <ng-template #fallbackList>
+    <ng-container *ngFor="let item of items; let i = index;">
+      <app-video-result class="animated fadeIn fastest" [class.first-result]="i === 0" [media]="item">
+      </app-video-result>
+    </ng-container>
+  </ng-template>
+  <div *ngIf="items.length > 10" class="infinite-container">
+    <div class="infinite-scroll-block block-left"></div>
+    <div class="infinite-scroll-block block-right"></div>
+    <ion-infinite-scroll [disabled]="mediaEnd" class="styled-background" threshold="800px"
+      (ionInfinite)="getNextBatch($event, items)">
+      <ion-infinite-scroll-content loadingSpinner="bubbles" [loadingText]="'LoadingMore' | translate">
+      </ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+  </div>
+</ng-container>
+
+<ng-template #loadingContainer>
+  <div class="cdk-virtual-scroll-viewport">
+    <ng-container *ngTemplateOutlet="contentTemplate"></ng-container>
+  </div>
+</ng-template>
+
+<ng-template #contentTemplate>
+  <ng-content></ng-content>
+</ng-template>

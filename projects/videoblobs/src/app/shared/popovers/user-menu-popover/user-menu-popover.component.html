@@ -1,0 +1,85 @@
+<ion-slides #slider [options]="slideOptions">
+  <ion-slide>
+    <ion-list color="primary" class="full-width transparent-background ion-no-padding">
+      <ion-list-header color="primary" *ngIf="user.uid; else signedOut">
+        {{ 'Popovers.SignedInAs' | translate }} {{ user.displayName }}
+      </ion-list-header>
+      <ng-template #signedOut>
+        <ion-list-header color="primary">
+          {{ 'Popovers.SignedOut' | translate }}
+        </ion-list-header>
+      </ng-template>
+      <ion-item button color="light" [routerLink]="['/', 'user', username, 'favorites'] | localize" [routerLinkActive]="'active-page-link'" (click)="close()">
+        <ion-icon color="danger" slot="start" name="heart"></ion-icon>
+        <ion-label>
+          {{ 'Favorites' | translate }}
+        </ion-label>
+      </ion-item>
+      <ion-item button color="light" [routerLink]="['/', 'user', username, 'history'] | localize" [routerLinkActive]="'active-page-link'" (click)="close()">
+        <ion-icon color="success" slot="start" name="play"></ion-icon>
+        <ion-label>
+          {{ 'History' | translate }}
+        </ion-label>
+      </ion-item>
+      <ion-item button color="light" [routerLink]="['/', 'settings', 'general'] | localize" [routerLinkActive]="'active-page-link'" (click)="close()">
+        <ion-icon color="dark" slot="start" name="settings"></ion-icon>
+        <ion-label>
+          {{ 'Settings' | translate }}
+        </ion-label>
+      </ion-item>
+      <ion-item detail button color="light" (click)="nextSlide()">
+        <ion-icon color="addthis" slot="start" name="flag"></ion-icon>
+        <ion-label>
+          {{ 'Language' | translate }}
+        </ion-label>
+      </ion-item>
+      <ion-item button color="light" (click)="logout()" lines="none">
+        <ion-icon slot="start" name="log-out"></ion-icon>
+        <ion-label>
+          {{ 'Logout' | translate }}
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </ion-slide>
+  <ion-slide>
+    <ion-list color="addthis" class="full-width transparent-background ion-no-padding">
+      <ion-list-header ion-item color="addthis">
+        <ion-label>
+          <ion-icon class="popover-title-back-arrow" name="arrow-back" mode="ios" (click)="prevSlide()"></ion-icon>
+          <span class="popover-title-text">{{ 'Popovers.SelectLanguage' | translate }}</span>
+        </ion-label>
+      </ion-list-header>
+
+      <ion-item button color="light" (click)="changeLanguage('en')">
+        <ion-icon slot="start" src="/svg/md-english.svg"></ion-icon>
+        <ion-label>
+          {{ 'English' | translate }}
+        </ion-label>
+      </ion-item>
+      <ion-item button color="light" (click)="changeLanguage('es')">
+        <ion-icon slot="start" src="/svg/md-spanish.svg"></ion-icon>
+        <ion-label>
+          {{ 'Spanish' | translate }}
+        </ion-label>
+      </ion-item>
+      <ion-item button color="light" (click)="changeLanguage('fr')">
+        <ion-icon slot="start" src="/svg/md-french.svg"></ion-icon>
+        <ion-label>
+          {{ 'French' | translate }}
+        </ion-label>
+      </ion-item>
+      <ion-item button color="light" (click)="changeLanguage('ja')">
+        <ion-icon slot="start" src="/svg/md-japanese.svg"></ion-icon>
+        <ion-label>
+          {{ 'Japanese' | translate }}
+        </ion-label>
+      </ion-item>
+      <ion-item button color="light" (click)="changeLanguage('zh')" lines="none">
+        <ion-icon slot="start" src="/svg/md-chinese.svg"></ion-icon>
+        <ion-label>
+          {{ 'Chinese' | translate }}
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </ion-slide>
+</ion-slides>

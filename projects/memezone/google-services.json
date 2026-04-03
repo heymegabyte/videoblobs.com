@@ -1,0 +1,42 @@
+{
+  "project_info": {
+    "project_number": "406916999690",
+    "firebase_url": "https://video-honk.firebaseio.com",
+    "project_id": "video-honk",
+    "storage_bucket": "video-honk.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:406916999690:android:dffcd0f902d15520",
+        "android_client_info": {
+          "package_name": "com.videohonk.com"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "406916999690-vda0e3apphuai54gc8kt4eqdsp6rs25r.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "***REDACTED-SECRET***"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 1
+        },
+        "appinvite_service": {
+          "status": 1,
+          "other_platform_oauth_client": []
+        },
+        "ads_service": {
+          "status": 2
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

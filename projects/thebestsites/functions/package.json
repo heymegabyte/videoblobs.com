@@ -1,0 +1,89 @@
+{
+  "name": "megabyteserver",
+  "version": "0.0.1",
+  "description": "Backend for the Megabyte Space app family",
+  "author": "Brian Zalewski",
+  "license": "MIT",
+  "main": "dist/firebase.js",
+  "engines": {
+    "node": "8"
+  },
+  "scripts": {
+    "build": "rimraf dist && tsc -p tsconfig.build.json && cp -rf src/assets dist/assets && cp -rf src/views dist/views",
+    "config": "firebase functions:config:get > .runtimeconfig.json",
+    "deploy": "firebase deploy --only functions",
+    "logs": "firebase functions:log",
+    "serve": "npm run build && firebase server --only functions",
+    "shell": "npm run build && firebase functions:shell",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "start": "ts-node -r tsconfig-paths/register src/main.ts",
+    "start:dev": "nodemon",
+    "start:debug": "nodemon --config nodemon-debug.json",
+    "start:prod": "node dist/main.js",
+    "lint": "tslint -p tsconfig.json -c tslint.json",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:cov": "jest --coverage",
+    "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
+    "test:e2e": "jest --config ./test/jest-e2e.json"
+  },
+  "dependencies": {
+    "@nestjs/common": "^6.0.0",
+    "@nestjs/core": "^6.0.0",
+    "@nestjs/platform-express": "^6.0.5",
+    "algoliasearch": "^3.33.0",
+    "class-transformer": "^0.2.0",
+    "class-validator": "^0.9.1",
+    "coconut": "0.0.2",
+    "coconutjs": "^2.2.0",
+    "firebase-admin": "^7.2.0",
+    "firebase-functions": "^2.2.1",
+    "hbs": "^4.0.4",
+    "helmet": "^3.16.0",
+    "mailchimp-api-v3": "^1.13.0",
+    "md5": "^2.2.1",
+    "moment": "^2.24.0",
+    "nestjs-i18n": "^1.0.1",
+    "node-pinterest": "0.0.4",
+    "puppeteer": "^1.19.0",
+    "query-string": "^6.4.2",
+    "reflect-metadata": "^0.1.12",
+    "rimraf": "^2.6.2",
+    "rxjs": "^6.3.3",
+    "sharp": "^0.22.0",
+    "string-content-spinner": "^1.0.0",
+    "unique-names-generator": "^2.0.2",
+    "youtube-node": "^1.3.3",
+    "ytdl-core": "^0.29.1"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^6.0.0",
+    "@types/algoliasearch": "^3.30.12",
+    "@types/express": "^4.16.0",
+    "@types/node": "^10.12.18",
+    "@types/supertest": "^2.0.7",
+    "jest": "^23.6.0",
+    "nodemon": "^1.18.9",
+    "prettier": "^1.15.3",
+    "supertest": "^3.4.1",
+    "ts-jest": "^23.10.5",
+    "ts-node": "^7.0.1",
+    "tsconfig-paths": "^3.7.0",
+    "tslint": "5.12.1",
+    "typescript": "^3.2.4"
+  },
+  "jest": {
+    "moduleFileExtensions": [
+      "js",
+      "json",
+      "ts"
+    ],
+    "rootDir": "src",
+    "testRegex": ".spec.ts$",
+    "transform": {
+      "^.+\\.(t|j)s$": "ts-jest"
+    },
+    "coverageDirectory": "../coverage",
+    "testEnvironment": "node"
+  }
+}

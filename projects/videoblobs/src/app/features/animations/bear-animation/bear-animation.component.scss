@@ -1,0 +1,17 @@
+:host {
+    display: block;
+    max-height: 181px;
+
+    #lottie {
+        max-width: 300px;
+        display: block;
+        margin: 0 auto;
+        position: relative;
+        top: -59px;
+    }
+}
+
+:host(.peekaboo) {
+    position: absolute;
+    bottom: -67px;
+}

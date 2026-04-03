@@ -1,0 +1,38 @@
+:host {
+    position: absolute;
+    top: 90px;
+    width: 100%;
+
+    #lottie {
+        max-width: 320px;
+        display: block;
+        margin: 0 auto;
+    }
+
+    .animation-container {
+        margin: 0 auto;
+        display: none;
+    }
+
+    .animation-container.bounceInDown {
+        display: block;
+    }
+
+    h3,
+    p {
+        padding-left: 24px;
+        padding-right: 24px;
+        text-align: center;
+        position: relative;
+        max-width: 690px;
+        margin: 0 auto;
+    }
+
+    h3 {
+        margin-top: -90px;
+    }
+
+    p {
+        margin-top: 14px;
+    }
+}

@@ -1,0 +1,1 @@
+../../../../shared/app/models/media-item.model.ts

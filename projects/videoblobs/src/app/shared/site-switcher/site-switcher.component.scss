@@ -1,0 +1,79 @@
+:host {
+    --logo-max-height: 43px;
+
+    display: block;
+    height: 56px;
+    position: fixed;
+    z-index: 11;
+    left: 14px;
+    right: 0;
+    width: 224px;
+
+    img {
+        max-height: var(--logo-max-height);
+    }
+
+    .cursor-pointer {
+        cursor: pointer !important;
+    }
+
+    .site-logo {
+        padding: 8px;
+        padding-top: 6px;
+        padding-bottom: 0px;
+        transition: all 0.333s ease-in-out;
+    }
+
+    .switch-wrapper {
+        position: absolute;
+        top: 0;
+        border-radius: 5px;
+        transition: all 0.333s ease-in-out;
+        overflow: hidden;
+    }
+
+    .switch-wrapper.expanded {
+        background-color: rgba(0,0,0,0.19);
+    }
+
+    .switch-wrapper.expanded:hover {
+        background-color: rgba(0,0,0,0.30);
+    }
+
+    .site-logo:hover, .partner-site-logo:hover {
+        background-color: rgba(0,0,0,0.37);
+    }
+
+    .site-logo:active, .partner-site-logo:active {
+        background-color: rgba(0,0,0,0.59);
+    }
+
+    .partner-site {
+        border-top-color: rgba(var(--ion-color-tertiary-rgb), 0.69);
+        border-top-style: solid;
+        border-top-width: 0;
+    }
+
+    .partner-site-logo {
+        padding: 8px;
+        padding-top: 7px;
+        padding-bottom: 0;
+        transition: all 0.333s ease-in-out;
+
+        a {
+            display: block;
+        }
+    }
+}
+
+@media (max-width: 1199px) {
+    :host {
+        left: 56px;
+    }
+}
+
+@media (max-width: 639px) {
+    :host {
+        display: none;
+    }
+}

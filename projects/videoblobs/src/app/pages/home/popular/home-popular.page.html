@@ -1,0 +1,11 @@
+<ion-content class="page-content" appMiniPlayer scrollEvents="true" (ionScroll)="ionScroll($event)">
+    <app-waiting-animation *ngIf="!animationComplete" class="animated fastest" [class.fadeOut]="hasData">
+    </app-waiting-animation>
+    <app-video-listing [items]="items" (nextBatch)="nextBatch($event.e, $event.items)" [scrollTop]="scrollTop">
+        <app-page-titlebar [barTitle]="'TitleBar.AllVideos' | translate" [filterType]="'Popular' | translate"
+            [hideLeaderboard]="!hasData" iconName="trophy" [loading]="gettingBatch"
+            [notificationTitle]="'TitleBar.TopVideo' | translate" [pageType]="pageType" preferenceTag="all-videos">
+        </app-page-titlebar>
+        <!--<app-ad style="height:100px;" type="leaderboard"></app-ad>-->
+    </app-video-listing>
+</ion-content>

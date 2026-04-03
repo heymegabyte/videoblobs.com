@@ -1,0 +1,15 @@
+<div class="fadeIn-container">
+  <div id="lottie" #lottie></div>
+  <div class="message" [class.no-animation]="!shadowSupport">
+    <ng-container *ngIf="online; else offlineMessage">
+      <h6 *ngIf="loadTime < 5">{{ 'Waiting.StepOne' | translate }}</h6>
+      <h6 *ngIf="loadTime > 4 && loadTime < 10">{{ 'Waiting.StepTwo' | translate }}</h6>
+      <h6 *ngIf="loadTime > 9 && loadTime < 15">{{ 'Waiting.StepThree' | translate }}</h6>
+      <h6 *ngIf="loadTime > 14 && loadTime < 20">{{ 'Waiting.StepFour' | translate }}</h6>
+      <h6 *ngIf="loadTime > 19">{{ 'Waiting.StepFive' | translate }}</h6>
+    </ng-container>
+    <ng-template #offlineMessage>
+      <h6>{{ 'Waiting.Offline' | translate }}</h6>
+    </ng-template>
+  </div>
+</div>

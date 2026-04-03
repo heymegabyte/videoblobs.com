@@ -1,0 +1,149 @@
+:host(.mobile-center) {
+    @media (max-width: 720px) {
+        .video-stats {
+            height: 36px;
+            padding-top: 0;
+            overflow: hidden;
+        }
+
+        .video-stats-row {
+            margin: 0 auto;
+        }
+    }
+
+    @media (max-width: 500px) {
+        .video-stats-row {
+            zoom: 0.9;
+        }
+    }
+
+    @media (max-width: 400px) {
+        .video-stats-row {
+            zoom: 0.8;
+        }
+    }
+
+    @media (max-width: 369px) {
+        .video-stats-row {
+            zoom: 0.75;
+        }
+    }
+
+    @media (max-width: 349px) {
+        .video-stats-row {
+            zoom: 0.72;
+        }
+    }
+
+    @media (max-width: 320px) {
+        .video-stats-row {
+            zoom: 0.69;
+        }
+    }
+}
+
+:host {
+    width: 100%;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+
+    .video-stats {
+        padding-top: 2px;
+        padding-bottom: 0;
+    }
+
+    .video-stats-title {
+        text-transform: uppercase;
+        color: var(--ion-color-dark);
+        font-family: var(--ion-title-font-family);
+        max-width: 140px;
+        padding-bottom: 0;
+        padding-left: 0;
+        padding-right: 0;
+        padding-top: 3px;
+    }
+
+    .video-stats-title-cell {
+        height: 20px;
+    }
+
+    .video-stat-badge {
+        padding-left: 5px;
+        margin-left: 2px;
+        margin-right: 2px;
+        display: inline;
+        position: relative;
+    }
+
+    .video-stat-icon {
+        left: 1px;
+        position: relative;
+        bottom: -1px;
+        font-size: 12.9px;
+    }
+
+    .zoomed {
+        .video-stats {
+            padding-left: 0;
+        }
+
+        .video-stats-title {
+            display: none;
+        }
+
+        .video-stat-badge {
+            font-size: 14px;
+            height: 36px;
+            padding: 11px;
+            padding-right: 10px;
+            padding-left: 33px;
+        }
+
+        .video-stat-icon {
+            font-size: 20px;
+            left: 9px;
+            top: 8px;
+            position: absolute;
+        }
+    }
+
+    @media (max-width: 850px) {
+        .video-stats-title {
+            display: none;
+        }
+
+        .video-stats {
+            padding-left: 0;
+            padding-right: 0;
+
+            .first-badge {
+                margin-left: 0;
+            }
+        }
+    }
+
+    @media (max-width: 619px) {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+
+        .video-stats-row {
+            width: 100%;
+        }
+
+        .video-stats {
+            text-align: center;
+        }
+    }
+}
+
+:host(.video-page) {
+    ion-icon {
+        top: 10px;
+    }
+
+    .video-stat-badge {
+        display: inline-block;
+    }
+}

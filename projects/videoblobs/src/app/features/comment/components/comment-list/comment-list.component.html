@@ -1,0 +1,3 @@
+<ng-container *ngFor="let comment of comments | comment:commentService.orderByValue:newCommentDataDate">
+  <app-comment-message [comment]="comment" [conversationId]="conversationId" [parentSubscribed]="parentSubscribed" [replyLevel]="replyLevel + 1"></app-comment-message>
+</ng-container>

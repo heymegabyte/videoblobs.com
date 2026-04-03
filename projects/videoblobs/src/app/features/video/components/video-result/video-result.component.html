@@ -1,0 +1,60 @@
+<div class="card-container">
+    <ion-card class="card">
+        <ion-row>
+            <ion-col class="video-col ion-no-padding">
+                <div class="video-thumbnail-container" (click)="setMedia(media)"
+                    [routerLink]="['/', 'video', media.urlTitleDecoded] | localize">
+                    <app-video-stats *ngIf="isMobile" class="video-stats-row mobile-only" [media]="media">
+                    </app-video-stats>
+                    <h2 *ngIf="isMobile" class="video-title before-height-fix mobile-only"><a (click)="setMedia(media)"
+                            [routerLink]="['/', 'video', media.urlTitleDecoded] | localize">{{ media.truncatedTitle }}</a>
+                    </h2>
+                    <img class="video-thumbnail animated faster" [class.fadeIn]="loadImage"
+                        [src]="image.getImage(media.id, 'thumbnail')" [alt]="media.title" (load)="loadImage = true" />
+                    <div class="video-thumbnail-overlay ion-activatable">
+                        <ion-ripple-effect></ion-ripple-effect>
+                        <ion-icon class="hover-play-icon" color="light" name="play"></ion-icon>
+                    </div>
+                </div>
+            </ion-col>
+            <ion-col>
+                <h2 *ngIf="!isMobile" class="video-title before-height-fix"><a (click)="setMedia(media)"
+                        [routerLink]="['/', 'video', media.urlTitleDecoded] | localize">{{ media.truncatedTitle }}</a>
+                </h2>
+                <app-video-stats *ngIf="!isMobile" class="video-stats-row" [media]="media"></app-video-stats>
+                <ion-row *ngIf="!isMobile" class="video-description-row">
+                    <ion-col class="video-description">
+                        {{ media.truncatedDescription }}
+                    </ion-col>
+                </ion-row>
+                <ion-row class="video-bottom-row">
+                    <ion-col class="video-buttons">
+                        <ion-button appEnableChildTabIndex (click)="setMedia(media)"
+                            [routerLink]="['/', 'video', media.urlTitleDecoded] | localize" fill="outline"
+                            color="success">
+                            <ion-icon slot="start" name="play"></ion-icon>
+                            {{ 'Video.Play' | translate }}
+                        </ion-button>
+                        <ion-button class="icon-button" (click)="toggleFavorite(media)"
+                            [fill]="favorites.isFavorite(media.id) ? 'solid' : 'outline'" color="danger">
+                            <ion-icon slot="icon-only" name="heart"></ion-icon>
+                        </ion-button>
+                        <ion-button class="icon-button" color="tertiary" fill="outline" (click)="showShareMenu($event)">
+                            <ion-icon slot="icon-only" name="share"></ion-icon>
+                        </ion-button>
+                    </ion-col>
+                    <ion-col class="video-hashtag-col center-table">
+                        <div class="center-cell">
+                            <p class="video-hashtag-p ion-text-center">
+                                <ng-container *ngFor="let hashtag of media.hashtags">
+                                    <a class="video-hashtag"
+                                        [routerLink]="['/', 'search', hashtag.tag] | localize">{{ '#' + hashtag.stripped }}</a>
+                                </ng-container>
+                            </p>
+                        </div>
+                    </ion-col>
+                </ion-row>
+            </ion-col>
+        </ion-row>
+    </ion-card>
+</div>

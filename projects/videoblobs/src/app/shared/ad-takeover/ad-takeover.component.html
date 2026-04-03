@@ -1,0 +1,6 @@
+<div *ngIf="adService.showTakeover" class="takeover-ads" [style.width]="width" [style.top]="top">
+    <app-ad class="takeover-ad takeover-ad-left" [class.fixed-list]="isList" [class.fixed]="!isList" type="skyscraper">
+    </app-ad>
+    <app-ad class="takeover-ad takeover-ad-right" [class.fixed-list]="isList" [class.fixed]="!isList" type="skyscraper">
+    </app-ad>
+</div>

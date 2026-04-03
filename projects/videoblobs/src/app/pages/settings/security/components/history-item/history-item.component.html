@@ -1,0 +1,45 @@
+<ion-item class="history-item" lines="full" *ngIf="item.valid">
+  <ion-icon class="history-icon" *ngIf="!item.srcIcon; else customSrcIcon" [color]="item.color" slot="start"
+    [name]="item.icon ? item.icon : 'help'"></ion-icon>
+  <ng-template #customSrcIcon>
+    <ion-icon class="history-icon custom-icon" [color]="item.color" slot="start" [src]="item.icon"></ion-icon>
+  </ng-template>
+  <ion-label class="history-label">
+    <div class="history-label-text">
+      <ion-text class="block small-text bold history-description ion-text-wrap" fill="block">
+        {{ item.title | translate:item.titleParams }}
+      </ion-text>
+      <ion-text *ngIf="item.isToday" class="x-small-text">
+        {{ 'Today' | translate }}
+      </ion-text>
+      <ion-text *ngIf="item.isYesterday" class="x-small-text">
+        {{ 'Yesterday' | translate }}
+      </ion-text>
+      <ion-text *ngIf="item.isSameYear" class="x-small-text">
+        {{ 'Months.' + item.month | translate }} {{ 'OrdinalDays.' + item.day | translate }}
+      </ion-text>
+      <ion-text *ngIf="item.isOld" class="x-small-text">
+        {{ 'Months.' + item.month | translate }} {{ 'OrdinalDays.' + item.day | translate }},
+        {{ item.year }}
+      </ion-text>
+      <ion-text class="x-small-text">
+        {{ 'at' | translate }} {{ item.time }}
+      </ion-text>
+    </div>
+  </ion-label>
+  <ion-button *ngIf="item.url" (click)="goToPage($event, item)" color="tertiary" [href]="item.url" shape="round"
+    size="small" [appTooltip]="item.urlTooltip | translate:item.urlTooltipParams">
+    <ion-icon slot="icon-only" name="link"></ion-icon>
+  </ion-button>
+</ion-item>
+<ion-item lines="full" *ngIf="!item.valid">
+  <ion-icon slot="start" name="alert"></ion-icon>
+  <ion-label>
+    <ion-text class="block" fill="block">
+      {{ 'SettingsPage.HistoryInvalidEntry' | translate }}
+    </ion-text>
+    <ion-text class="bold small-text">
+      {{ 'SettingsPage.HistoryInvalidEntry' | translate }}
+    </ion-text>
+  </ion-label>
+</ion-item>

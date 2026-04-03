@@ -1,0 +1,1 @@
+../../../../shared/app/utils/legal-page.base.ts

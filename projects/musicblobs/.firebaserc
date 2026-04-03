@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "video-blobs"
+  },
+  "targets": {
+    "video-blobs": {
+      "hosting": {
+        "main": [
+          "videoblobs.com"
+        ]
+      }
+    }
+  }
+}

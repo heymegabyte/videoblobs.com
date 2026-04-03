@@ -1,0 +1,23 @@
+<ion-header slot="fixed">
+  <ion-toolbar color="tertiary" class="hidden-sm">
+    <ion-buttons slot="start">
+      <ion-button (click)="close()">
+        <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>
+      {{ 'Generic.Back' | translate }}
+    </ion-title>
+    <ion-buttons></ion-buttons>
+  </ion-toolbar>
+  <ion-segment [(ngModel)]="segment">
+    <ion-segment-button value="default" layout="icon-start" class="follow-title min-width-100">
+      <ion-icon color="light" name="people"></ion-icon>
+      <ion-label [innerHTML]="title | translate:titleParams"></ion-label>
+    </ion-segment-button>
+  </ion-segment>
+</ion-header>
+<ion-content>
+  <ion-grid class="animated fadeIn faster ion-no-padding">
+  </ion-grid>
+</ion-content>

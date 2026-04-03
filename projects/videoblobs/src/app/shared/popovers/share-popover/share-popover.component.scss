@@ -1,0 +1,9 @@
+:host {
+    .tab-index {
+        transition: border-color 0.01s ease-in-out;
+        border-color: rgba(255,255,255,1);
+    }
+    .tab-index:not(:focus-within) {
+        border-color: rgba(255,255,255,0.99);
+    }
+}

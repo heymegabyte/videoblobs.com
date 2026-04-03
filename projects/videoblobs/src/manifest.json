@@ -1,0 +1,77 @@
+{
+  "name": "",
+  "short_name": "",
+  "icons": [
+    {
+      "src": "/assets/icons/android-chrome-48x48.png",
+      "sizes": "48x48",
+      "type": "image/png",
+      "density": "1.0"
+    },
+    {
+      "src": "/assets/icons/android-chrome-72x72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "density": "1.5"
+    },
+    {
+      "src": "/assets/icons/android-chrome-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "density": "2.0"
+    },
+    {
+      "src": "/assets/icons/android-chrome-128x128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/android-chrome-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "density": "3.0"
+    },
+    {
+      "src": "/assets/icons/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "density": "4.0"
+    },
+    {
+      "src": "/assets/icons/android-chrome-256x256.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/android-chrome-384x384.png",
+      "sizes": "384x384",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/android-chrome-1024x1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ],
+  "description" : "Want to find the best new music before it&#x27;s on the radio? Music Blobs is a new music finding service that&#x27;s currently in beta but open to the public. Listen to the next Cardi B single before the rest of your friends!",
+  "theme_color": "#263238",
+  "lang": "en",
+  "dir": "ltr",
+  "orientation": "portrait",
+  "prefer_related_applications": true,
+  "background_color": "#263238",
+  "start_url": "",
+  "scope": "/",
+  "display": "standalone",
+  "gcm_sender_id": "486645527249",
+  "related_applications": [{
+    "platform": "play",
+    "url": "https://play.google.com/store/apps/details?id=&hl=en",
+    "id": ""
+  }]
+}

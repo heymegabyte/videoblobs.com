@@ -1,0 +1,29 @@
+<ion-list color="primary" class="full-width transparent-background ion-no-padding">
+  <ion-list-header color="primary">
+    {{ 'Comments.Options' | translate }}
+  </ion-list-header>
+  <ion-item *ngIf="!messageComponent.comment.deleted" button color="light" (click)="messageComponent.follow(); close();">
+    <ion-icon color="success" slot="start" name="person-add"></ion-icon>
+    <ion-label class="ion-text-nowrap">
+      {{ (messageComponent.following ? 'Comments.Unfollow' : 'Comments.Follow') | translate:followParams }}
+    </ion-label>
+  </ion-item>
+  <ion-item *ngIf="!messageComponent.parentSubscribed" button color="light" (click)="messageComponent.subscribe(); close();">
+    <ion-icon color="dark" slot="start" name="notifications"></ion-icon>
+    <ion-label>
+      {{ (messageComponent.subscribed ? 'Comments.Unsubscribe' : 'Comments.SubscribeOptions') | translate }}
+    </ion-label>
+  </ion-item>
+  <ion-item *ngIf="!messageComponent.editting && !messageComponent.comment.deleted && ownsComment" button color="light" (click)="messageComponent.editting = true; close();">
+    <ion-icon color="tertiary" slot="start" name="create"></ion-icon>
+    <ion-label>
+      {{ 'Comments.Edit' | translate }}
+    </ion-label>
+  </ion-item>
+  <ion-item *ngIf="!messageComponent.comment.deleted && ownsComment" button color="light" (click)="messageComponent.deleteComment(); close();" lines="none">
+    <ion-icon color="danger" slot="start" name="trash"></ion-icon>
+    <ion-label>
+      {{ 'Comments.Delete' | translate }}
+    </ion-label>
+  </ion-item>
+</ion-list>

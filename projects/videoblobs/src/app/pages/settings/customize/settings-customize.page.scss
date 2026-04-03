@@ -1,0 +1,49 @@
+:host {
+  .avatar-image {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+  }
+
+  .upload-button {
+    cursor: pointer;
+    position: relative;
+
+    >input {
+      opacity: 0;
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      left: 0;
+      z-index: 999;
+      cursor: pointer;
+    }
+  }
+
+  .upload-button:hover {}
+
+  @media (max-width: 767px) {
+    .cards-left {
+      padding-bottom: 0;
+    }
+
+    .cards-right {
+      padding-top: 0;
+
+      ion-card {
+        margin-top: 0;
+      }
+    }
+  }
+
+  @media (min-width: 768px) {
+    .cards-left {
+      padding-right: 0;
+    }
+
+    .cards-right {
+      padding-left: 0;
+    }
+  }
+}

@@ -1,0 +1,4 @@
+<div *ngIf="adService.showAd && adType" class="advertisement-container"
+  [class.leaderboard-padding]="leaderboardType" [ngClass]="adType">
+  <object class="no-border" [ngClass]="adType" [data]="iframeSrc | safe" type="text/html"></object>
+</div>

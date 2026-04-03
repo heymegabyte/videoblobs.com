@@ -1,0 +1,52 @@
+:host {
+    .public-links-list {
+        padding-top: 0;
+
+        ion-label {
+            line-height: 1.24;
+
+            p {
+                margin-top: 4px;
+                margin-bottom: 3px;
+            }
+        }
+    }
+
+    .update-info-label-mobile {
+        display: none;
+    }
+
+    @media (max-width: 480px) {
+        .update-info-label {
+            display: none;
+        }
+
+        .update-info-label-mobile {
+            display: block;
+        }
+    }
+
+    @media (max-width: 767px) {
+        .cards-left {
+            padding-bottom: 0;
+        }
+
+        .cards-right {
+            padding-top: 0;
+
+            ion-card {
+                margin-top: 0;
+            }
+        }
+    }
+
+    @media (min-width: 768px) {
+        .cards-left {
+            padding-right: 0;
+        }
+
+        .cards-right {
+            padding-left: 0;
+        }
+    }
+}

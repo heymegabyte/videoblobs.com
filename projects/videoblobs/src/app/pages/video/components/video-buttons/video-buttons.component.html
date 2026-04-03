@@ -1,0 +1,16 @@
+<ion-row>
+  <ion-col class="video-buttons ion-no-padding">
+    <ion-button (click)="favorites.toggleFavorite(media)"
+      [fill]="favorites.isFavorite(media.id) ? 'solid' : 'outline'" color="danger">
+      <ion-icon slot="start" name="heart"></ion-icon>
+      {{ 'Favorite' | translate }}
+    </ion-button>
+    <ion-button color="tertiary" fill="outline" (click)="showShareMenu($event)">
+      <ion-icon slot="start" name="share"></ion-icon>
+      {{ 'Share.Share' | translate }}
+    </ion-button>
+    <ion-button *ngIf="showMoreMenu" class="icon-button" fill="outline" (click)="openVideoMoreMenu($event)">
+      <ion-icon slot="icon-only" name="more"></ion-icon>
+    </ion-button>
+  </ion-col>
+</ion-row>

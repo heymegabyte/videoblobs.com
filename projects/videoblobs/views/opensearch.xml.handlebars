@@ -1,0 +1,25 @@
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/"
+    xmlns:moz="http://www.mozilla.org/2006/browser/search/">
+    <ShortName>{{ ShortName }}</ShortName>
+    <LongName>{{ LongName }}</LongName>
+    <Developer>{{ Developer }}</Developer>
+    <Contact>{{ email }}</Contact>
+    <Description>{{ Description }}</Description>
+    <Url type="text/html" rel="results" template="{{ homepage }}/{{ search }}/{searchTerms}" />
+    <Url type="application/json" rel="results" template="{{site}}/{{ openSearchResultsAPI }}?search={searchTerms}" />
+    <Url type="application/rss+xml" rel="results"
+        template="{{ openSearchResultsAPI }}?search={searchTerms}&amp;format=rss" />
+    <Url type="application/json" rel="suggestions" template="{{ homepage }}/{{ openSearchSuggestionAPI }}?search={searchTerms}" />
+    <Url type="application/opensearchdescription+xml" rel="self" template="{{ homepage }}/{{ openSearchFileName }}" />
+    <Language>{{ Language }}</Language>
+    <InputEncoding>{{ InputEncoding }}</InputEncoding>
+    <OutputEncoding>{{ OutputEncoding }}</OutputEncoding>
+    <SyndicationRight>{{ SyndicationRight }}</SyndicationRight>
+    <AdultContent>{{ AdultContent }}</AdultContent>
+    <Language>{{ Language }}</Language>
+    <Image height="16" width="16" type="image/x-icon">{{ Image16 }}</Image>
+    <Image height="32" width="32" type="image/x-icon">{{ Image32 }}</Image>
+    <Image height="64" width="64" type="image/png">{{ Image64 }}</Image>
+    <Tags>{{ Tags }}</Tags>
+    <Attribution>{{ Attribution }}</Attribution>
+</OpenSearchDescription>

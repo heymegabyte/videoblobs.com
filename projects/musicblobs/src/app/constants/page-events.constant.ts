@@ -1,0 +1,1 @@
+../../../../shared/app/constants/page-events.constant.ts

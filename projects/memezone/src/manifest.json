@@ -1,0 +1,124 @@
+{
+  "name": "Video Blobs",
+  "short_name": "Video Blobs",
+  "icons": [
+    {
+      "src": "/assets/icons/android-chrome-48x48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/android-chrome-72x72.png",
+      "sizes": "72x72",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/ios-76x76.png",
+      "sizes": "76x76",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/android-chrome-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/ios-120x120.png",
+      "sizes": "120x120",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/misc-128x128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/android-chrome-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/ios-152x152.png",
+      "sizes": "152x152",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/ios-180x180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/android-chrome-384x384.png",
+      "sizes": "384x384",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/ios-1024x1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/splash/ipad_splash.png",
+      "sizes": "1536x2048",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/splash/ipadpro1_splash.png",
+      "sizes": "1668x2224",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/splash/ipadpro2_splash.png",
+      "sizes": "2048x2732",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/splash/iphone5_splash.png",
+      "sizes": "640x1136",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/splash/iphone6_splash.png",
+      "sizes": "750x1334",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/splash/iphoneplus_splash.png",
+      "sizes": "1242x2208",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/splash/iphonex_splash.png",
+      "sizes": "1125x2436",
+      "type": "image/png"
+    }
+  ],
+  "description" : "Find the best new videos with Video Blobs by searching through a catalog of videos that's generated from other free, popular streaming services' most popular videos. Enjoy all the features you would expect from an enterprise-grade video streaming app for FREE!",
+  "theme_color": "#263238",
+  "lang": "en",
+  "dir": "ltr",
+  "orientation": "portrait",
+  "prefer_related_applications": true,
+  "background_color": "#263238",
+  "start_url": "https://videoblobs.com",
+  "scope": "/",
+  "display": "standalone",
+  "build_time": "{{ BuildTime }}",
+  "testHlP": "34353453",
+  "gcm_sender_id": "103953800507",
+  "related_applications": [{
+    "platform": "play",
+    "url": "https://play.google.com/store/apps/details?id=com.videoblobs.app",
+    "id": "com.videoblobs.app"
+  }]
+}

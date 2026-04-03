@@ -1,0 +1,85 @@
+<ion-content class="page-content settings-page" [class.logged-out]="!user.uid" appMiniPlayer>
+  <app-page-titlebar class="relative" [barTitle]="'TitleBar.SecuritySettings' | translate" iconName="lock"
+    [pageType]="pageType" [hideLeaderboard]="true"></app-page-titlebar>
+  <app-logged-out-banner *ngIf="!user.uid; else displayPage" class="animated fadeInDown">
+  </app-logged-out-banner>
+  <ng-template #displayPage>
+    <ion-grid class="animated fadeIn faster">
+      <ion-row>
+        <ion-col class="cards-left" size-lg="6" size-md="12">
+          <ion-card>
+            <ion-card-header>
+              <ion-card-title class="ion-text-center">{{ 'SettingsPage.ChangePasswordTitle' | translate }}
+              </ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <p>{{ 'SettingsPage.ChangePasswordText' | translate }}</p>
+              <form [formGroup]="passwordForm" (submit)="changePassword()">
+                <ion-list class="ion-no-padding">
+                  <ion-item [class.valid]="password.valid" [class.invalid]="password.invalid && password.dirty">
+                    <ion-label color="primary" position="stacked">{{ 'SettingsPage.NewPasswordLabel' | translate }}
+                    </ion-label>
+                    <ion-input formControlName="password" type="password"
+                      placeholder="{{ 'SettingsPage.NewPasswordPlaceholder' | translate }}"></ion-input>
+                  </ion-item>
+                  <div class="form-error-message ion-padding-horizontal">
+                    <small>{{ formErrors.password }}</small>
+                  </div>
+                </ion-list>
+                <app-error-message class="block ion-padding-bottom" *ngIf="passwordError" [error]="passwordError">
+                </app-error-message>
+                <ion-button color="success" expand="block" type="submit"
+                  [disabled]="!user.uid || !passwordForm.valid || passwordError || submitInProgress">
+                  <ion-icon slot="start" name="lock"></ion-icon>
+                  {{ 'SettingsPage.ChangePasswordTitle' | translate }}
+                </ion-button>
+              </form>
+            </ion-card-content>
+          </ion-card>
+          <ion-card>
+            <ion-card-header>
+              <ion-card-title class="ion-text-center">{{ 'SettingsPage.DeleteAccountTitle' | translate }}
+              </ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <p>{{ 'SettingsPage.DeleteAccountText' | translate }}</p>
+              <app-error-message *ngIf="deleteError" [error]="deleteError"></app-error-message>
+              <ion-button (click)="deleteAccount()" color="danger" [disabled]="!user.uid" expand="block"
+                class="ion-margin-top">
+                <ion-icon slot="start" name="trash"></ion-icon>
+                {{ 'SettingsPage.DeleteAccountTitle' | translate }}
+              </ion-button>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        <ion-col class="cards-right" size-lg="6" size="12">
+          <ion-card>
+            <ion-card-header>
+              <ion-card-title class="ion-text-center">{{ 'SettingsPage.AccountHistoryTitle' | translate }}
+              </ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <p class="ion-padding-bottom">{{ 'SettingsPage.AccountHistoryText' | translate }}</p>
+              <div class="progress-bar-container">
+                <mat-progress-bar class="animated fast" [class.fadeIn]="!gettingBatch" color="accent"
+                  [mode]="gettingBatch ? 'indeterminate' : 'determinate'" value="100"></mat-progress-bar>
+              </div>
+              <div class="history-container">
+                <ng-container *ngIf="infinite | async as items">
+                  <cdk-virtual-scroll-viewport itemSize="72" (scrolledIndexChange)="nextBatch($event, items)">
+                    <ion-list class="ion-no-padding">
+                      <ng-container *cdkVirtualFor="let item of items; let i = index; trackBy: trackByIndex"
+                        class="animated lightSpeedIn">
+                        <app-history-item [item]="item"></app-history-item>
+                      </ng-container>
+                    </ion-list>
+                  </cdk-virtual-scroll-viewport>
+                </ng-container>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ng-template>
+</ion-content>

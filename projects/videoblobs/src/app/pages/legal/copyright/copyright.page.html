@@ -1,0 +1,10 @@
+<ion-content class="ion-no-padding page-content" appMiniPlayer>
+  <ion-grid class="animated fadeIn faster ion-padding" appRouteTransformer>
+    <div class="text-page">
+      <h1 class="ion-text-center">{{ 'CopyrightPolicy.Title' | translate }}</h1>
+    </div>
+    <div class="text-page legal-page" [innerHTML]="'CopyrightPolicy.Content' | translate"></div>
+    <div class="text-page last-modified">{{ 'LegalPage.LastModifiedOn' | translate }} {{ lastModified }}.</div>
+  </ion-grid>
+  <app-legal-contact></app-legal-contact>
+</ion-content>

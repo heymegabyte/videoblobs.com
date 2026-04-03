@@ -1,0 +1,45 @@
+<html>
+
+<head>
+    <style>
+
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            height: {{ height }}px;
+            width: {{ width }}px;
+        }
+
+        .wrapper {
+            height: 100%;
+            width: 100%;
+            display: table;
+            box-sizing: border-box;
+            background-image: radial-gradient({{{theme.backgroundColor}}}, {{{theme.backgroundGradient}}});
+        }
+
+        .cell {
+            display: table-cell;
+            vertical-align: middle;
+        }
+
+        img.logo {
+            display: table-cell;
+            max-width: 670px;
+            min-width: 300px;
+            width: 50%;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="cell">
+            <img class="logo" src="{{ src }}" />
+        </div>
+    </div>
+</body>
+
+</html>

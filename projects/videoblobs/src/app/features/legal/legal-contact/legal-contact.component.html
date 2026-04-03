@@ -1,0 +1,58 @@
+<div class="text-page">
+  <ion-row>
+    <ion-col>
+      <h3>{{ 'LegalPage.ContactUs' | translate }}</h3>
+      <ion-list lines="none">
+        <ion-item>
+          <ion-icon name="link" slot="start"></ion-icon>
+          <ion-label>
+            <a [href]="companyUrl" target="_blank">{{companyUrl}}</a>
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-icon name="mail" slot="start"></ion-icon>
+          <ion-label>
+            <a [href]="'mailto:' + email">{{email}}</a>
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-icon name="navigate" slot="start"></ion-icon>
+          <ion-label>
+            <div class="address-line">{{ address.one }}</div>
+            <div class="address-line">{{ address.two }}</div>
+            <div class="address-line">{{ address.three }}</div>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-col>
+    <ion-col>
+      <h3>{{ 'LegalPage.LegalLinks' | translate }}</h3>
+      <ion-list lines="none">
+        <ion-item *ngIf="page !== 'copyright'">
+          <ion-icon name="videocam" slot="start"></ion-icon>
+          <ion-label>
+            <a [routerLink]="['/', 'copyright'] | localize">{{ 'CopyrightPolicy.Title' | translate }}</a>
+          </ion-label>
+        </ion-item>
+        <ion-item *ngIf="page !== 'infringement'">
+          <ion-icon name="megaphone" slot="start"></ion-icon>
+          <ion-label>
+            <a [routerLink]="['/', 'infringement'] | localize">{{ 'CopyrightInfringement.Title' | translate }}</a>
+          </ion-label>
+        </ion-item>
+        <ion-item *ngIf="page !== 'privacy'">
+          <ion-icon name="lock" slot="start"></ion-icon>
+          <ion-label>
+            <a [routerLink]="['/', 'privacy'] | localize">{{ 'PrivacyPolicy.Title' | translate }}</a>
+          </ion-label>
+        </ion-item>
+        <ion-item *ngIf="page !== 'terms'">
+          <ion-icon name="list-box" slot="start"></ion-icon>
+          <ion-label>
+            <a [routerLink]="['/', 'terms'] | localize">{{ 'TermsOfService.Title' | translate }}</a>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-col>
+  </ion-row>
+</div>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="{{ language }}">
+
+<head prefix="{{ prefix }}" style="display:none!important;">
+    <base href="/" />
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="chrome=1">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta http-equiv="x-rim-auto-match" content="none">
+    <title>{{ title }}</title>
+    <meta itemprop="description" content="{{ description }}">
+    <meta itemprop="image" content="{{ image }}">
+    <meta itemprop="name" content="{{ title }}">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="{{ name }}">
+    <meta name="application-name" content="{{ name }}">
+    <meta name="author" content="{{ author }}">
+    <meta name="contact" content="{{ contact }}">
+    <meta name="copyright" content="{{ copyright }}">
+    <meta name="description" content="{{ description }}">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="google-play-app" content="app-id={{ android.id }}">
+    <meta name="HandheldFriendly" content="True">
+    <meta name="keywords" content="{{ keywords }}">
+    <meta name="MobileOptimized" content="400">
+    <meta name="msapplication-starturl" content="{{ url }}">
+    <meta name="msapplication-tap-highlight" content="no">
+    <meta id="ms-task-1" name="msapplication-task"
+        content="name={{ microsoft.task.one.description }};action-uri={{ microsoft.task.one.url }};icon-uri={{ microsoft.task.one.icon }}">
+    <meta id="ms-task-2" name="msapplication-task"
+        content="name={{ microsoft.task.two.description }};action-uri={{ microsoft.task.two.url }};icon-uri={{ microsoft.task.two.icon }}">
+    <meta id="ms-task-3" name="msapplication-task"
+        content="name={{ microsoft.task.three.description }};action-uri={{ microsoft.task.three.url }};icon-uri={{ microsoft.task.three.icon }}">
+    <meta id="ms-task-4" name="msapplication-task"
+        content="name={{ microsoft.task.four.description }};action-uri={{ microsoft.task.four.url }};icon-uri={{ microsoft.task.four.icon }}">
+    <meta name="msapplication-TileColor" content="{{ color.primary.hex }}">
+    <meta name="msapplication-tooltip" content="{{ microsoft.tooltip }}">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="{{ color.primary.hex }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="{{ twitter.creator }}">
+    <meta name="twitter:description" content="{{ twitter.description }}">
+    <meta name="twitter:image" content="{{ twitter.image }}">
+    <meta name="twitter:image:alt" content="{{ twitter.alt }}">
+    <meta name="twitter:site" content="{{ twitter.site }}">
+    <meta name="twitter:title" content="{{ twitter.title }}">
+    <meta name="twitter:url" content="{{ twitter.url }}">
+    <meta name="twitter:card" content="app">
+    <meta name="twitter:app:country" content="US">
+    <meta name="twitter:app:id:googleplay" content="{{ android.id }}">
+    <meta name="twitter:app:name:googleplay" content="{{ android.name }}">
+    <meta name="twitter:app:url:googleplay" content="{{ android.url }}">
+    <meta name="twitter:app:name:ipad" content="{{ ios.name }}">
+    <meta name="twitter:app:id:ipad" content="{{ ios.id }}">
+    <meta name="twitter:app:url:ipad" content="{{ ios.url }}">
+    <meta name="twitter:app:name:iphone" content="{{ ios.name }}">
+    <meta name="twitter:app:id:iphone" content="{{ ios.id }}">
+    <meta name="twitter:app:url:iphone" content="{{ ios.url }}">
+    <meta name="viewport"
+        content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta property="al:android:app_name" content="{{ android.name }}" />
+    <meta property="al:android:package" content="{{ android.id }}" />
+    <meta property="al:android:url" content="{{ android.url }}" />
+    <meta property="al:ios:app_name" content="{{ ios.name }}" />
+    <meta property="al:ios:app_store_id" content="{{ ios.id }}" />
+    <meta property="al:ios:url" content="{{ ios.url }}" />
+    <meta property="al:web:url" content="{{ canonical }}" />
+    <meta property="fb:app_id" content="{{ facebookAppId }}" />
+    <meta property="og:description" content="{{ og.description }}">
+    <meta property="og:image" content="{{ og.image }}">
+    <meta property="og:image:alt" content="{{ og.alt }}" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:site_name" content="{{ og.name }}">
+    <meta property="og:title" content="{{ og.title }}">
+    <meta property="og:type" content="{{ og.type }}">
+    <meta property="og:url" content="{{ og.url }}">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:locale:alternate" content="fr_FR">
+    <meta property="og:locale:alternate" content="jp_JP">
+    <meta property="og:locale:alternate" content="zh_CN">
+    <link rel="alternate" hreflang="x-default" href="{{ url }}{{ path.en }}" title="English">
+    <link rel="alternate" hreflang="es" href="{{ url }}{{ path.es }}" title="Español">
+    <link rel="alternate" hreflang="fr" href="{{ url }}{{ path.fr }}" title="Français">
+    <link rel="alternate" hreflang="jp" href="{{ url }}{{ path.ja }}" title="日本人">
+    <link rel="alternate" hreflang="zh" href="{{ url }}{{ path.zh }}" title="中文">
+    <link id="rss-alt" rel="alternate" type="application/rss+xml" href="{{ rss }}">
+    <link id="alternate-android" rel="alternate" href="{{ android.alternate }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="apple-touch-startup-image"
+        media="screen and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+        href="/assets/splash/apple-splash-1136x640.min.png">
+    <link rel="apple-touch-startup-image"
+        media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+        href="/assets/splash/apple-splash-2436x1125.min.png">
+    <link rel="apple-touch-startup-image"
+        media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+        href="/assets/splash/apple-splash-1792x828.min.png">
+    <link rel="apple-touch-startup-image"
+        media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+        href="/assets/splash/apple-splash-828x1792.min.png">
+    <link rel="apple-touch-startup-image"
+        media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+        href="/assets/splash/apple-splash-1334x750.min.png">
+    <link rel="apple-touch-startup-image"
+        media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+        href="/assets/splash/apple-splash-1242x2688.min.png">
+    <link rel="apple-touch-startup-image"
+        media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+        href="/assets/splash/apple-splash-2208x1242.min.png">
+    <link rel="apple-touch-startup-image"
+        media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+        href="/assets/splash/apple-splash-1125x2436.min.png">
+    <link rel="apple-touch-startup-image"
+        media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+        href="/assets/splash/apple-splash-1242x2208.min.png">
+    <link rel="apple-touch-startup-image"
+        media="screen and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+        href="/assets/splash/apple-splash-2732x2048.min.png">
+    <link rel="apple-touch-startup-image"
+        media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+        href="/assets/splash/apple-splash-2688x1242.min.png">
+    <link rel="apple-touch-startup-image"
+        media="screen and (device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+        href="/assets/splash/apple-splash-2224x1668.min.png">
+    <link rel="apple-touch-startup-image"
+        media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+        href="/assets/splash/apple-splash-750x1334.min.png">
+    <link rel="apple-touch-startup-image"
+        media="screen and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+        href="/assets/splash/apple-splash-2048x2732.min.png">
+    <link rel="apple-touch-startup-image"
+        media="screen and (device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+        href="/assets/splash/apple-splash-2388x1668.min.png">
+    <link rel="apple-touch-startup-image"
+        media="screen and (device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+        href="/assets/splash/apple-splash-1668x2224.min.png">
+    <link rel="apple-touch-startup-image"
+        media="screen and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+        href="/assets/splash/apple-splash-640x1136.min.png">
+    <link rel="apple-touch-startup-image"
+        media="screen and (device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+        href="/assets/splash/apple-splash-1668x2388.min.png">
+    <link rel="apple-touch-startup-image"
+        media="screen and (device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+        href="/assets/splash/apple-splash-2048x1536.min.png">
+    <link rel="apple-touch-startup-image"
+        media="screen and (device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+        href="/assets/splash/apple-splash-1536x2048.min.png">
+    <link rel="canonical" href="{{ canonical }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="mask-icon" href="/assets/icons/safari-pinned-tab.svg" color="#263238">
+    <link rel="search" type="application/opensearchdescription+xml" href="/opensearch.xml" title="{{ name }}">
+    <link rel="shortlink" href="{{ shortlink }}">
+    <script>
+        window.splashShown = localStorage.getItem('SplashShown');
+        if (window.splashShown !== 'true') {
+            document.documentElement.classList.add('show-lottie');
+        }
+    </script>
+    <style>
+        body {
+            pointer-events: none;
+        }
+
+        body.init {
+            pointer-events: all;
+        }
+
+        html.show-lottie #lottie-intro-animation {
+            background-image: radial-gradient( {
+                        {
+                        color.primary.hex
+                    }
+                }
+
+                , {
+                        {
+                        color.primary.radialHex
+                    }
+                }
+
+            );
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        html.show-lottie body {
+            display: block !important;
+        }
+
+        app-root {
+            opacity: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="lottie-intro-animation"></div>
+    <app-root id="app-root" class="animated"></app-root>
+    <noscript>Please enable JavaScript to continue using this application.</noscript>
+    <script>
+        var bitmovin = document.createElement('script');
+        bitmovin.onload = function () {
+            window.bitmovinLibraryLoaded = true;
+            runAnimation();
+        };
+        bitmovin.src = '/assets/js/bitmovin.min.js';
+        document.head.appendChild(bitmovin);
+        if (window.splashShown !== 'true') {
+            var animations = document.createElement('script');
+            animations.onload = function () {
+                window.splashAnimationLoaded = true;
+                runAnimation();
+            };
+            animations.src = '/assets/js/animations.min.js';
+            document.head.appendChild(animations);
+        } else {
+            document.getElementById('app-root').className += ' fadeIn';
+            document.body.classList.add('init');
+            document.getElementById('lottie-intro-animation').remove();
+        }
+
+        function runAnimation() {
+            if (window.bitmovinLibraryLoaded && window.splashAnimationLoaded) {
+                var params = {
+                    container: document.getElementById('lottie-intro-animation'),
+                    renderer: 'svg',
+                    loop: false,
+                    autoplay: false,
+                    animationData: window.lottieIntroAnimationData
+                };
+                setTimeout(function () {
+                    var animation = lottieIntroAnimation = lottie.loadAnimation(params);
+                    animation.play();
+                    animation.addEventListener('complete', lottieIntroAnimationComplete);
+                }, 1670);
+            }
+        }
+
+        function lottieIntroAnimationComplete() {
+            document.getElementById('app-root').className += ' fadeIn';
+            document.body.classList.add('init');
+            setTimeout(function () {
+                document.getElementById('lottie-intro-animation').remove();
+            }, 1414);
+            localStorage.setItem('SplashShown', 'true');
+        }
+    </script>
+</body>
+
+</html>

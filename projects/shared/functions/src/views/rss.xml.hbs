@@ -1,0 +1,105 @@
+<?xml version="1.0"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/">
+
+  <channel>
+    <title>{{ channelTitle }}</title>
+    <link>{{ canonical }}</link>
+    <atom:link href="{{ rssLink }}" rel="self" type="application/rss+xml" />
+    <author>{{ author }}</author>
+    <description>{{ description }}</description>
+    <language>{{ languageLocale }}</language>
+    <lastBuildDate>{{ lastBuildDate }}</lastBuildDate>
+    <managingEditor>{{ managingEditor }}</managingEditor>
+    <webMaster>{{ webMaster }}</webMaster>
+    <generator>{{ generator }}</generator>
+    <category>{{ category }}</category>
+    <ttl>{{ ttl }}</ttl>
+    <image>
+      <url>{{ baseUrl }}/assets/icons/rss.png</url>
+      <title>{{ channelTitle }}</title>
+      <link>{{ canonical }}</link>
+      <width>144</width>
+      <height>144</height>
+    </image>
+
+    {{#each items}}
+    <item>
+      <title>{{ ../watch }} {{ title }}</title>
+      <link>{{ url }}</link>
+      <pubDate>{{ firstSeen }}</pubDate>
+      <description>
+        <![CDATA[
+        <a href="{{ url }}" style="text-decoration: none;">
+          <img src="{{{ art }}}" alt="{{{ alt }}}" />
+        </a>
+        <br />
+        <div style="width: 100%;display:block;">
+          <a href="https://www.facebook.com/sharer.php?u={{{ encodedShortUrl }}}" style="margin: 5px; display: inline-block; text-decoration: none;">
+            <img alt="{{ ../shareOnFacebook }}" border="0" src="{{ ../baseUrl }}/assets/icons/rss-facebook.png" />
+          </a>
+          <a href="https://twitter.com/share?via=MusicBlobs&text={{{ shareDescription }}}&url={{{ encodedShortUrl }}}&hashtags={{{ tags }}}" style="margin: 5px; display: inline-block; text-decoration: none;">
+            <img alt="{{ ../tweetOnTwitter }}" border="0" src="{{ ../baseUrl }}/assets/icons/rss-twitter.png" />
+          </a>
+          <a href="http://pinterest.com/pin/create/link/?url={{{ encodedShortUrl }}}" style="margin: 5px; display: inline-block; text-decoration: none;">
+            <img alt="{{ ../pinOnPinterest }}" border="0" src="{{ ../baseUrl }}/assets/icons/rss-pinterest.png" />
+          </a>
+          <a href="https://www.tumblr.com/widgets/share/tool?canonicalUrl={{{ encodedShortUrl }}}&title={{{ encodedTitle }}}&caption={{{ shareDescription }}}&tags={{{ tags }}}" style="margin: 5px; display: inline-block; text-decoration: none;">
+            <img alt="{{ ../postOnTumblr }}" border="0" src="{{ ../baseUrl }}/assets/icons/rss-tumblr.png" />
+          </a>
+        </div>
+        <p>{{{ description }}} <a href="{{ ../baseUrl }}">{{ ../baseUrl }}</a></p>]]>
+      </description>
+      <content:encoded>
+        <![CDATA[
+        <a href="{{ url }}" style="text-decoration: none;">
+          <img src="{{{ art }}}" alt="{{{ alt }}}" />
+        </a>
+        <br />
+        <div style="width: 100%;display:block;">
+          <a href="https://www.facebook.com/sharer.php?u={{{ encodedShortUrl }}}" style="margin: 5px; display: inline-block; text-decoration: none;">
+            <img alt="{{ ../shareOnFacebook }}" border="0" src="{{ ../baseUrl }}/assets/icons/rss-facebook.png" />
+          </a>
+          <a href="https://twitter.com/share?via=MusicBlobs&text={{{ shareDescription }}}&url={{{ encodedShortUrl }}}&hashtags={{{ tags }}}" style="margin: 5px; display: inline-block; text-decoration: none;">
+            <img alt="{{ ../tweetOnTwitter }}" border="0" src="{{ ../baseUrl }}/assets/icons/rss-twitter.png" />
+          </a>
+          <a href="http://pinterest.com/pin/create/link/?url={{{ encodedShortUrl }}}" style="margin: 5px; display: inline-block; text-decoration: none;">
+            <img alt="{{ ../pinOnPinterest }}" border="0" src="{{ ../baseUrl }}/assets/icons/rss-pinterest.png" />
+          </a>
+          <a href="https://www.tumblr.com/widgets/share/tool?canonicalUrl={{{ encodedShortUrl }}}&title={{{ encodedTitle }}}&caption={{{ shareDescription }}}&tags={{{ tags }}}" style="margin: 5px; display: inline-block; text-decoration: none;">
+            <img alt="{{ ../postOnTumblr }}" border="0" src="{{ ../baseUrl }}/assets/icons/rss-tumblr.png" />
+          </a>
+        </div>
+        <p>{{{ description }}} <a href="{{ ../baseUrl }}">{{ ../baseUrl }}</a></p>]]>
+      </content:encoded>
+      <source url="{{ source }}">{{ author }}</source>
+      {{#each channels}}
+      <category>{{ this }}</category>
+      {{/each}}
+      <guid isPermaLink="true">{{ url }}</guid>
+      <enclosure url="{{ src }}" length="{{ srclength }}" type="{{ mimeType }}" />
+      {{#if mRSS}}
+      <media:content url="{{ mRSS.content.url }}" fileSize="{{ mRSS.content.fileSize }}" type="{{ mRSS.content.type }}" lang="{{ mRSS.content.lang }}" bitrate="{{ mRSS.content.bitrate }}" framerate="{{ mRSS.content.framerate }}" samplingrate="{{ mRSS.content.samplingrate }}" channels="{{ mRSS.content.channels }}" duration="{{ mRSS.content.duration }}" height="{{ mRSS.content.height }}" width="{{ mRSS.content.width }}">
+        <media:category>{{ mRSS.category }}</media:category>
+        {{#if enableMediaCommunity}}
+        <media:community>
+          <media:statistics views="{{ mRSS.plays }}" favorites="{{ mRSS.favorites }}" />
+        </media:community>
+        {{/if}}
+        <media:credit role="author">{{ mRSS.credit }}</media:credit>
+        <media:description type="plain">{{ mRSS.description }}</media:description>
+        <media:hash algo="md5">{{ mRSS.hash }}</media:hash>
+        {{#if mRSS.player}}
+        <media:player url="{{ mRSS.player }}" />
+        {{/if}}
+        <media:rating scheme="urn:simple">{{ mRSS.rating }}</media:rating>
+        <media:thumbnail height="{{ mRSS.thumbnail.height }}" width="{{ mRSS.thumbnail.width }}" url="{{ mRSS.thumbnail.url }}" />
+        <media:title type="plain">{{ mRSS.title }}</media:title>
+        {{#if enableMediaRights}}
+        <media:rights status="userCreated" />
+        {{/if}}
+      </media:content>
+      {{/if}}
+    </item>
+    {{/each}}
+  </channel>
+</rss>

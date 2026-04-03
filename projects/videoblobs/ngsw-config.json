@@ -1,0 +1,174 @@
+{
+  "index": "/index.html",
+  "appData": {
+    "version": "0.0.1"
+  },
+  "dataGroups": [
+    {
+      "name": "ipinfo",
+      "urls": [
+        "https://ipinfo.io/"
+      ],
+      "cacheConfig": {
+        "strategy": "performance",
+        "maxSize": 1,
+        "maxAge": "7d"
+      }
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "app",
+      "installMode": "prefetch",
+      "resources": {
+        "files": [
+          "/apple-touch-icon.png",
+          "/favicon.ico",
+          "/index.html",
+          "/*.css",
+          "/*.js"
+        ]
+      }
+    },
+    {
+      "name": "assets",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": [
+          "/assets/**"
+        ]
+      }
+    },
+    {
+      "name": "ads",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": [
+          "/assets/ads/*"
+        ]
+      }
+    },
+    {
+      "name": "images",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": [
+          "/assets/images/logos/musicblobs.min.webp",
+          "/assets/images/logos/videoblobs.min.webp",
+          "/assets/images/badges/*.min.webp"
+        ]
+      }
+    },
+    {
+      "name": "svg",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": [
+          "/svg/blogger.svg",
+          "/svg/digg.svg",
+          "/svg/evernote.svg",
+          "/svg/flipboard.svg",
+          "/svg/instapaper.svg",
+          "/svg/ios-arrow-back.svg",
+          "/svg/ios-arrow-forward.svg",
+          "/svg/logo-buffer.svg",
+          "/svg/logo-cc.svg",
+          "/svg/logo-facebook.svg",
+          "/svg/logo-game-controller-b.svg",
+          "/svg/logo-github.svg",
+          "/svg/logo-google.svg",
+          "/svg/logo-instagram.svg",
+          "/svg/logo-linkedin.svg",
+          "/svg/logo-pinterest.svg",
+          "/svg/logo-twitter.svg",
+          "/svg/logo-reddit.svg",
+          "/svg/logo-rss.svg",
+          "/svg/logo-skype.svg",
+          "/svg/logo-tumblr.svg",
+          "/svg/logo-youtube.svg",
+          "/svg/md-add.svg",
+          "/svg/md-add-circle.svg",
+          "/svg/md-airplane.svg",
+          "/svg/md-alert.svg",
+          "/svg/md-arabic.svg",
+          "/svg/md-book.svg",
+          "/svg/md-bookmark.svg",
+          "/svg/md-calendar.svg",
+          "/svg/md-car.svg",
+          "/svg/md-chinese.svg",
+          "/svg/md-close.svg",
+          "/svg/md-cloud-upload.svg",
+          "/svg/md-contacts.svg",
+          "/svg/md-english.svg",
+          "/svg/md-eye.svg",
+          "/svg/md-eye-off.svg",
+          "/svg/md-film.svg",
+          "/svg/md-flag.svg",
+          "/svg/md-flask.svg",
+          "/svg/md-football.svg",
+          "/svg/md-french.svg",
+          "/svg/md-german.svg",
+          "/svg/md-happy.svg",
+          "/svg/md-heart.svg",
+          "/svg/md-help.svg",
+          "/svg/md-help-circle.svg",
+          "/svg/md-image.svg",
+          "/svg/md-information-circle.svg",
+          "/svg/md-italian.svg",
+          "/svg/md-japanese.svg",
+          "/svg/md-link.svg",
+          "/svg/md-list.svg",
+          "/svg/md-list-box.svg",
+          "/svg/md-lock.svg",
+          "/svg/md-log-in.svg",
+          "/svg/md-log-out.svg",
+          "/svg/md-mail.svg",
+          "/svg/md-medkit.svg",
+          "/svg/md-megaphone.svg",
+          "/svg/md-menu.svg",
+          "/svg/md-more.svg",
+          "/svg/md-musical-notes.svg",
+          "/svg/md-navigate.svg",
+          "/svg/md-notifications.svg",
+          "/svg/md-paper.svg",
+          "/svg/md-paw.svg",
+          "/svg/md-people.svg",
+          "/svg/md-play.svg",
+          "/svg/md-portuguese.svg",
+          "/svg/md-reorder.svg",
+          "/svg/md-russian.svg",
+          "/svg/md-search.svg",
+          "/svg/md-settings.svg",
+          "/svg/md-share.svg",
+          "/svg/md-spanish.svg",
+          "/svg/md-star.svg",
+          "/svg/md-star-half.svg",
+          "/svg/md-star-outline.svg",
+          "/svg/md-sync.svg",
+          "/svg/md-thumbs-up.svg",
+          "/svg/md-time.svg",
+          "/svg/md-trash.svg",
+          "/svg/md-trending-up.svg",
+          "/svg/md-trophy.svg",
+          "/svg/md-videocam.svg",
+          "/svg/pocket.svg",
+          "/svg/telegram.svg"
+        ]
+      }
+    },
+    {
+      "name": "translations",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": [
+          "/assets/i18n/*"
+        ]
+      }
+    }
+  ]
+}

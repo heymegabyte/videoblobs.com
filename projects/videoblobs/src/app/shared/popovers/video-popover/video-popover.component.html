@@ -1,0 +1,11 @@
+<ion-list class="full-width transparent-background ion-no-padding">
+  <ion-list-header ion-item color="primary">
+    {{ 'Video.PopoverTitle' | translate }}
+  </ion-list-header>
+  <ion-item button color="light" (click)="reportVideo()" lines="none">
+    <ion-icon slot="start" name="megaphone"></ion-icon>
+    <ion-label>
+      {{ 'Video.ReportVideo' | translate }}
+    </ion-label>
+  </ion-item>
+</ion-list>

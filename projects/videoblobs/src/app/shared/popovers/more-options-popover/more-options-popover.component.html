@@ -1,0 +1,120 @@
+<ion-slides #slider [options]="slideOptions">
+  <ion-slide>
+    <ion-list #initialMenu class="full-width transparent-background ion-no-padding" color="primary">
+      <ion-list-header color="primary">
+        <ion-label>
+          {{ 'Popovers.MoreOptionsTitle' | translate }}
+        </ion-label>
+      </ion-list-header>
+      <ion-item detail button color="light" (click)="bookmarkPage()" (mousedown)="slideActive = 'bookmark';"
+        (touchstart)="slideActive = 'follow';">
+        <ion-icon color="cyan" slot="start" name="bookmark"></ion-icon>
+        <ion-label>
+          {{ 'Popovers.BookmarkPage' | translate }}
+        </ion-label>
+      </ion-item>
+      <ion-item detail button color="light" (click)="followUs()" (mousedown)="slideActive = 'follow';"
+        (touchstart)="slideActive = 'follow';">
+        <ion-icon color="blue" slot="start" name="contacts"></ion-icon>
+        <ion-label>
+          {{ 'Popovers.FollowUs' | translate }}
+        </ion-label>
+      </ion-item>
+      <ion-item button color="light" (click)="submitFeedback()" lines="none">
+        <ion-icon color="dark" slot="start" name="megaphone"></ion-icon>
+        <ion-label>
+          {{ 'Popovers.SubmitFeedback' | translate }}
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </ion-slide>
+  <ion-slide *ngIf="slideActive === 'bookmark'; else followUsSlide">
+    <ion-list appMatchHeight [elementToMatch]="initialMenu.el" class="background-light full-width ion-no-padding" color="cyan">
+      <ion-list-header ion-item color="cyan">
+        <ion-label>
+          <ion-icon class="popover-title-back-arrow" name="arrow-back" mode="ios" (click)="prevSlide()"></ion-icon>
+          <span class="popover-title-text">{{ 'Popovers.BookmarkWith' | translate }}</span>
+        </ion-label>
+      </ion-list-header>
+      <ion-row class="icon-container-padding">
+        <ion-col class="ion-no-padding">
+          <ion-button color="pinterest" expand="block" (click)="bookmark.pinterest(bookmarkData)"
+            matTooltip="Pinterest">
+            <ion-icon color="light" name="logo-pinterest" slot="icon-only"></ion-icon>
+          </ion-button>
+        </ion-col>
+        <ion-col class="ion-no-padding">
+          <ion-button color="evernote" expand="block" (click)="bookmark.evernote(bookmarkData)" matTooltip="Evernote">
+            <ion-icon color="light" slot="icon-only" src="/svg/evernote.svg"></ion-icon>
+          </ion-button>
+        </ion-col>
+        <ion-col class="ion-no-padding">
+          <ion-button color="addthis" expand="block" (click)="bookmark.addThis(bookmarkData)" matTooltip="AddThis">
+            <ion-icon color="light" name="add" slot="icon-only"></ion-icon>
+          </ion-button>
+        </ion-col>
+        <ion-col class="ion-no-padding">
+          <ion-button color="pocket" expand="block" (click)="bookmark.pocket(bookmarkData)" matTooltip="Pocket">
+            <ion-icon color="light" slot="icon-only" src="/svg/pocket.svg"></ion-icon>
+          </ion-button>
+        </ion-col>
+        <ion-col class="ion-no-padding">
+          <ion-button color="flipboard" expand="block" (click)="bookmark.flipBoard(bookmarkData)"
+            matTooltip="FlipBoard">
+            <ion-icon color="light" slot="icon-only" src="/svg/flipboard.svg"></ion-icon>
+          </ion-button>
+        </ion-col>
+        <ion-col class="ion-no-padding">
+          <ion-button color="instapaper" expand="block" (click)="bookmark.instapaper(bookmarkData)"
+            matTooltip="Instapaper">
+            <ion-icon color="light" slot="icon-only" src="/svg/instapaper.svg"></ion-icon>
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-list>
+  </ion-slide>
+  <ng-template #followUsSlide>
+    <ion-slide>
+      <ion-list appMatchHeight [elementToMatch]="initialMenu.el" class="background-light full-width ion-no-padding" color="tertiary">
+        <ion-list-header ion-item color="tertiary">
+          <ion-label>
+            <ion-icon class="popover-title-back-arrow" name="arrow-back" mode="ios" (click)="prevSlide()"></ion-icon>
+            <span class="popover-title-text">{{ 'Popovers.FollowUsOn' | translate }}</span>
+          </ion-label>
+        </ion-list-header>
+        <ion-row class="icon-container-padding">
+          <ion-col class="ion-no-padding">
+            <ion-button color="facebook" expand="block" (click)="share.followOn($event, 'Facebook')" matTooltip="Facebook">
+              <ion-icon color="light" name="logo-facebook" slot="icon-only"></ion-icon>
+            </ion-button>
+          </ion-col>
+          <ion-col class="ion-no-padding">
+            <ion-button color="twitter" expand="block" (click)="share.followOn($event, 'Twitter')" matTooltip="Twitter">
+              <ion-icon color="light" name="logo-twitter" slot="icon-only"></ion-icon>
+            </ion-button>
+          </ion-col>
+          <ion-col class="ion-no-padding">
+            <ion-button color="pinterest" expand="block" (click)="share.followOn($event, 'Pinterest')" matTooltip="Pinterest">
+              <ion-icon color="light" name="logo-pinterest" slot="icon-only"></ion-icon>
+            </ion-button>
+          </ion-col>
+          <ion-col class="ion-no-padding">
+            <ion-button color="tumblr" expand="block" (click)="share.followOn($event, 'Tumblr')" matTooltip="Tumblr">
+              <ion-icon color="light" name="logo-tumblr" slot="icon-only"></ion-icon>
+            </ion-button>
+          </ion-col>
+          <ion-col class="ion-no-padding">
+            <ion-button color="youtube" expand="block" (click)="share.followOn($event, 'YouTube')" matTooltip="YouTube">
+              <ion-icon color="light" name="logo-youtube" slot="icon-only"></ion-icon>
+            </ion-button>
+          </ion-col>
+          <ion-col class="ion-no-padding">
+            <ion-button color="instagram" expand="block" (click)="share.followOn($event, 'Instagram')" matTooltip="Instagram">
+              <ion-icon color="light" name="logo-instagram" slot="icon-only"></ion-icon>
+            </ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-list>
+    </ion-slide>
+  </ng-template>
+</ion-slides>

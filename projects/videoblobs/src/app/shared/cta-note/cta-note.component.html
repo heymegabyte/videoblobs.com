@@ -1,0 +1,7 @@
+<ion-item lines="none">
+    <ion-label>{{ note }}</ion-label>
+    <ion-button (click)="ctaClick()" slot="end" size="default">
+        <ion-icon slot="end" [name]="buttonIcon"></ion-icon>
+        {{ buttonText }}
+    </ion-button>
+</ion-item>

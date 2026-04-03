@@ -1,0 +1,304 @@
+:host {
+    --row-height: 195px;
+    --video-width: 349px;
+    display: block;
+    height: 205px;
+    max-width: 900px;
+    margin: 0 auto;
+    // 480 x 360 1.333
+    // 480 x 268 1.79
+
+    .card-container {
+        padding-top: 5px;
+        padding-bottom: 5px;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .video-col,
+    .video-thumbnail,
+    .video-thumbnail-container {
+        width: var(--video-width);
+        max-width: var(--video-width);
+        height: var(--row-height);
+    }
+
+    .video-thumbnail {
+        opacity: 0;
+    }
+
+    .card {
+        height: 195px;
+        margin: 0;
+    }
+
+    .card,
+    .card * {
+        visibility: visible;
+    }
+
+    .video-thumbnail {
+        width: var(--video-width);
+        height: 262px;
+        position: relative;
+        top: -33px;
+    }
+
+    .video-thumbnail-container {
+        cursor: pointer;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .video-thumbnail-overlay {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 100%;
+        width: 100%;
+        opacity: 0;
+        transition: opacity 0.333s ease-in-out;
+        background-color: rgba(0, 0, 0, 0.69);
+    }
+
+    .video-thumbnail {
+        transition: all 0.333s ease-in-out;
+        transform: scale(1);
+        object-fit: cover;
+    }
+
+    .video-thumbnail-container:hover,
+    .video-thumbnail-container:focus {
+        .video-thumbnail-overlay {
+            opacity: 1;
+        }
+
+        .video-thumbnail {
+            transform: scale(1.24);
+        }
+    }
+
+    .hover-play-icon {
+        font-size: 69px;
+        --ion-color-base: #fff !important;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        -webkit-transform: translate(-50%, -50%);
+        -ms-transform: translate(-50%, -50%);
+        transform: translate(-50%, -50%);
+        text-align: center;
+    }
+
+    .video-title {
+        margin: 14px;
+        font-size: 19px;
+        margin-bottom: 0;
+        color: var(--ion-color-primary);
+        max-height: 44px;
+    }
+
+    .video-buttons {
+        min-width: 250px;
+    }
+
+    .video-stats-row,
+    .video-buttons {
+        margin-left: 9px;
+        margin-right: 9px;
+    }
+
+    .mobile-only {
+        display: none;
+    }
+
+    .video-stats-row {
+        padding-left: 5px;
+        padding-right: 5px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    .video-description {
+        padding: 0;
+        padding-left: 14px;
+        padding-right: 14px;
+        max-height: 38px;
+        overflow: hidden;
+    }
+
+    .video-bottom-row {
+        position: absolute;
+        bottom: 7px;
+        width: 100%;
+        padding-right: 18px;
+    }
+
+    .video-hashtag {
+        display: inline-block;
+        margin-left: 2px;
+        margin-right: 2px;
+    }
+
+    .video-hashtag-p {
+        max-height: 39px;
+        overflow: hidden;
+        margin: 0;
+    }
+
+    .video-hashtag-col {
+        height: 54px;
+        max-width: 240px;
+    }
+
+    .icon-button {
+        width: 59px;
+    }
+
+    @media (max-width: 831px) {
+        .video-hashtag-col {
+            display: none;
+        }
+    }
+
+    @media (max-width: 750px) {
+        --row-height: 150px;
+        --video-width: 250px;
+        height: 150px;
+
+        .card {
+            height: 140px;
+        }
+
+        .video-title {
+            font-size: 14px;
+            max-height: 32px;
+        }
+
+        .video-description-row {
+            display: none;
+        }
+    }
+
+    $startingrowheight: 280px;
+    @media (max-width: 619px) {
+        --video-width: 520px;
+        --row-height: #{$startingrowheight};
+        --card-height: calc(var(--row-height) + 69px);
+        height: var(--card-height);
+        max-height: var(--card-height);
+        min-height: var(--card-height);
+        
+        a:before {
+            display: none;
+        }
+
+        .card {
+            height: var(--card-height);
+            max-width: var(--video-width);
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .video-col,
+        .video-thumbnail,
+        .video-thumbnail-container {
+            max-width: 100%;
+        }
+
+        .video-title {
+            font-size: 18px;
+            max-height: 140px;
+            margin-left: 0;
+            margin-right: 0;
+            text-align: center;
+            bottom: 33.3px;
+            left: 0;
+            right: 0;
+            background-color: rgba(var(--ion-color-primary-rgb), 0.69);
+            padding-left: 14px;
+            padding-right: 14px;
+            padding-top: 9px;
+            padding-bottom: 9px;
+
+            a {
+                color: var(--ion-color-light);
+                text-shadow: 1px 2px 1px rgba(var(--ion-color-primary-rgb), 0.69);
+            }
+        }
+
+        .video-thumbnail {
+            top: 0;
+            height: var(--row-height);
+        }
+
+        .video-bottom-row {
+            position: relative;
+            padding-right: 0;
+        }
+        .video-buttons {
+            padding-bottom: 0;
+            margin-left: 0;
+            margin-right: 0;
+            padding-left: 0;
+            padding-right: 0;
+            text-align: center;
+        }
+
+        .video-stats-row, .video-title {
+            display: none;
+            position: absolute;
+            z-index: 1;
+        }
+
+        .video-stats-row {
+            bottom: 0;
+        }
+
+        .mobile-only {
+            display: block;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .card {
+            border-radius: 0;
+            box-shadow: none;
+            border-bottom: 3px solid var(--ion-color-primary);
+        }
+
+        .video-thumbnail-container {
+            border-bottom: 1px solid var(--ion-color-medium)
+        }
+
+        .card-container {
+            padding: 0;
+        }
+    }
+
+    @for $i from 26 through 1 {
+        $maxwidth: 320px + ($i * 10px);
+        $videowidth: 310px + ($i * 10px);
+        @media (max-width: $maxwidth) {
+            --video-width: #{$videowidth};
+        }
+    }
+    
+    @for $i from 10 through 1 {
+        $maxwidth: 320px + ($i * 10);
+        $rowheight: $startingrowheight - ((10 - $i) * 5px);
+        @media (max-width: $maxwidth) {
+            --row-height: #{$rowheight};
+        }
+    }
+}
+
+:host(.first-result) {
+    @media (max-width: 480px) {
+        .card {
+            border-top: 3px solid var(--ion-color-primary);
+        }
+    }
+}

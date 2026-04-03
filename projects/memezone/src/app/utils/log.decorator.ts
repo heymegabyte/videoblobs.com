@@ -1,0 +1,1 @@
+../../../../shared/app/utils/log.decorator.ts

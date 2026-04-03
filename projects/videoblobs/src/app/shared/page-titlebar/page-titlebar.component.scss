@@ -1,0 +1,101 @@
+:host {
+    display: block;
+    width: 100%;
+    z-index: 11;
+    top: 0;
+
+    h1 {
+        text-shadow: 1px 1px rgba(var(--ion-color-light-rgb),0.37);
+        white-space: pre-line;
+        line-height: 1;
+    }
+
+    ion-badge {
+        padding: 3px 6px 3px 6px;
+        text-transform: uppercase;
+    }
+
+    .always-visible {
+        visibility: visible !important;
+    }
+
+    .meta-row {
+        padding-bottom: 5px;
+    }
+
+    .no-left-icon {
+        margin-left: 45px;
+    }
+
+    .page-title {
+        display: inline-block;
+        padding-left: 39px;
+    }
+
+    .title-highlighted {
+        color: var(--ion-color-tertiary);
+        text-shadow: 1px 1px rgba(var(--ion-color-tertiary-rgb), 0.52);
+    }
+
+    .page-title-icon {
+        position: absolute;
+        font-size: 1.8rem;
+    }
+
+    .title-padding {
+        padding-top: 8px;
+    }
+
+    @media (max-width: 690px) {
+        .page-title {
+            padding-left: 0;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .page-title {
+            font-size: 24px;
+        }
+    }
+
+    @media (max-width: 550px) {
+        .page-title {
+            font-size: 21px;
+        }
+    }
+
+    @media (max-width: 500px) {
+        .page-title {
+            letter-spacing: 0;
+        }
+    }
+
+    @media (max-width: 450px) {
+        ion-button {
+            --padding-top: 8px !important;
+            --padding-bottom: 8px !important;
+            --padding-start: 8px !important;
+            --padding-end: 8px !important;
+            width: 40px !important;
+            height: 40px !important;
+        }
+    }
+
+    @media (max-width: 420px) {
+
+        ion-button {
+            --padding-top: 7px !important;
+            --padding-bottom: 7px !important;
+            --padding-start: 7px !important;
+            --padding-end: 7px !important;
+            width: 39px !important;
+            height: 39px !important;
+        }
+    }
+
+    @media (max-width: 390px) {
+        .optional-xxs {
+            display: none;
+        }
+    }
+}

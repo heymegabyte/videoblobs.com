@@ -1,0 +1,16 @@
+<div class="thumbnail-container" (click)="setMedia(media)" (keydown.enter)="onEnterKey()" (focus)="onFocus()"
+  [routerLink]="['/', 'video', media.urlTitleDecoded] | localize">
+  <img class="thumbnail animated faster" [class.fadeIn]="loadImage" [src]="image.getImage(media.id, 'thumbnail')"
+    [alt]="media.title" (load)="loadImage = true" />
+  <div *ngIf="rank" class="rank-container">
+    <span class="rank-indicator center-cell ion-text-center">#{{ rank }}</span>
+  </div>
+  <div class="thumbnail-overlay ion-activatable">
+    <ion-ripple-effect></ion-ripple-effect>
+    <div class="action-buttons">
+      <ion-icon name="heart"></ion-icon>
+    </div>
+    <ion-icon class="hover-play-icon" color="light" name="play"></ion-icon>
+    <h6 class="media-title ion-text-center">{{ media.title }}</h6>
+  </div>
+</div>

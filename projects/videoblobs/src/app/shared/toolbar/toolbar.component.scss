@@ -1,0 +1,26 @@
+:host {
+    .avatar-icon {
+        filter: brightness(0) invert(1);
+    }
+
+    .large-image {
+        font-size: 43px;
+        width: 43px;
+        height: 43px;
+    }
+
+    .large-image-button {
+        height: 56px;
+        min-width: 56px;
+        --padding-top: 0;
+        --padding-start: 0;
+        --padding-bottom: 0;
+        --padding-end: 0;
+    }
+
+    @media (max-width: 540px) {
+        .right-buttons {
+            width: 500px;
+        }
+    }
+}

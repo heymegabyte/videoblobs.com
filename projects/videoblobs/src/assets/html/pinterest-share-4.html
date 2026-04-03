@@ -1,0 +1,270 @@
+<!doctype html>
+<html>
+
+<head>
+    <title>Pinterest Share Image</title>
+    <script src="https://kit.fontawesome.com/d45e26880b.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        window.videoId = urlParams.get('id');
+        window.videoTitle = urlParams.get('title');
+        window.videoViews = urlParams.get('views');
+        window.videoLikes = urlParams.get('likes');
+        window.videoDislikes = urlParams.get('dislikes');
+        // -maxres
+        // -high
+        // -default
+        // -medium
+        window.imageSizes = ['default', 'original', 'thumbnail'];
+        window.currentSize = 'default';
+        window.videoViewTotal = getViews(videoViews);
+        window.videoLikeRatio = getRatio(videoLikes, videoDislikes);
+        function getRatio(likes, dislikes) {
+            const ratio = 100 - (1 - (parseInt(likes) / (parseInt(likes) + parseInt(dislikes)))) * 100;
+            return ratio.toFixed(0);
+        }
+
+        function getViews(views) {
+            if (views > 1000000000) {
+                const billions = views / 1000000000;
+                const fixed = billions.toFixed(2);
+                return fixed + ' billion';
+            } else if (views > 1000000) {
+                const millions = views / 1000000;
+                const fixed = millions.toFixed(2);
+                return fixed + ' million';
+            } else if (views > 1000) {
+                const thousands = views / 1000;
+                const fixed = thousands.toFixed(2);
+                return fixed + ' thousand';
+            } else {
+                return views;
+            }
+        }
+
+        function onImageError() {
+            const index = imageSizes.indexOf(currentSize);
+            if ((index + 1) < imageSizes.length) {
+                currentSize = imageSizes[index + 1];
+                image.src = 'https://image.videoblobs.com/' + videoId + '-' + currentSize + '.jpg';
+            }
+        }
+    </script>
+    <style>
+        @font-face {
+            font-family: 'Montserrat';
+            font-style: normal;
+            font-weight: 800;
+            src: url('../fonts/montserrat-v12-latin-800.eot');
+            src: local('Montserrat ExtraBold'), local('Montserrat-ExtraBold'),
+                url('../fonts/montserrat-v12-latin-800.eot?#iefix') format('embedded-opentype'),
+                url('../fonts/montserrat-v12-latin-800.woff2') format('woff2'),
+                url('../fonts/montserrat-v12-latin-800.woff') format('woff'),
+                url('../fonts/montserrat-v12-latin-800.ttf') format('truetype'),
+                url('../fonts/montserrat-v12-latin-800.svg#Montserrat') format('svg');
+        }
+
+        @font-face {
+            font-family: 'Open Sans';
+            font-style: normal;
+            font-weight: 400;
+            src: url('../fonts/open-sans-v15-latin-regular.eot');
+            src: local('Open Sans Regular'), local('OpenSans-Regular'),
+                url('../fonts/open-sans-v15-latin-regular.eot?#iefix') format('embedded-opentype'),
+                url('../fonts/open-sans-v15-latin-regular.woff2') format('woff2'),
+                url('../fonts/open-sans-v15-latin-regular.woff') format('woff'),
+                url('../fonts/open-sans-v15-latin-regular.ttf') format('truetype'),
+                url('../fonts/open-sans-v15-latin-regular.svg#OpenSans') format('svg');
+        }
+
+
+        @font-face {
+            font-family: 'Open Sans';
+            font-style: normal;
+            font-weight: 700;
+            src: url('../fonts/open-sans-v15-latin-700.eot');
+            src: local('Open Sans Bold'), local('OpenSans-Bold'),
+                url('../fonts/open-sans-v15-latin-700.eot?#iefix') format('embedded-opentype'),
+                url('../fonts/open-sans-v15-latin-700.woff2') format('woff2'),
+                url('../fonts/open-sans-v15-latin-700.woff') format('woff'),
+                url('../fonts/open-sans-v15-latin-700.ttf') format('truetype'),
+                url('../fonts/open-sans-v15-latin-700.svg#OpenSans') format('svg');
+        }
+
+        body {
+            margin: 0;
+        }
+
+        .body-container {
+            width: 600px;
+            height: 671px;
+            display: block;
+            position: relative;
+        }
+
+        .image-container {
+            width: 600px;
+            height: auto;
+        }
+
+        .image-container img {
+            width: 600px;
+            height: auto;
+            float: left;
+        }
+
+        .meta-container {
+            background-image: radial-gradient(#d50000, #b71c1c);
+            width: 100%;
+            height: 100%;
+        }
+
+        .watch-title {
+            top: 14px;
+            text-transform: uppercase;
+            font-size: 32px;
+            letter-spacing: 2px;
+            font-family: 'Montserrat';
+            font-weight: bold;
+            position: relative;
+            top: 14px;
+            text-align: center;
+            color: #263238;
+        }
+
+        #meta-title {
+            position: relative;
+            padding: 14px;
+            font-size: 37px;
+            font-weight: bold;
+            font-family: 'Montserrat';
+            color: white;
+            text-align: center;
+            line-height: 37px;
+        }
+
+        .liked-this-video {
+            text-align: center;
+            color: #263238;
+            margin-top: 5px;
+        }
+
+        #like-ratio {
+            display: inline-block;
+            font-weight: bold;
+            font-family: 'Montserrat';
+            font-size: 83px;
+            line-height: 59px;
+            color: black;
+        }
+
+        .like-text {
+            display: inline-block;
+            font-weight: bold;
+            font-family: 'Montserrat';
+            font-size: 25px;
+            max-width: 220px;
+            text-transform: uppercase;
+            line-height: 21px;
+            text-align: left;
+        }
+
+        #watched-number {
+            text-transform: uppercase;
+            font-size: 37px;
+            font-family: 'Montserrat';
+            font-weight: bold;
+            text-align: center;
+            color: #eceff1;
+        }
+
+        .view-count-views {
+            color: #90a4ae;
+        }
+
+        .underline {
+            text-decoration: underline;
+        }
+
+        .brand-slogan {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .brand-text {
+            display: inline-block;
+            font-size: 26px;
+            font-family: 'Montserrat';
+            font-weight: bold;
+            text-transform: uppercase;
+            line-height: 24px;
+            max-width: 224px;
+            color: #263238;
+        }
+
+        .brand-at {
+            display: inline-block;
+            font-size: 60px;
+            font-family: 'Montserrat';
+            text-transform: uppercase;
+            font-weight: bold;
+            line-height: 34px;
+            position: relative;
+            top: -4px;
+            left: -4px;
+            color: #212121;
+        }
+
+        .brand-logo {
+            display: inline-block;
+            max-width: 240px;
+            position: relative;
+            bottom: -6px;
+            left: -7px;
+        }
+
+        .brand-logo img {
+            max-width: 100%;
+        }
+
+        .fas.fa-thumbs-up {
+            margin-right: 9px;
+            font-size: 69px;
+            top: -6px;
+            position: relative;
+            color: #263238;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="body-container">
+        <div class="image-container">
+            <img id="share-image" onerror="onImageError()" />
+        </div>
+        <div class="meta-container">
+            <div id="meta-title" style="position:relative;top:8px;">Test Title</div>
+            <div id="watched-number" class="watched-this-video">
+            </div>
+            <div class="liked-this-video">
+                <div id="like-ratio"></div>
+                <div class="like-text">of users on YouTube liked this video</div>
+            </div>
+        </div>
+    </div>
+    <script>
+        window.image = document.getElementById('share-image');
+        image.src = 'https://image.videoblobs.com/' + videoId + '.jpg';
+        window.videoTitleEl = document.getElementById('meta-title');
+        videoTitleEl.innerHTML = window.videoTitle;
+        window.likeRatioEl = document.getElementById('like-ratio');
+        likeRatioEl.innerHTML = '<i class="fas fa-thumbs-up"></i>' + videoLikeRatio + '%';
+        window.viewCountEl = document.getElementById('watched-number');
+        viewCountEl.innerHTML = '<span class="view-count-views">Over</span> <span class="underline">' + videoViewTotal + '</span> <span class="view-count-views">views</span>';
+    </script>
+</body>
+
+</html>

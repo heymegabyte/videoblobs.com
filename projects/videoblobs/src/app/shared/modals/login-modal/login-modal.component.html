@@ -1,0 +1,292 @@
+<ion-header slot="fixed">
+  <ion-toolbar color="tertiary" class="hidden-sm">
+    <ion-buttons slot="start">
+      <ion-button (click)="close()">
+        <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>
+      {{ 'Generic.Back' | translate }}
+    </ion-title>
+    <ion-buttons></ion-buttons>
+  </ion-toolbar>
+  <ion-segment (ionChange)="segmentChanged()" [(ngModel)]="segment">
+    <ion-segment-button layout="icon-start" class="min-width-50" value="login" checked>
+      <ion-icon color="light" name="log-in"></ion-icon>
+      <ion-label>{{ 'Generic.Login' | translate }}</ion-label>
+    </ion-segment-button>
+    <ion-segment-button *ngIf="loginProviders.email" layout="icon-start" class="min-width-50" value="signup">
+      <ion-icon color="light" name="person-add"></ion-icon>
+      <ion-label>{{ 'Generic.SignUp' | translate }}</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+</ion-header>
+
+<ion-content>
+  <ng-container *ngIf="segment === 'login'">
+    <ion-grid class="animated fadeIn faster">
+      <ion-row>
+        <ion-col>
+          <p class="ion-no-margin ion-margin-horizontal ion-margin-top">{{ 'LoginModal.LoginSummary' | translate }}</p>
+        </ion-col>
+      </ion-row>
+      <ion-row class="ion-margin-horizontal">
+        <ion-col>
+          <h5 class="ion-text-center">{{ 'LoginModal.SocialNetworkLoginTitle' | translate }}</h5>
+        </ion-col>
+      </ion-row>
+      <ion-row class="ion-margin-horizontal">
+        <ion-col class="ion-no-padding" *ngIf="loginProviders.facebook">
+          <ion-button color="facebook" expand="block" (click)="socialLogin('Facebook')">
+            <ion-icon slot="start" name="logo-facebook"></ion-icon>
+            Facebook
+          </ion-button>
+        </ion-col>
+        <ion-col class="ion-no-padding" *ngIf="loginProviders.twitter">
+          <ion-button color="twitter" expand="block" (click)="socialLogin('Twitter')">
+            <ion-icon slot="start" name="logo-twitter"></ion-icon>
+            Twitter
+          </ion-button>
+        </ion-col>
+        <ion-col class="ion-no-padding" *ngIf="loginProviders.google">
+          <ion-button color="google" expand="block" (click)="socialLogin('Google')">
+            <ion-icon slot="start" name="logo-google"></ion-icon>
+            Google
+          </ion-button>
+        </ion-col>
+        <ion-col class="ion-no-padding" *ngIf="loginProviders.github">
+          <ion-button color="github" expand="block" (click)="socialLogin('GitHub')">
+            <ion-icon slot="start" name="logo-github"></ion-icon>
+            GitHub
+          </ion-button>
+        </ion-col>
+        <ion-col class="ion-no-padding" *ngIf="loginProviders.yahoo">
+          <ion-button color="yahoo" expand="block" (click)="socialLogin('Yahoo')">
+            <ion-icon slot="start" name="logo-yahoo"></ion-icon>
+            Yahoo
+          </ion-button>
+        </ion-col>
+        <ion-col class="ion-no-padding" *ngIf="loginProviders.microsoft">
+          <ion-button color="microsoft" expand="block" (click)="socialLogin('Microsoft')">
+            <ion-icon slot="start" name="logo-windows"></ion-icon>
+            Microsoft
+          </ion-button>
+        </ion-col>
+      </ion-row>
+      <ng-container *ngIf="loginProviders.email">
+        <ion-row>
+          <ion-col>
+            <h5 class="ion-text-center">{{ 'LoginModal.EmailLoginTitle' | translate }}</h5>
+          </ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col>
+            <form [formGroup]="loginForm" (submit)="emailLogin()">
+              <ion-list class="ion-no-padding">
+                <ion-item [class.valid]="loginEmail.valid" [class.invalid]="loginEmail.invalid && loginEmail.dirty">
+                  <ion-label color="primary" position="stacked">{{ 'Generic.EmailAddress' | translate }}</ion-label>
+                  <ion-input formControlName="email" type="email" autocomplete="true"
+                    placeholder="{{ 'Generic.EmailAddress' | translate }}"></ion-input>
+                </ion-item>
+                <div class="form-error-message ion-padding-horizontal">
+                  <small>{{ formErrors.email }}</small>
+                </div>
+                <ion-item [class.valid]="loginPassword.valid"
+                  [class.invalid]="loginPassword.invalid && loginPassword.dirty">
+                  <ion-label color="primary" position="stacked">{{ 'Generic.Password' | translate }}</ion-label>
+                  <ion-input formControlName="password" type="password"
+                    placeholder="{{ 'Generic.Password' | translate }}"></ion-input>
+                </ion-item>
+                <div class="form-error-message ion-padding-horizontal">
+                  <small>{{ formErrors.password }}</small>
+                </div>
+              </ion-list>
+              <app-error-message *ngIf="loginError" [error]="loginError"></app-error-message>
+              <ion-row class="ion-margin-top">
+                <ion-col>
+                  <div class="center-table">
+                    <div class="center-cell ion-text-center">
+                      <a (click)="segment = 'password-reset'">{{ 'LoginModal.PasswordSubmitButton' | translate }}</a>
+                    </div>
+                  </div>
+                </ion-col>
+                <ion-col>
+                  <ion-button color="primary" expand="block" type="submit"
+                    [disabled]="!loginForm.valid || loginError || submitInProgress">{{ 'Generic.Login' | translate }}
+                  </ion-button>
+                </ion-col>
+              </ion-row>
+            </form>
+          </ion-col>
+        </ion-row>
+      </ng-container>
+    </ion-grid>
+  </ng-container>
+  <ng-container *ngIf="segment === 'signup' && loginProviders.email">
+    <ion-grid class="animated fadeIn faster">
+      <ion-row>
+        <ion-col>
+          <p class="ion-no-margin ion-margin-horizontal ion-margin-top">{{ 'LoginModal.RegisterSummary' | translate }}
+          </p>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col>
+          <h5 class="ion-text-center"></h5>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col>
+          <form [formGroup]="registerForm" (submit)="emailRegister()">
+            <ion-list class="ion-no-padding">
+              <ion-item [class.valid]="registerEmail.valid"
+                [class.invalid]="registerEmail.invalid && registerEmail.dirty">
+                <ion-label color="primary" position="stacked">{{ 'Generic.EmailAddress' | translate }}</ion-label>
+                <ion-input formControlName="email" type="email" autocomplete="true"
+                  placeholder="{{ 'Generic.EmailAddress' | translate }}" appTextMask [maskControl]="registerEmail"
+                  maskType="email"></ion-input>
+              </ion-item>
+              <div class="form-error-message ion-padding-horizontal">
+                <small *ngIf="formErrors.email; else noErrorsEmail">{{ formErrors.email }}</small>
+                <ng-template #noErrorsEmail>
+                  <small *ngIf="registerEmail.invalid && registerEmail.dirty">{{ registerEmail.value }} {{
+                    'LoginModal.IsAlreadyTaken' | translate }}.</small>
+                  <small *ngIf="registerEmail.valid">{{ registerEmail.value }} {{ 'LoginModal.IsAvailable' | translate
+                    }}!</small>
+                  <small *ngIf="registerEmail.pending">{{ 'LoginModal.CheckingAvailability' | translate }} {{
+                    registerEmail.value }}.</small>
+                </ng-template>
+              </div>
+              <ion-item [class.valid]="registerUsername.valid"
+                [class.invalid]="registerUsername.invalid && registerUsername.dirty">
+                <ion-label color="primary" position="stacked">{{ 'Generic.Username' | translate }}</ion-label>
+                <ion-input formControlName="username" type="text" placeholder="{{ 'Generic.Username' | translate }}">
+                </ion-input>
+              </ion-item>
+              <div class="form-error-message ion-padding-horizontal">
+                <small *ngIf="formErrors.username; else noErrorsUsername">{{ formErrors.username }}</small>
+                <ng-template #noErrorsUsername>
+                  <small *ngIf="registerUsername.invalid && registerUsername.dirty">{{ registerUsername.value }} {{
+                    'LoginModal.IsAlreadyTaken' | translate }}.</small>
+                  <small *ngIf="registerUsername.valid">{{ registerUsername.value }} {{ 'LoginModal.IsAvailable' |
+                    translate }}!</small>
+                  <small *ngIf="registerUsername.pending">{{ 'LoginModal.CheckingAvailability' | translate }} {{
+                    registerUsername.value }}</small>
+                </ng-template>
+              </div>
+              <ion-item [class.valid]="registerFirstname.valid"
+                [class.invalid]="registerFirstname.invalid && registerFirstname.dirty">
+                <ion-label color="primary" position="stacked">{{ 'Generic.FirstName' | translate }}</ion-label>
+                <ion-input formControlName="firstname" type="text" placeholder="{{ 'Generic.FirstName' | translate }}">
+                </ion-input>
+              </ion-item>
+              <div class="form-error-message ion-padding-horizontal">
+                <small *ngIf="formErrors.firstname">{{ formErrors.firstname }}</small>
+              </div>
+              <ion-item [class.valid]="registerPassword.valid"
+                [class.invalid]="registerPassword.invalid && registerPassword.dirty">
+                <ion-label color="primary" position="stacked">{{ 'Generic.Password' | translate }}</ion-label>
+                <ion-input formControlName="password" type="password"
+                  placeholder="{{ 'Generic.Password' | translate }}"></ion-input>
+              </ion-item>
+              <div class="form-error-message ion-padding-horizontal">
+                <small *ngIf="formErrors.password">{{ formErrors.password }}</small>
+              </div>
+            </ion-list>
+            <app-error-message *ngIf="registerError" [error]="registerError"></app-error-message>
+            <ion-button class="ion-margin-top" color="primary" expand="block" type="submit"
+              [disabled]="!registerForm.valid || registerError || submitInProgress">
+              {{ 'LoginModal.CreateAccount' | translate }}</ion-button>
+          </form>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ng-container>
+  <ng-container *ngIf="segment === 'password-reset' && loginProviders.email">
+    <ion-grid class="animated fadeIn faster">
+      <ion-row>
+        <ion-col>
+          <p class="ion-no-margin ion-margin-horizontal ion-margin-top">{{ 'LoginModal.PasswordSummary' | translate }}
+          </p>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col>
+          <h5 class="ion-text-center">{{ 'LoginModal.PasswordTitle' | translate }}</h5>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col>
+          <form [formGroup]="resetForm" (submit)="resetPassword()">
+            <ion-list class="ion-no-padding">
+              <ion-item [class.valid]="resetEmail.valid" [class.invalid]="resetEmail.invalid && resetEmail.dirty">
+                <ion-label color="primary" position="stacked">{{ 'Generic.EmailAddress' | translate }}</ion-label>
+                <ion-input formControlName="email" type="email" autocomplete="true"
+                  placeholder="{{ 'Generic.EmailAddress' | translate }}"></ion-input>
+              </ion-item>
+              <div class="form-error-message ion-padding-horizontal">
+                <small *ngIf="formErrors.email">{{ formErrors.email }}</small>
+              </div>
+            </ion-list>
+            <app-error-message *ngIf="resetError" [error]="resetError"></app-error-message>
+            <ion-row class="ion-margin-top">
+              <ion-col>
+                <ion-button color="primary" expand="block" type="submit"
+                  [disabled]="!resetForm.valid || resetError || submitInProgress">
+                  {{ 'LoginModal.PasswordSubmitButton' | translate }}</ion-button>
+              </ion-col>
+            </ion-row>
+          </form>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ng-container>
+  <ng-container *ngIf="segment === 'reset-password-confirm' && loginProviders.email">
+    <ion-grid class="animated fadeIn faster">
+      <ion-row>
+        <ion-col>
+          <p class="ion-no-margin ion-margin-horizontal ion-margin-top">
+            {{ 'LoginModal.ResetPasswordConfirmSummary' | translate }}</p>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col>
+          <h5 class="ion-text-center">{{ 'LoginModal.ResetPasswordConfirmTitle' | translate }}</h5>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col>
+          <form [formGroup]="resetPasswordConfirmForm" (submit)="updatePassword()">
+            <ion-list class="ion-no-padding">
+              <ion-item>
+                <ion-label color="primary" position="stacked">{{ 'Generic.EmailAddress' | translate }}</ion-label>
+                <ion-input formControlName="email" readonly type="email"
+                  placeholder="{{ 'Generic.EmailAddress' | translate }}"></ion-input>
+              </ion-item>
+              <ion-item [class.valid]="resetPasswordConfirmPassword.valid"
+                [class.invalid]="resetPasswordConfirmPassword.invalid && resetPasswordConfirmPassword.dirty">
+                <ion-label color="primary" position="stacked">{{ 'LoginModal.ResetPasswordConfirmPassword' | translate
+                  }}</ion-label>
+                <ion-input formControlName="password" type="password"
+                  placeholder="{{ 'LoginModal.ResetPasswordConfirmPassword' | translate }}"></ion-input>
+              </ion-item>
+              <div class="form-error-message ion-padding-horizontal">
+                <small *ngIf="formErrors.password">{{ formErrors.password }}</small>
+              </div>
+            </ion-list>
+            <app-error-message *ngIf="resetPasswordConfirmError" [error]="resetPasswordConfirmError">
+            </app-error-message>
+            <ion-row class="ion-margin-top">
+              <ion-col>
+                <ion-button color="primary" expand="block" type="submit"
+                  [disabled]="!resetPasswordConfirmForm.valid || resetPasswordConfirmError || submitInProgress">
+                  {{ 'LoginModal.ResetPasswordConfirmSubmitButton' | translate }}</ion-button>
+              </ion-col>
+            </ion-row>
+          </form>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ng-container>
+</ion-content>
+<app-modal-legal-footer (close)="close()"></app-modal-legal-footer>

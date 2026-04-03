@@ -1,0 +1,1 @@
+../../../../shared/app/services/favorite.service.ts

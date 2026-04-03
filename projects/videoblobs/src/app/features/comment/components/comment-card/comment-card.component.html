@@ -1,0 +1,24 @@
+<ion-card class="ion-no-margin ion-margin-bottom">
+    <ion-card-header>
+        <ion-card-title class="card-title">
+            <ion-label class="comments-label" [class.comments-label-with-total]="commentsTotal">{{ 'Comments.Comments' | translate }}</ion-label>
+            <ion-badge class="comments-badge" *ngIf="commentsTotal">{{ commentsTotal }}</ion-badge>
+            <div class="comment-buttons">
+                <ion-button
+                    [appTooltip]="(subscribed ? 'Comments.UnsubscribeTooltip' : 'Comments.SubscribeTooltip') | translate"
+                    [fill]="subscribed ? 'solid' : 'outline'" class="titlebar-button ion-no-margin margin-right"
+                    size="small" (click)="subscribe()">
+                    <ion-icon slot="icon-only" name="notifications"></ion-icon>
+                </ion-button>
+                <ion-button *ngIf="commentsTotal" fill="outline" class="sort-button titlebar-button ion-no-margin"
+                    size="small" (click)="openSortOptions($event)">
+                    <ion-icon slot="icon-only" name="funnel"></ion-icon>
+                </ion-button>
+            </div>
+        </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+        <app-comment-reply [conversationId]="conversationId" [replyTo]="conversationId"></app-comment-reply>
+        <app-comment-list [conversationId]="conversationId" [replyTo]="conversationId"></app-comment-list>
+    </ion-card-content>
+</ion-card>

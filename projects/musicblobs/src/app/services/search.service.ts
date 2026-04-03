@@ -1,0 +1,1 @@
+../../../../shared/app/services/search.service.ts

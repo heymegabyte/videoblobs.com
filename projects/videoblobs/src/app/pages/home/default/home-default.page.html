@@ -1,0 +1,150 @@
+<ion-content class="page-content" appMiniPlayer>
+    <ion-slides class="disable-link-hover-effect" #slider [options]="sliderOptions" pager="true"
+        (ionSlideDidChange)="slideChange($event)">
+        <ion-slide>
+            <div class="slide-container slide-0 center-table">
+                <div class="center-cell shift-up-md">
+                    <div class="message-container" #slide0>
+                        <img class="ion-hide-lg-up" src="/assets/images/logos/videoblobs-md.min.png" alt="Welcome to Video Blobs" />
+                        <h1 class="ion-hide-md-down">{{ 'Welcome.HomeOfTheBest' | translate }} <span
+                                class="inline-block">
+                                <ion-icon class="youtube-title-icon" name="logo-youtube" color="youtube"></ion-icon>
+                                YouTube
+                            </span> {{ 'Welcome.Videos' | translate }}</h1>
+                        <h4 [innerHTML]="'Welcome.SlideOneText' | translate"></h4>
+                        <ion-button [routerLink]="['/', 'all', 'popular'] | localize" class="button-margin"
+                            [size]="buttonSize" color="tertiary">
+                            <ion-icon slot="start" name="flame"></ion-icon>
+                            {{ 'Welcome.WatchLitVideos' | translate }}
+                        </ion-button>
+                        <ion-button (click)="learnMore()" class="button-margin" [size]="buttonSize">
+                            <ion-icon slot="start" name="information-circle"></ion-icon>
+                            {{ 'Welcome.LearnMore' | translate }}
+                        </ion-button>
+                    </div>
+                </div>
+                <div class="badge-container">
+                    <app-badge-widget></app-badge-widget>
+                </div>
+            </div>
+        </ion-slide>
+        <ion-slide>
+            <div class="slide-container slide-1 center-table">
+                <div class="center-cell">
+                    <div class="message-container" #slide1>
+                        <h2 class="no-margin-top ion-hide-md-down" [innerHTML]="'Welcome.NoUserSlideTitle' | translate">
+                        </h2>
+                        <h4 [innerHTML]="'Welcome.NoUserSlideDesc' | translate"></h4>
+                        <ion-button (click)="signUp()" class="button-margin" [size]="buttonSize" color="tertiary"
+                            *appBearPeekaboo>
+                            <ion-icon slot="start" name="person-add"></ion-icon>
+                            {{ 'Welcome.SignUp' | translate }}
+                        </ion-button>
+                        <ion-button (click)="exploreCommunity()" class="button-margin" [size]="buttonSize">
+                            <ion-icon slot="start" name="people"></ion-icon>
+                            {{ 'Welcome.ExploreCommunity' | translate }}
+                        </ion-button>
+                    </div>
+                </div>
+            </div>
+        </ion-slide>
+        <ion-slide>
+            <div class="slide-container slide-2 center-table">
+                <div class="center-cell">
+                    <div class="message-container" #slide2>
+                        <h2 class="no-margin-top ion-hide-md-down" [innerHTML]="'Welcome.LeaveReviewTitle' | translate">
+                        </h2>
+                        <h4 [innerHTML]="'Welcome.LeaveReviewDesc' | translate"></h4>
+                        <ion-button (click)="leaveReview()" class="button-margin" [size]="buttonSize" color="tertiary"
+                            *appBearPeekaboo>
+                            <ion-icon slot="start" name="megaphone"></ion-icon>
+                            {{ 'Welcome.LeaveReviewButton' | translate }}
+                        </ion-button>
+                    </div>
+                </div>
+            </div>
+        </ion-slide>
+    </ion-slides>
+    <button *ngIf="activeSlide !== 0" class="swiper-button-prev swiper-button-white" (click)="prevSlide()"></button>
+    <button *ngIf="activeSlide !== 2" class="swiper-button-next swiper-button-white" (click)="nextSlide()"></button>
+    <div class="intro-wrapper" #introduction>
+        <div class="zig-zag-divider">
+            <div class="zig-zag-block zig-zag-block-left"></div>
+            <div class="zig-zag-block zig-zag-block-right"></div>
+        </div>
+        <div class="text-intro margin-bottom-40">
+            <h2 class="welcome ion-text-center" *ngIf="user.username; else stranger">{{ 'Welcome.Welcome' | translate }}
+                <span class="inline-block">
+                    <ion-text color="tertiary">
+                        {{ user.username }}</ion-text>!
+                </span></h2>
+            <ng-template #stranger>
+                <h2 class="welcome ion-text-center">{{ 'Welcome.Welcome' | translate }} <span class="inline-block">
+                        <ion-text color="tertiary">{{ 'Welcome.Stranger' | translate }}
+                        </ion-text>!
+                    </span></h2>
+            </ng-template>
+            <app-cta-note class="ion-hide-sm-down" *ngIf="!user.uid" [note]="'CTA.NoAccount' | translate"
+                (action)="signUp()" buttonIcon="person-add" [buttonText]="'Welcome.SignUp' | translate"></app-cta-note>
+            <div [innerHTML]="'Welcome.Introduction' | translate"></div>
+        </div>
+    </div>
+    <div class="requirements-wrapper">
+        <div class="text-intro ion-text-center">
+            <h3 class="header-pill">{{ 'Welcome.CatalogAcceptanceCriteria' | translate }}</h3>
+            <ion-list class="feature-list" color="light">
+                <ion-item>
+                    <ion-icon name="thumbs-up" slot="start" color="tertiary"></ion-icon>
+                    <ion-label>
+                        <h4 [innerHTML]="'Welcome.AcceptanceCriteriaOneTitle' | translate"></h4>
+                        <p class="ion-hide-sm-down" [innerHTML]="'Welcome.AcceptanceCriteriaOneDesc' | translate"></p>
+                    </ion-label>
+                </ion-item>
+                <ion-item>
+                    <ion-icon name="eye" slot="start" color="primary"></ion-icon>
+                    <ion-label>
+                        <h4 [innerHTML]="'Welcome.AcceptanceCriteriaTwoTitle' | translate"></h4>
+                        <p class="ion-hide-sm-down" [innerHTML]="'Welcome.AcceptanceCriteriaTwoDesc' | translate"></p>
+                    </ion-label>
+                </ion-item>
+                <ion-item>
+                    <ion-icon name="flag" slot="start" color="secondary"></ion-icon>
+                    <ion-label>
+                        <h4 [innerHTML]="'Welcome.AcceptanceCriteriaThreeTitle' | translate"></h4>
+                        <p class="ion-hide-sm-down" [innerHTML]="'Welcome.AcceptanceCriteriaThreeDesc' | translate"></p>
+                        <div class="supported-languages">
+                            <ng-container *ngFor="let lang of supportedLanguages">
+                                <ion-icon [appTooltip]="languageData[lang].translateKey | translate"
+                                    src="/svg/md-{{ languageData[lang].icon }}.svg"></ion-icon>
+                            </ng-container>
+                        </div>
+                    </ion-label>
+                </ion-item>
+                <ion-item lines="none">
+                    <ion-icon name="school" slot="start" color="dark"></ion-icon>
+                    <ion-label>
+                        <h4 [innerHTML]="'Welcome.AcceptanceCriteriaFourTitle' | translate"></h4>
+                        <p class="ion-hide-sm-down" [innerHTML]="'Welcome.AcceptanceCriteriaFourDesc' | translate"></p>
+                    </ion-label>
+                </ion-item>
+            </ion-list>
+        </div>
+    </div>
+    <div class="intro-wrapper">
+        <div class="text-intro">
+            <h2 class="margin-top-40" [innerHTML]="'Welcome.GridSliderTitle' | translate"></h2>
+            <p class="margin-bottom-40" [innerHTML]="'Welcome.GridSliderDesc' | translate"></p>
+        </div>
+        <app-video-grid-slider class="disable-link-hover-effect"></app-video-grid-slider>
+        <div class="text-intro" #community>
+            <blockquote class="groucho">
+                {{ 'Welcome.ThisAppRocks' | translate }}
+                <footer>{{ 'Welcome.FutureYou' | translate }}</footer>
+            </blockquote>
+        </div>
+        <div class="zig-zag-divider inverted">
+            <div class="zig-zag-block zig-zag-block-left"></div>
+            <div class="zig-zag-block zig-zag-block-right"></div>
+        </div>
+    </div>
+</ion-content>

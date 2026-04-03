@@ -1,0 +1,10 @@
+:host {
+    width: 100%;
+    display: block;
+    overflow: hidden;
+
+    .flex-container {
+        display: flex;
+        flex-wrap: wrap;
+    }
+}

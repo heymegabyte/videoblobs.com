@@ -1,0 +1,46 @@
+<ion-header slot="fixed">
+  <ion-toolbar color="tertiary" class="hidden-sm">
+    <ion-buttons slot="start">
+      <ion-button (click)="close()">
+        <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>
+      {{ 'Generic.Back' | translate }}
+    </ion-title>
+    <ion-buttons></ion-buttons>
+  </ion-toolbar>
+  <ion-segment [(ngModel)]="segment">
+    <ion-segment-button value="default" layout="icon-start" class="min-width-100">
+      <ion-icon color="light" name="image"></ion-icon>
+      <ion-label>{{ 'CropImage.Title' | translate }}</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+</ion-header>
+
+<ion-content>
+  <ion-grid class="animated fadeIn faster ion-margin-horizontal" #container>
+    <ion-row>
+      <ion-col>
+        <p class="ion-no-margin" margin-vertical>{{ 'CropImage.Introduction' | translate }}</p>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <div id="croppie" class="full-width" #croppieEl></div>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <small>{{ 'CropImage.LocalFileToUpload' | translate }}: <strong>{{ fileName }}</strong></small>
+      </ion-col>
+    </ion-row>
+    <app-error-message *ngIf="uploadError" [error]="uploadError" margin-bottom></app-error-message>
+    <ion-button (click)="uploadImage()" color="tertiary" [disabled]="!user.uid || uploadStatus !== 'CropImage.UploadAndSaveCustomAvatar'" expand="block">
+      <ion-icon slot="start" name="cloud-upload"></ion-icon>
+      {{ uploadStatus | translate }}
+      <ion-spinner slot="end" name="crescent" *ngIf="uploadStatus !== 'CropImage.UploadAndSaveCustomAvatar'" class="progress-spinner animated fadeIn"></ion-spinner>
+    </ion-button>
+  </ion-grid>
+</ion-content>
+<app-modal-legal-footer (close)="close()"></app-modal-legal-footer>

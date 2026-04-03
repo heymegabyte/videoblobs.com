@@ -1,0 +1,20 @@
+<ion-item>
+  <ion-label position="floating">{{ (editMode ? 'Comments.EditorPlaceholder' : (isReply ? 'Comments.EnterReplyHere' : 'Comments.EnterCommentHere')) | translate:editPlaceholderParams }}</ion-label>
+  <ion-textarea [autofocus]="isReply" autoGrow="true" minlength="1" spellcheck="true" [(ngModel)]="message"></ion-textarea>
+</ion-item>
+<ion-row>
+  <ion-col>
+    <ion-item [disabled]="parentSubscribed" class="comment-subscribe">
+      <ion-label class="subscribe-label">{{ (parentSubscribed ? 'Comments.ParentSubscribed' : 'Comments.Subscribe') | translate }}</ion-label>
+      <ion-checkbox [(ngModel)]="subscribe"></ion-checkbox>
+    </ion-item>
+  </ion-col>
+  <ion-col>
+    <ion-button expand="full" (click)="editMode ? submitEdit() : submitComment()" [disabled]="!validComment || submitting">
+      <ion-icon slot="start" [name]="editMode ? 'undo' : 'chatboxes'"></ion-icon>
+      {{ (editMode ? 'Comments.EditComment' : (isReply ? 'Comments.SubmitReply' : 'Comments.Submit')) | translate }}
+      <ion-spinner slot="end" name="crescent" *ngIf="submitting" class="progress-spinner animated fadeIn">
+      </ion-spinner>
+    </ion-button>
+  </ion-col>
+</ion-row>

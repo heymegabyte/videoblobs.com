@@ -1,0 +1,59 @@
+:host {
+    --star-height: 59px;
+
+    display: block;
+    text-align: center;
+
+    .outer-star-container:hover {
+        .hover-icon {
+            opacity: 0.85;
+        }
+    }
+
+    .outer-star-container:active {
+        .hover-icon {
+            opacity: 1;
+        }
+    }
+
+    .star-container {
+        display: inline-block;
+        position: relative;
+    }
+
+    .side {
+        position: absolute;
+        width: 50%;
+        height: 100%;
+        z-index: 2;
+        cursor: pointer;
+    }
+
+    .static-icon {
+        opacity: 0.59;
+    }
+
+    .hover-icon {
+        position: absolute;
+        opacity: 0.69;
+        z-index: 1;
+        left: 0;
+        top: 0;
+        transition: all 0.333s ease-in-out;
+        color: var(--ion-color-dark-yellow-shade);
+    }
+
+    .left-side {
+        left: 0;
+    }
+
+    .right-side {
+        right: 0;
+    }
+
+    ion-icon {
+        font-size: var(--star-height);
+        width: var(--star-height);
+        height: var(--star-height);
+    }
+}

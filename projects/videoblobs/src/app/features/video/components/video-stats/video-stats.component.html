@@ -1,0 +1,25 @@
+<ion-row class="video-stats-row ion-no-padding" [class.zoomed]="videoPage">
+  <ion-col class="video-stats-title center-table">
+    <div class="video-stats-title-cell center-cell">
+      Video Stats:
+    </div>
+  </ion-col>
+  <ion-col class="video-stats">
+    <ion-badge class="video-stat-badge first-badge" [appTooltip]="'Video.TooltipViews' | translate:viewsParams">
+      <ion-icon class="video-stat-icon" name="eye"></ion-icon>
+      {{ media.views | numberSuffix:[2, translate.currentLang] }}
+    </ion-badge>
+    <ion-badge class="video-stat-badge" [appTooltip]="'Video.TooltipLikeRatio' | translate:likeRatioParams" color="tertiary">
+      <ion-icon class="video-stat-icon" name="thumbs-up"></ion-icon>
+      {{ media.likeRatio | percent: '1.2-2':translate.currentLang }}
+    </ion-badge>
+    <ion-badge class="video-stat-badge" [appTooltip]="'Video.TooltipPlays' | translate:playParams" color="success">
+      <ion-icon class="video-stat-icon" name="play"></ion-icon>
+      {{ media.plays | numberSuffix:[2, translate.currentLang] }}
+    </ion-badge>
+    <ion-badge class="video-stat-badge last-badge" [appTooltip]="'Video.TooltipFavorites' | translate:favoriteParams" color="danger">
+      <ion-icon class="video-stat-icon" name="heart"></ion-icon>
+      {{ media.favorites | numberSuffix:[2, translate.currentLang] }}
+    </ion-badge>
+  </ion-col>
+</ion-row>

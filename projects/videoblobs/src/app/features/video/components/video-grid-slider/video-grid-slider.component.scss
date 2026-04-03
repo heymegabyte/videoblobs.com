@@ -1,0 +1,93 @@
+$sm-breakpoint: 577px;
+$md-breakpoint: 767px;
+$lg-breakpoint: 993px;
+$xl-breakpoint: 1201px;
+
+:host {
+  display: block;
+  position: relative;
+
+  ion-slides {
+    border-top: 3px solid var(--ion-color-dark);
+    border-bottom: 3px solid var(--ion-color-dark);
+  }
+
+  ion-slide {
+    display: block;
+  }
+
+  .slide-title {
+    padding: 14px;
+    position: relative;
+    z-index: 1;
+
+    h3 {
+      margin: 0;
+      color: var(--ion-color-light);
+      font-size: 30px;
+      text-shadow: 1px 1px rgba(0, 0, 0, 0.81);
+    }
+  }
+  // TODO Calculate for each site
+  .gradient-left {
+    background-image: linear-gradient(to right, var(--ion-color-primary), rgb(13, 57, 114));
+  }
+
+  .gradient-middle {
+    background-image: linear-gradient(to right, rgb(13, 57, 114), rgb(26, 64, 172));
+  }
+
+  .gradient-right {
+    background-image: linear-gradient(to right, rgb(26, 64, 172), var(--ion-color-tertiary));
+  }
+
+  @media (max-width: $sm-breakpoint) {
+    .slide-title {
+      h3 {
+        font-size: 22px;
+      }
+    }
+  }
+
+  @media (max-width: 1727px) {
+    // 12 visible
+    app-video-block:nth-last-child(-n + 2) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 1511px) {
+    // 10 visible
+    app-video-block:nth-last-child(-n + 4) {
+        display: none;
+    }
+  }
+
+  @media (max-width: 1295px) {
+    // 12 visible
+    app-video-block:nth-last-child(-n + 2) {
+        display: none;
+    }
+  }
+
+  @media (max-width: 863px) {
+    // 9 visible
+    app-video-block:nth-last-child(-n + 5) {
+        display: none;
+    }
+  }
+
+  @media (max-width: 647px) {
+    // 10 visible
+    app-video-block:nth-last-child(-n + 4) {
+        display: none;
+    }
+  }
+
+  @media (max-width: 359px) {
+    // 5 visible
+    app-video-block:nth-last-child(-n + 4) {
+        display: none;
+    }
+  }
+}

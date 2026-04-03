@@ -1,0 +1,103 @@
+:host {
+
+    .avatar-image {
+        transition: all 0.333s ease-in-out;
+        border-radius: 40px;
+        filter: gray;
+        /* IE6-9 */
+        -webkit-filter: grayscale(1);
+        /* Google Chrome, Safari 6+ & Opera 15+ */
+        filter: grayscale(1);
+    }
+
+    .avatar-image:hover {
+        -webkit-filter: grayscale(0);
+        filter: none;
+    }
+
+    .comment-message-button {
+        margin-bottom: 0;
+    }
+
+    .deleted-user-avatar {
+        background: var(--ion-color-medium);
+        position: relative;
+        top: 7px;
+        font-size: 28px;
+        // top: -24px;
+
+        .shift-up.rate-button {
+            top: -37px;
+        }
+
+        .shift-up-less {
+            top: -47px;
+        }
+
+        .avatar-with-vote {
+            position: relative;
+            top: -40px;
+        }
+    }
+
+    .deleted-user-avatar.comment-deleted {
+        top: 2px;
+    }
+
+    .following-badge {
+        position: absolute;
+        margin-top: -1px;
+        margin-left: 5px;
+    }
+
+    .icon-comment-deleted {
+        top: 2px;
+    }
+
+    .publish-time {
+        position: absolute;
+        right: 0;
+    }
+
+    .publish-time-seperator {
+        margin-left: 5px;
+        margin-right: 5px;
+    }
+
+    .rate-button {
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+    .rate-button:hover {
+        opacity: 0.8;
+    }
+
+    .rate-button:active {
+        opacity: 0.7;
+    }
+
+    .rate-button.selected {
+        color: var(--ion-color-tertiary);
+    }
+
+    .reply-message {
+        --border-color: var(--ion-color-medium);
+    }
+
+    .shift-up {
+        position: relative;
+        top: -24px;
+    }
+
+    .shift-up-less {
+        position: relative;
+        top: -18px;
+    }
+
+    .subscribed-badge {
+        position: absolute;
+        margin-top: -1px;
+        right: 0;
+    }
+}

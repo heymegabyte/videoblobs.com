@@ -1,0 +1,76 @@
+@import '~@angular/material/theming';
+@include mat-core();
+
+$material-primary-color: (
+    50: #E5E6E7,
+    100: #BEC2C3,
+    200: #93999C,
+    300: #677074,
+    400: #475156,
+    500: #263238,
+    600: #222D32,
+    700: #1C262B,
+    800: #171F24,
+    900: #0D1317,
+    A100: #5BB9FF,
+    A200: #28A3FF,
+    A400: #008BF4,
+    A700: #007DDA,
+    contrast: (
+        50: white,
+        100: white,
+        200: white,
+        300: white,
+        400: white,
+        500: white,
+        600: white,
+        700: white,
+        800: white,
+        900: white,
+        A100: white,
+        A200: white,
+        A400: white,
+        A700: white,
+    )
+);
+
+$material-tertiary-color: (
+    50: #E0F3FC,
+    100: #B3E1F8,
+    200: #80CEF3,
+    300: #4DBAEE,
+    400: #26ABEA,
+    500: #009CE6,
+    600: #0094E3,
+    700: #008ADF,
+    800: #0080DB,
+    900: #006ED5,
+    A100: #FCFEFF,
+    A200: #C9E2FF,
+    A400: #96C6FF,
+    A700: #7DB9FF,
+    contrast: (
+        50: white,
+        100: white,
+        200: white,
+        300: white,
+        400: white,
+        500: white,
+        600: white,
+        700: white,
+        800: white,
+        900: white,
+        A100: white,
+        A200: white,
+        A400: white,
+        A700: white,
+    )
+);
+
+$material-primary: mat-palette($material-primary-color);
+$material-accent:  mat-palette($material-tertiary-color);
+$material-warn:    mat-palette($material-primary-color);
+
+$material-theme: mat-light-theme($material-primary, $material-accent, $material-warn);
+
+@include angular-material-theme($material-theme);

@@ -1,0 +1,100 @@
+<ion-item class="reply-message" [style.margin-left]="(replyLevel - 1) * 14 + 'px'">
+    <ion-avatar *ngIf="!comment.deleted && !unknownUser; else unknownAvatar" slot="start" class="ion-text-center">
+        <ion-icon (click)="upvote()" [class.selected]="upvoted" class="shift-up rate-button" name="arrow-round-up">
+        </ion-icon>
+        <a class="avatar-link" [routerLink]="['/', 'user', username, 'favorites'] | localize">
+            <img class="avatar-image shift-up" [src]="avatarSrc">
+        </a>
+        <ion-icon (click)="downvote()" [class.selected]="downvoted" class="shift-up-less rate-button"
+            name="arrow-round-down"></ion-icon>
+    </ion-avatar>
+    <ng-template #unknownAvatar>
+        <ion-avatar slot="start" class="deleted-user-avatar ion-text-center" [class.comment-deleted]="comment.deleted">
+            <ion-icon *ngIf="!comment.deleted" (click)="upvote()" [class.selected]="upvoted"
+                class="shift-up rate-button" name="arrow-round-up">
+            </ion-icon>
+            <ion-icon color="light" class="deleted-user-avatar" style="background-color: transparent;" [class.icon-comment-deleted]="comment.deleted"
+                [class.avatar-with-vote]="!comment.deleted" [name]="comment.deleted ? 'remove-circle-outline' : 'help'">
+            </ion-icon>
+            <ion-icon *ngIf="!comment.deleted" (click)="downvote()" [class.selected]="downvoted"
+                class="shift-up-less rate-button" name="arrow-round-down"></ion-icon>
+        </ion-avatar>
+    </ng-template>
+    <ion-label>
+        <ion-row>
+            <h4>
+                <a *ngIf="!comment.deleted && !unknownUser"
+                    [routerLink]="['/', 'user', username, 'favorites'] | localize">{{ username }}</a>
+                <ion-badge *ngIf="following && !comment.deleted" class="following-badge" color="success">
+                    {{ 'Comments.Following' | translate }}
+                </ion-badge>
+                <ion-text *ngIf="comment.deleted" color="danger">{{ 'Comments.CommentDeletedTitle' | translate }}
+                </ion-text>
+                <ion-text *ngIf="unknownUser && !comment.deleted">{{ 'UnknownUser' | translate }}</ion-text>
+                <ion-badge class="subscribed-badge" *ngIf="subscribed" color="dark">
+                    {{ 'Comments.Subscribed' | translate }}
+                </ion-badge>
+            </h4>
+        </ion-row>
+        <ion-row>
+            <p *ngIf="!comment.deleted">{{ comment.message }}</p>
+            <p *ngIf="comment.deleted"><i>{{ 'Comments.CommentDeleted' | translate }}</i></p>
+        </ion-row>
+        <ion-row>
+            <small class="point-indicator">
+                <strong>
+                    <ion-text [color]="ratingColor">
+                        {{ (comment.rating ? (comment.rating === 1 ? 'Comments.Point' : 'Comments.Points') : 'Comments.NoPoints') | translate:pointsParams }}
+                    </ion-text>
+                </strong>
+            </small>
+            <small class="publish-time" *ngIf="!comment.deleted">
+                <i>{{ 'Comments.Posted' | translate }} {{ comment.publishTime | commentTime }}</i>
+                <span *ngIf="comment.editTime"> <strong class="publish-time-seperator">|</strong>
+                    <i>{{ 'Comments.Editted' | translate }}
+                        {{ comment.editTime | commentTime }}</i>
+                </span>
+            </small>
+            <small class="publish-time" *ngIf="comment.deleted">
+                <i>{{ 'Comments.Deleted' | translate }} {{ comment.deleteTime | commentTime }}</i>
+            </small>
+        </ion-row>
+        <ion-row>
+            <ion-col class="ion-text-right ion-no-padding">
+                <ion-button fill="outline" *ngIf="replyLevel < 4 && !comment.deleted" class="comment-message-button"
+                    (click)="reply();">
+                    <ion-icon slot="start" [name]="showCommentPost ? 'close' : 'chatboxes'"></ion-icon>
+                    {{ (showCommentPost ? 'Comments.CancelReply' : 'Comments.Reply') | translate }}
+                </ion-button>
+                <ion-button color="tertiary" fill="outline" *ngIf="editting" class="comment-message-button"
+                    (click)="editting = false">
+                    <ion-icon slot="start" name="close"></ion-icon>
+                    {{ 'Comments.CancelEdit' | translate }}
+                </ion-button>
+                <ion-button fill="outline" class="comment-message-button" color="secondary"
+                    *ngIf="comment.replies && !viewReplies" (click)="viewReplies = true">
+                    <ion-icon slot="start" name="undo"></ion-icon>
+                    {{ (comment.replies === 1 ? 'Comments.ViewReply' : 'Comments.ViewReplies') | translate:repliesParams }}
+                </ion-button>
+                <ion-button fill="outline" class="comment-message-button" color="tertiary"
+                    *ngIf="(canEdit || replyLevel < 4)" (click)="openOptions($event)">
+                    <ion-icon slot="icon-only" name="more"></ion-icon>
+                </ion-button>
+            </ion-col>
+        </ion-row>
+    </ion-label>
+</ion-item>
+<ng-container *ngIf="editting">
+    <app-comment-reply (commentPosted)="editting = false" [comment]="comment" [conversationId]="conversationId"
+        [parentSubscribed]="parentSubscribed" [replyTo]="comment.id" [editMode]="true">
+    </app-comment-reply>
+</ng-container>
+<ng-container *ngIf="showCommentPost">
+    <app-comment-reply (commentPosted)="showCommentPost = false" [conversationId]="conversationId"
+        [parentSubscribed]="parentSubscribed" [replyTo]="comment.id"></app-comment-reply>
+</ng-container>
+<ng-container *ngIf="viewReplies">
+    <app-comment-list [conversationId]="conversationId" [parentSubscribed]="subscribed" [replyTo]="comment.id"
+        [replyLevel]="replyLevel">
+    </app-comment-list>
+</ng-container>

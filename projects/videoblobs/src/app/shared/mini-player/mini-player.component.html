@@ -1,0 +1,8 @@
+<div #miniPlayer class="player-container animated" [class.zoomOutRight]="closing" [class.zoomIn]="video && !closing">
+  <div class="player-mask center-table">
+    <div class="center-cell ion-text-center" *ngIf="media && !closed">
+      <ion-icon name="close" (click)="closePlayer()"></ion-icon>
+      <ion-icon name="open" [routerLink]="['/', 'video', media.urlTitle] | localize"></ion-icon>
+    </div>
+  </div>
+</div>

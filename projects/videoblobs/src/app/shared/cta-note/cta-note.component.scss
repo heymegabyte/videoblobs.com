@@ -1,0 +1,11 @@
+:host {
+    ion-item {
+        --background: var(--ion-color-tertiary-shade);
+        border-radius: 3px;
+        box-shadow: 1px 1px 4px 1px rgba(var(--ion-color-tertiary-rgb), 0.49);
+    }
+
+    ion-label {
+        color: var(--ion-color-light);
+    }
+}

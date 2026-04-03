@@ -1,0 +1,197 @@
+<ion-header>
+    <ion-toolbar *ngIf="offlineService.online; else offlineHeader" color="primary">
+        <img class="menu-icon" slot="start" src="/assets/icons/favicon-48x48.png">
+        <ion-title>
+            <ion-label>{{ 'Navigate' | translate }}</ion-label>
+        </ion-title>
+    </ion-toolbar>
+    <ng-template #offlineHeader>
+        <ion-toolbar color="danger">
+            <ion-title>
+                {{ 'Offline.CurrentlyOffline' | translate }}
+            </ion-title>
+        </ion-toolbar>
+    </ng-template>
+</ion-header>
+<ion-content color="light" class="disable-link-hover-effect">
+    <ion-list class="global-sidebar-your-pages" [@expand]="viewingPublicUser">
+        <ion-list-header>
+            {{ 'PublicUserPages' | translate:publicUserPagesParams }}
+        </ion-list-header>
+        <ion-menu-toggle auto-hide="false">
+            <ion-item button color="light" [routerLink]="['/', 'user', publicUser.slug, 'favorites'] | localize"
+                routerLinkActive="active-page-link"
+                [routerLinkActiveOptions]="{ exact: false, __change_detection_hack__: publicUser.slug }">
+                <ion-icon color="danger" slot="start" name="heart"></ion-icon>
+                <ion-label>
+                    {{ 'Favorites' | translate }}
+                </ion-label>
+                <ion-badge slot="end">{{ publicUserStats.favorites }}</ion-badge>
+            </ion-item>
+            <ion-item *ngIf="publicUser.publicHistory" button color="light"
+                [routerLink]="['/', 'user', publicUser.slug, 'history'] | localize" routerLinkActive="active-page-link"
+                [routerLinkActiveOptions]="{ exact: false, __change_detection_hack__: publicUser.slug }">
+                <ion-icon color="success" slot="start" name="play"></ion-icon>
+                <ion-label>
+                    {{ 'PlayHistory' | translate }}
+                </ion-label>
+                <ion-badge slot="end">{{ publicUserStats.plays }}</ion-badge>
+            </ion-item>
+            <ion-item button color="light" (click)="openFollowersModal(publicUser)">
+                <ion-icon color="blue" slot="start" name="people"></ion-icon>
+                <ion-label>
+                    {{ 'Followers' | translate }}
+                </ion-label>
+                <ion-badge slot="end">{{ publicUserStats.followers }}</ion-badge>
+            </ion-item>
+            <ion-item button color="light" (click)="openFollowingModal(publicUser)">
+                <ion-icon color="brown" slot="start" name="paw"></ion-icon>
+                <ion-label>
+                    {{ 'Following' | translate }}
+                </ion-label>
+                <ion-badge slot="end">{{ publicUserStats.following }}</ion-badge>
+            </ion-item>
+            <ion-item button color="light" [routerLink]="['/', 'user', publicUser.slug, 'playlists'] | localize"
+                routerLinkActive="active-page-link"
+                [routerLinkActiveOptions]="{ exact: false, __change_detection_hack__: publicUser.slug }">
+                <ion-icon color="dark" slot="start" name="sync"></ion-icon>
+                <ion-label>
+                    {{ 'Playlists' | translate }}
+                </ion-label>
+                <ion-badge slot="end">{{ publicUserStats.playlists }}</ion-badge>
+            </ion-item>
+        </ion-menu-toggle>
+    </ion-list>
+    <ion-list class="global-sidebar-your-pages" [@expand]="!!user.slug">
+        <ion-list-header>
+            {{ 'YourPages' | translate }}
+        </ion-list-header>
+        <ion-menu-toggle auto-hide="false">
+            <ion-item button color="light" [routerLink]="['/', 'user', user.slug, 'favorites'] | localize"
+                routerLinkActive="active-page-link"
+                [routerLinkActiveOptions]="{ exact: false, __change_detection_hack__: user.slug }">
+                <ion-icon color="danger" slot="start" name="heart"></ion-icon>
+                <ion-label>
+                    {{ 'Favorites' | translate }}
+                </ion-label>
+                <ion-badge slot="end">{{ userStats.favorites }}</ion-badge>
+            </ion-item>
+            <ion-item button color="light" [routerLink]="['/', 'user', user.slug, 'history'] | localize"
+                routerLinkActive="active-page-link"
+                [routerLinkActiveOptions]="{ exact: false, __change_detection_hack__: user.slug }">
+                <ion-icon color="success" slot="start" name="play"></ion-icon>
+                <ion-label>
+                    {{ 'PlayHistory' | translate }}
+                </ion-label>
+                <ion-badge slot="end">{{ userStats.plays }}</ion-badge>
+            </ion-item>
+            <ion-item button color="light" (click)="openFollowersModal(user)">
+                <ion-icon color="blue" slot="start" name="people"></ion-icon>
+                <ion-label>
+                    {{ 'Followers' | translate }}
+                </ion-label>
+                <ion-badge slot="end">{{ userStats.followers }}</ion-badge>
+            </ion-item>
+            <ion-item button color="light" (click)="openFollowingModal(user)">
+                <ion-icon color="brown" slot="start" name="paw"></ion-icon>
+                <ion-label>
+                    {{ 'Following' | translate }}
+                </ion-label>
+                <ion-badge slot="end">{{ userStats.following }}</ion-badge>
+            </ion-item>
+            <ion-item button color="light" [routerLink]="['/', 'user', user.slug, 'playlists'] | localize"
+                routerLinkActive="active-page-link"
+                [routerLinkActiveOptions]="{ exact: false, __change_detection_hack__: user.slug }">
+                <ion-icon color="dark" slot="start" name="sync"></ion-icon>
+                <ion-label>
+                    {{ 'Playlists' | translate }}
+                </ion-label>
+                <ion-badge slot="end">{{ userStats.playlists }}</ion-badge>
+            </ion-item>
+        </ion-menu-toggle>
+    </ion-list>
+    <ion-list>
+        <ion-list-header>
+            {{ 'Browse' | translate }}
+        </ion-list-header>
+        <ion-menu-toggle auto-hide="false">
+            <ion-item button color="light" [routerLink]="['/', 'all', 'popular'] | localize"
+                routerLinkActive="active-page-link">
+                <ion-icon color="tertiary" slot="start" name="trophy"></ion-icon>
+                <ion-label>
+                    {{ 'Popular' | translate }}
+                </ion-label>
+            </ion-item>
+            <ion-item button color="light" [routerLink]="['/', 'all', 'latest'] | localize"
+                routerLinkActive="active-page-link">
+                <ion-icon color="tertiary" slot="start" name="time"></ion-icon>
+                <ion-label>
+                    {{ 'Latest' | translate }}
+                </ion-label>
+            </ion-item>
+            <ion-item button color="light" [routerLink]="['/', 'all', 'trending'] | localize"
+                routerLinkActive="active-page-link">
+                <ion-icon color="tertiary" slot="start" name="trending-up"></ion-icon>
+                <ion-label>
+                    {{ 'Trending' | translate }}
+                </ion-label>
+            </ion-item>
+        </ion-menu-toggle>
+    </ion-list>
+    <ion-list>
+        <ion-list-header>
+            {{ 'Categories' | translate }}
+        </ion-list-header>
+        <ion-menu-toggle auto-hide="false">
+            <ng-container *ngFor="let category of categories; let i = index; trackBy: trackByIndex">
+                <ion-item button color="light" [routerLink]="['/', 'category', category.slug, 'popular'] | localize"
+                    routerLinkActive="active-page-link">
+                    <ion-icon color="secondary" slot="start" name="{{ category.icon }}"></ion-icon>
+                    <ion-label>
+                        {{ 'CategoryTitles.' + category.slug | translate }}
+                    </ion-label>
+                </ion-item>
+            </ng-container>
+        </ion-menu-toggle>
+    </ion-list>
+</ion-content>
+<ion-footer class="side-bar-legal">
+    <ion-toolbar color="tertiary">
+        <ion-row>
+            <ion-col class="ion-text-center">
+                <small class="padding-5">
+                    <ion-menu-toggle auto-hide="false">
+                        <a class="light" (click)="changeLanguage()">{{ 'ChangeLanguage' | translate }}</a>
+                        ({{ 'Current' | translate }}: {{ language }})
+                    </ion-menu-toggle>
+                </small>
+            </ion-col>
+        </ion-row>
+        <ion-row>
+            <ion-col class="ion-text-right">
+                <small class="padding-5">
+                    <ion-menu-toggle auto-hide="false"><a class="light"
+                            [routerLink]="['/', 'privacy'] | localize">{{ 'Generic.PrivacyPolicy' | translate }}</a>
+                    </ion-menu-toggle>
+                </small>
+            </ion-col>
+            <ion-col class="ion-text-center" style="max-width: 11px;">
+                |
+            </ion-col>
+            <ion-col class="ion-text-left">
+                <small class="padding-5">
+                    <ion-menu-toggle auto-hide="false"><a class="light"
+                            [routerLink]="['/', 'terms'] | localize">{{ 'Generic.TermsOfService' | translate }}</a>
+                    </ion-menu-toggle>
+                </small>
+            </ion-col>
+        </ion-row>
+        <ion-row>
+            <ion-col class="ion-text-center">
+                <small>© <ion-menu-toggle auto-hide="false"><a class="light" href="https://megabyte.space"
+                            target="_blank">Megabyte LLC</a>
+                    </ion-menu-toggle> 2018 - {{ currentYear }}</small>
+            </ion-col>
+        </ion-row>
+    </ion-toolbar>
+</ion-footer>

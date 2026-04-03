@@ -1,0 +1,14 @@
+{
+  "defaultProject": "videoblobs",
+  "projects": {
+    "videoblobs": {
+      "name": "Video Blobs",
+      "integrations": {
+        "cordova": {}
+      },
+      "type": "angular",
+      "id": "5f704cdb",
+      "root": "projects/videoblobs"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+:host {
+    
+    .takeover-ads {
+        position: fixed;
+        top: 82px;
+        text-align: center;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .takeover-ad {
+        display: inline-block;
+        position: relative;
+        width: auto;
+        top: 0;
+    }
+
+    .takeover-ad-left {
+        left: -450px;
+    }
+
+    .takeover-ad-right {
+        right: -450px;
+    }
+}

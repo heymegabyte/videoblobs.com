@@ -1,0 +1,149 @@
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 800;
+  src: url('./assets/fonts/montserrat-v12-latin-800.eot');
+  src: local('Montserrat ExtraBold'), local('Montserrat-ExtraBold'),
+    url('./assets/fonts/montserrat-v12-latin-800.eot?#iefix') format('embedded-opentype'),
+    url('./assets/fonts/montserrat-v12-latin-800.woff2') format('woff2'),
+    url('./assets/fonts/montserrat-v12-latin-800.woff') format('woff'),
+    url('./assets/fonts/montserrat-v12-latin-800.ttf') format('truetype'),
+    url('./assets/fonts/montserrat-v12-latin-800.svg#Montserrat') format('svg');
+}
+
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 400;
+  src: url('./assets/fonts/open-sans-v15-latin-regular.eot');
+  src: local('Open Sans Regular'), local('OpenSans-Regular'),
+    url('./assets/fonts/open-sans-v15-latin-regular.eot?#iefix') format('embedded-opentype'),
+    url('./assets/fonts/open-sans-v15-latin-regular.woff2') format('woff2'),
+    url('./assets/fonts/open-sans-v15-latin-regular.woff') format('woff'),
+    url('./assets/fonts/open-sans-v15-latin-regular.ttf') format('truetype'),
+    url('./assets/fonts/open-sans-v15-latin-regular.svg#OpenSans') format('svg');
+}
+
+
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 700;
+  src: url('./assets/fonts/open-sans-v15-latin-700.eot');
+  src: local('Open Sans Bold'), local('OpenSans-Bold'),
+    url('./assets/fonts/open-sans-v15-latin-700.eot?#iefix') format('embedded-opentype'),
+    url('./assets/fonts/open-sans-v15-latin-700.woff2') format('woff2'),
+    url('./assets/fonts/open-sans-v15-latin-700.woff') format('woff'),
+    url('./assets/fonts/open-sans-v15-latin-700.ttf') format('truetype'),
+    url('./assets/fonts/open-sans-v15-latin-700.svg#OpenSans') format('svg');
+}
+
+:root {
+  /** primary **/
+  --ion-color-primary: #263238;
+  --ion-color-primary-rgb: 38, 50, 56;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #020E14;
+  --ion-color-primary-tint: #4A565C;
+  --ion-color-primary-hover: #0D191F;
+  --ion-color-primary-active: #000005;
+
+  /** secondary **/
+  --ion-color-secondary: #0D47A1;
+  --ion-color-secondary-rgb: 13, 71, 161;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #00237D;
+  --ion-color-secondary-tint: #316BC5;
+
+  /** tertiary **/
+  --ion-color-tertiary: #009ce6;
+  --ion-color-tertiary-rgb: 0, 156, 230;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #0078C2;
+  --ion-color-tertiary-tint: #24C0FF;
+
+  /** success **/
+  --ion-color-success: #10dc60;
+  --ion-color-success-rgb: 16, 220, 96;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #0ec254;
+  --ion-color-success-tint: #28e070;
+
+  /** warning **/
+  --ion-color-warning: #ffce00;
+  --ion-color-warning-rgb: 255, 206, 0;
+  --ion-color-warning-contrast: #ffffff;
+  --ion-color-warning-contrast-rgb: 255, 255, 255;
+  --ion-color-warning-shade: #e0b500;
+  --ion-color-warning-tint: #ffd31a;
+
+  /** danger **/
+  --ion-color-danger: #f04141;
+  --ion-color-danger-rgb: 245, 61, 61;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #d33939;
+  --ion-color-danger-tint: #f25454;
+
+  /** dark **/
+  --ion-color-dark: #1F1F1F;
+  --ion-color-dark-rgb: 31, 31, 31;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #000000;
+  --ion-color-dark-tint: #676767;
+  --ion-color-dark-hover: #1A1A1A;
+
+  /** medium **/
+  --ion-color-medium: #989aa2;
+  --ion-color-medium-rgb: 152, 154, 162;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #86888f;
+  --ion-color-medium-tint: #a2a4ab;
+
+  /** light **/
+  --ion-color-light: #f4f5f6;
+  --ion-color-light-rgb: 244, 245, 246;
+  --ion-color-light-contrast: #000000;
+  --ion-color-light-contrast-rgb: 0, 0, 0;
+  --ion-color-light-shade-light: #E5E6E7;
+  --ion-color-light-shade: #D0D1D2;
+  --ion-color-light-tint: #ffffff;
+  --ion-color-light-hover: #EAEBEC;
+  --ion-color-light-active: #E0E1E2;
+
+  --ion-font-family: 'Open Sans', -apple-system, sans-serif;
+  --ion-title-font-family: 'Montserrat', -apple-system, sans-serif;
+  --ion-background-color: #ffffff;
+  --ion-background-rgb: 255, 255, 255;
+  --ion-text-color: #141414;
+  --ion-text-color: 20, 20, 20;
+  --ion-backdrop-color: var(--ion-color-dark);
+  --ion-overlay-background-color: var(--ion-color-dark);
+  --ion-border-color: var(--ion-color-tertiary);
+  --ion-box-shadow-color: var(--ion-color-tertiary);
+  --ion-tab-bar-background: var(--ion-color-primary);
+  --ion-tab-bar-background-focused: var(--ion-color-light);
+  --ion-tab-bar-border-color: var(--ion-color-tertiary);
+  --ion-tab-bar-color: var(--ion-color-light);
+  --ion-tab-bar-color-activated: var(--ion-color-tertiary);
+  --ion-toolbar-background: var(--ion-color-primary);
+  --ion-toolbar-border-color: var(--ion-color-tertiary);
+  --ion-toolbar-color: var(--ion-color-light);
+  --ion-toolbar-color-activated: var(--ion-color-light);
+  --ion-toolbar-color-unchecked: var(--ion-color-light-shade);
+  --ion-toolbar-color-checked: var(--ion-color-tint);
+  --ion-item-background: var(--ion-color-light);
+  --ion-item-background-activated: var(--ion-color-light-shade);
+  --ion-item-border-color: var(--ion-color-tertiary);
+  --ion-placeholder-color: var(--ion-color-tertiary-tint);
+
+  .settings-page.logged-out {
+    --background: url("/assets/images/login-to-continue.jpg") no-repeat center center / cover;
+  }
+}

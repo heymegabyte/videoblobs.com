@@ -1,0 +1,1 @@
+../../../../shared/app/models/public-user.model.ts

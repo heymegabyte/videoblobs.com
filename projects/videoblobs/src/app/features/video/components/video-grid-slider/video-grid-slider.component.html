@@ -1,0 +1,22 @@
+<ion-slides [options]="sliderOptions" pager="true" [class.background-tertiary]="activeSlide === 2" (ionSlideDidChange)="slideChange($event)">
+  <ion-slide>
+    <div class="slide-title gradient-left">
+      <h3>Most Loved Videos of All-Time</h3>
+    </div>
+    <app-video-grid [style.height]="gridHeight" [sort]="DataSort.Favorites" (hasFocus)="slideTo(0)" [referenceGrid]="true" (referenceElement)="saveReferenceElement($event)"></app-video-grid>
+  </ion-slide>
+  <ion-slide>
+    <div class="slide-title gradient-middle">
+      <h3>Most Played Videos of All-Time</h3>
+    </div>
+    <app-video-grid [style.height]="gridHeight" [sort]="DataSort.Plays" (hasFocus)="slideTo(1)"></app-video-grid>
+  </ion-slide>
+  <ion-slide>
+    <div class="slide-title gradient-right">
+      <h3>What's Trending on Video Blobs Now</h3>
+    </div>
+    <app-video-grid [style.height]="gridHeight" [sort]="DataSort.Trending" (hasFocus)="slideTo(2)"></app-video-grid>
+  </ion-slide>
+</ion-slides>
+<button *ngIf="activeSlide !== 0" class="swiper-button-prev swiper-button-white" (click)="prevSlide()"></button>
+<button *ngIf="activeSlide !== 2" class="swiper-button-next swiper-button-white" (click)="nextSlide()"></button>

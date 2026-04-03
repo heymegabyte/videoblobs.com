@@ -1,0 +1,16 @@
+{
+    "comment-editted-body": "It was edited to, \"{{0.reply}}\"",
+    "comment-editted-title": "A Comment You Are Subscribed to Was Editted",
+    "comment-new-reply-body": "{{0.user}} replied, \"{{1.reply}}\"",
+    "comment-new-reply-title": "{{0.user}} Replied to Your Comment",
+    "comment-new-reply-title-watcher": "{{0.user}} Replied to a Comment You Are Watching",
+    "comment-1-point-body": "You said, \"{{0.reply}}\"",
+    "comment-1-point-title": "Your Comment Was Given a Point!",
+    "comment-5-point-body": "You said, \"{{0.reply}}\"",
+    "comment-5-point-title": "Congratulations - Your Comment Has Received 5 Points so Far!",
+    "comment-10-point-body": "You said, \"{{0.reply}}\"",
+    "comment-10-point-title": "Wowza! Your Comment Has Reached 10 Points!",
+    "comment-25-point-body": "You said, \"{{0.reply}}\"",
+    "comment-25-point-title": "GOOOOAAALL! A Comment You Made Has Reached 25 Points!",
+    "comment-unknown-user": "Unknown User"
+}

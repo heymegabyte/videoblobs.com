@@ -1,0 +1,93 @@
+stages:
+  - docker
+  - test
+  - build
+  - post
+
+update container image:
+  image: docker:git
+  services:
+    - docker:dind
+  stage: docker
+  only:
+    - docker
+  script:
+    - docker login -u gitlab-ci-token -p $CI_BUILD_TOKEN $DOCKER_REGISTRY
+    - docker build -t $DOCKER_REGISTRY/$DOCKER_PROJECT_GROUP/$DOCKER_PROJECT_NAME ./misc/build
+    - docker push $DOCKER_REGISTRY/$DOCKER_PROJECT_GROUP/$DOCKER_PROJECT_NAME
+  tags:
+    - docker
+
+android build:
+  image: $DOCKER_REGISTRY/$DOCKER_PROJECT_GROUP/$DOCKER_PROJECT_NAME:latest
+  stage: build
+  environment:
+    name: android
+  only:
+    - android
+    - production
+  cache:
+    key: ${CI_COMMIT_REF_NAME}
+    paths:
+      - node_modules/
+  script:
+    - npm install
+    - ionic cordova build android --prod --release
+    - jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore release-key.jks platforms/android/bin/android-release-unsigned.apk
+    - zipalign -v 4 platforms/android/bin/android-release-unsigned.apk platforms/android/bin/android-release-signed.apk
+    - apksigner verify platforms/android/bin/android-release-signed.apk
+  artifacts:
+    paths:
+      - platforms/android/bin/android-release-signed.apk
+      - platforms/android/bin/android-release-unsigned.apk
+  tags:
+    - android
+
+test master:
+  image: node:latest
+  stage: test
+  environment:
+    name: master
+  cache:
+    key: ${CI_COMMIT_REF_NAME}
+    paths:
+      - node_modules/
+  only:
+    - master
+    - production
+  script:
+    - npm install
+    - ionic build --prod
+    - cd functions
+    - npm install
+    - npm run build
+  artifacts:
+    paths:
+      - www/
+      - functions/dist/
+  tags:
+    - test
+
+deploy to production:
+  image: node:latest
+  stage: build
+  environment:
+    name: production
+    url: $PRODUCTION_WEBSITE_URL
+  cache:
+    key: ${CI_COMMIT_REF_NAME}
+    paths:
+      - node_modules/
+  only:
+    - production
+  script:
+    - npm install
+    - ionic build --prod
+    - firebase use --token $FIREBASE_DEPLOY_KEY $FIREBASE_PROJECT_ID
+    - firebase deploy -m "Pipeline $CI_PIPELINE_ID, build $CI_BUILD_ID" --non-interactive --token $FIREBASE_DEPLOY_KEY
+    - node ./misc/generator/post-deploy.js
+  artifacts:
+    paths:
+      - www/
+  tags:
+    - firebase

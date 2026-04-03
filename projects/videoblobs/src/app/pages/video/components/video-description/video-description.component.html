@@ -1,0 +1,9 @@
+<div class="video-description-container" [@expand]="descriptionOpen">
+  <p #descriptionParagraph class="ion-no-margin" [innerHTML]="media.description | linkify"></p>
+</div>
+<ion-button *ngIf="!hideReadMore" class="read-more-button" size="small" fill="outline"
+  (click)="descriptionOpen = !descriptionOpen">
+  <ion-icon slot="start" [name]="descriptionOpen ? 'close' : 'eye'"></ion-icon>
+  <ng-container *ngIf="!descriptionOpen">{{ 'ReadMore' | translate }}</ng-container>
+  <ng-container *ngIf="descriptionOpen">{{ 'ReadLess' | translate }}</ng-container>
+</ion-button>

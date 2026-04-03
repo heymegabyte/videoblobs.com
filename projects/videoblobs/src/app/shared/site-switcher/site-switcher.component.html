@@ -1,0 +1,14 @@
+<div class="switch-wrapper cursor-pointer" [class.expanded]="expandPartners" (mouseenter)="mouseEnter()"
+    (mouseleave)="mouseLeave()">
+    <div class="site-logo no-outline ion-activatable" [routerLink]="['/', 'welcome'] | localize"
+        routerLinkActive="active-page-link">
+        <img class="logo" [src]="siteLogo" [alt]="appAlt">
+    </div>
+    <div class="partner-site" [@expand]="expandPartners" *ngFor="let partner of partners;">
+        <div class="partner-site-logo ion-activatable">
+            <a class="cursor-pointer disable-effect" [href]="partner.url">
+                <img [src]="partner.logo" [alt]="partner.name" />
+            </a>
+        </div>
+    </div>
+</div>

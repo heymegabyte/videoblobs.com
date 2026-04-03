@@ -1,0 +1,82 @@
+{
+  "cloudflare": {
+    "accountId": "84fa0d1b16ff8086dd958c468ce7fd59",
+    "email": "brian@enviedsolutions.com",
+    "apiKey": "***REDACTED-SECRET***",
+    "namespaceId": "d5a772440c764a79994fdc5aa4cecfb6",
+    "variableBinding": "html"
+  },
+  "languages": [
+    "en",
+    "es",
+    "fr",
+    "ja",
+    "zh"
+  ],
+  "openSearch": {
+    "common": {
+      "AdultContent": "true",
+      "Developer": "Brian Zalewski @ https://megabyte.space",
+      "Image16": "https://videoblobs.com/assets/icons/favicon-16x16.ico",
+      "Image32": "https://videoblobs.com/assets/icons/favicon-32x32.ico",
+      "Image64": "https://videoblobs.com/assets/icons/favicon-64x64.png",
+      "InputEncoding": "UTF-8",
+      "openSearchResultsAPI": "api/opensearch/results",
+      "openSearchSuggestionAPI": "api/opensearch/suggestions",
+      "OutputEncoding": "UTF-8",
+      "ShortName": "Video Blobs",
+      "SyndicationRight": "open"
+    },
+    "en": {
+      "Attribution": "Copyright Megabyte LLC. All Rights Reserved.",
+      "Description": "Looking for a way to find viral Creative Commons videos? Use Video Blobs to find trending, viral videos in many different categories. The catalog only adds videos that are trending on other video sites.",
+      "Language": "en",
+      "LongName": "The Creative Commons Video Library | Video Blobs",
+      "openSearchFileName": "opensearch.xml",
+      "search": "search",
+      "Tags": "videos blobs VideoBlobs CreativeCommons CC free viral trending popular search app android ios SocialNetwork notifications email film animation music ShortMovies movies comedy documentary education entertainment"
+    },
+    "es": {
+      "Attribution": "",
+      "Description": "",
+      "Language": "es",
+      "LongName": "",
+      "openSearchFileName": "opensearch-es.xml",
+      "search": "es/search",
+      "Tags": ""
+    },
+    "fr": {
+      "Attribution": "",
+      "Description": "",
+      "Language": "fr",
+      "LongName": "",
+      "openSearchFileName": "opensearch-fr.xml",
+      "search": "fr/search",
+      "Tags": ""
+    },
+    "ja": {
+      "Attribution": "",
+      "Description": "",
+      "Language": "ja",
+      "LongName": "",
+      "openSearchFileName": "opensearch-ja.xml",
+      "search": "ja/search",
+      "Tags": ""
+    },
+    "zh": {
+      "Attribution": "",
+      "Description": "",
+      "Language": "zh",
+      "LongName": "",
+      "openSearchFileName": "opensearch-zh.xml",
+      "search": "zh/search",
+      "Tags": ""
+    }
+  },
+  "hashes": {
+    "CopyrightPolicyContentenmd": "11ea73986859d0c07170393959740910",
+    "PrivacyPolicyContentenmd": "ede2263106480122281b4b33f075a3fc",
+    "TermsOfServiceContentenmd": "d693e576e588f5ad75595288310d3610",
+    "gitkeep": ""
+  }
+}

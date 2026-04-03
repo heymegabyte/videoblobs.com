@@ -1,0 +1,38 @@
+:host {
+    .history-description {
+        line-height: 1.24;
+    }
+
+    .history-icon {
+        margin-right: 18px;
+    }
+
+    .history-item {
+        height: 72px;
+    }
+
+    .history-label {
+        line-height: 1;
+        display: table;
+        height: 50px;
+    }
+
+    .history-label-text {
+        display: table-cell;
+        vertical-align: middle;
+    }
+
+    .today {
+        display: none;
+    }
+
+    .today:first-child {
+        display: block;
+    }
+
+    @media (max-width: 370px) {
+        .history-description {
+            font-size: 0.59rem;
+        }
+    }
+}

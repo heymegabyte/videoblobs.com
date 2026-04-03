@@ -1,0 +1,8 @@
+<div class="outer-star-container" (mouseleave)="mouseLeave()">
+    <div class="star-container" *ngFor="let i of [1, 2, 3, 4, 5];">
+        <div class="side left-side" (mouseenter)="mouseEnter(i - 1, 0.5)" (click)="setRating(i - 1, 0.5)"></div>
+        <div class="side right-side" (mouseenter)="mouseEnter(i - 1, 1)" (click)="setRating(i - 1, 1)"></div>
+        <ion-icon class="static-icon" [name]="getIcon(i)" color="dark-yellow"></ion-icon>
+        <ion-icon class="hover-icon" [name]="getHoverIcon(i)" color="dark-yellow"></ion-icon>
+    </div>
+</div>

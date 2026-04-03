@@ -1,0 +1,1 @@
+../../../../shared/app/utils/listing-page.base.ts

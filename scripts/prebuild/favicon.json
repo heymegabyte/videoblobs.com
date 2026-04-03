@@ -1,0 +1,64 @@
+{
+  "masterPicture": "C:\\Users\\blzal\\OneDrive\\Documents\\Websites\\Space\\Video-Blobs\\scripts\\prebuild\\build/../../../projects/videoblobs/src/assets/images/logos/icon-color.svg",
+  "iconsPath": "/",
+  "design": {
+    "ios": {
+      "pictureAspect": "backgroundAndMargin",
+      "backgroundColor": "#ffffff",
+      "margin": "28%",
+      "assets": {
+        "ios6AndPriorIcons": true,
+        "ios7AndLaterIcons": true,
+        "precomposedIcons": true,
+        "declareOnlyDefaultIcon": true
+      },
+      "appName": "Video Blobs"
+    },
+    "desktopBrowser": {},
+    "windows": {
+      "pictureAspect": "whiteSilhouette",
+      "backgroundColor": "#263238",
+      "onConflict": "override",
+      "assets": {
+        "windows80Ie10Tile": true,
+        "windows10Ie11EdgeTiles": {
+          "small": true,
+          "medium": true,
+          "big": true,
+          "rectangle": true
+        }
+      },
+      "appName": "Video Blobs"
+    },
+    "androidChrome": {
+      "pictureAspect": "backgroundAndMargin",
+      "margin": "29%",
+      "backgroundColor": "#263238",
+      "themeColor": "#263238",
+      "manifest": {
+        "name": "Video Blobs",
+        "display": "standalone",
+        "orientation": "notSet",
+        "onConflict": "override",
+        "declared": true
+      },
+      "assets": {
+        "legacyIcon": true,
+        "lowResolutionIcons": true
+      }
+    },
+    "safariPinnedTab": {
+      "pictureAspect": "silhouette",
+      "themeColor": "#009ce6"
+    }
+  },
+  "settings": {
+    "compression": 1,
+    "scalingAlgorithm": "Mitchell",
+    "errorOnImageTooSmall": false,
+    "readmeFile": false,
+    "htmlCodeFile": false,
+    "usePathAsIs": false
+  },
+  "dest": "C:\\Users\\blzal\\OneDrive\\Documents\\Websites\\Space\\Video-Blobs\\scripts\\prebuild\\build/../../../projects/videoblobs/tmp"
+}

@@ -1,0 +1,92 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "functions": {
+    "predeploy": [
+      "npm --prefix $RESOURCE_DIR run lint",
+      "npm --prefix $RESOURCE_DIR run build"
+    ]
+  },
+  "hosting": {
+    "appAssociation": "AUTO",
+    "public": "www",
+    "postdeploy": [
+      "npm run afterdeploy"
+    ],
+    "trailingSlash": false,
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "headers": [{
+        "source": "**",
+        "headers": [{
+          "key": "Cache-Control",
+          "value": "max-age=0, must-revalidate"
+        }]
+      },
+      {
+        "source": "**/*.@(jpg|jpeg|gif|png|svg|json|ico|xml|js|css|woff2|eot|woff|ttf|map|txt)$",
+        "headers": [{
+          "key": "Cache-Control",
+          "value": "max-age=31536000"
+        }]
+      },
+      {
+        "source": "manifest.json",
+        "headers": [{
+          "key": "Content-Type",
+          "value": "application/manifest+json"
+        }]
+      },
+      {
+        "source": "sw.js",
+        "headers": [{
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }]
+      }
+    ],
+    "rewrites": [
+      {
+        "source": "/api/**",
+        "function": "API"
+      },
+      {
+        "source": "/**/rss.xml",
+        "function": "API"
+      },
+      {
+        "source": "/sitemap.xml",
+        "destination": "/sitemap-index.xml"
+      },
+      {
+        "source": "/sitemap-index.xml",
+        "function": "API"
+      },
+      {
+        "source": "/**sitemap.xml",
+        "function": "API"
+      },
+      {
+        "source": "/",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/@(copyright|privacy|terms|infringement|welcome)",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/@(category|favorites|history|all|user|settings|video|es|fr|ja|zh)/**",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/**",
+        "dynamicLinks": true
+      }
+    ]
+  }
+}

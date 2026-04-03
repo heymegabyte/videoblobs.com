@@ -1,0 +1,1 @@
+../../../../shared/app/models/bookmark.model.ts

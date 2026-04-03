@@ -1,0 +1,117 @@
+:host {
+
+    .video-page {
+        max-width: 880px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    app-video-player {
+        width: 100%;
+        display: block;
+        max-height: 500px;
+    }
+
+    .title-border {
+        letter-spacing: 1px;
+        border-left: 4px solid var(--ion-color-secondary);
+        padding-left: 14px;
+    }
+
+    .buttons-col {
+        position: relative;
+        top: 1px;
+    }
+
+    .ad-col {
+        width: 315px;
+        max-width: 315px;
+        padding-left: 5px;
+    }
+
+    .meta-description-comments {
+        width: calc(100% - 315px);
+        max-width: calc(100% - 315px);
+    }
+
+    @media (max-width: 814px) {
+        .meta-description-comments {
+            max-width: calc(100% - 175px);
+            width: calc(100% - 175px);
+        }
+
+        .ad-col {
+            max-width: 175px;
+            width: 175px;
+        }
+    }
+
+    @media (max-width: 720px) {
+        .buttons-col {
+            padding-top: 0;
+            flex: none;
+        }
+
+        .stats-col {
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        .title-border {
+            font-size: 24px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .meta-description-comments {
+            max-width: calc(100% - 135px);
+            width: calc(100% - 135px);
+        }
+
+        .ad-col {
+            max-width: 135px;
+            width: 135px;
+        }
+    }
+
+    @media (max-width: 500px) {
+        .title-border {
+            font-size: 21px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .border-top {
+            border-top: 3px solid var(--ion-color-medium);
+        }
+
+        .after-comments-ad {
+            margin-top: 10px;
+        }
+
+        .description {
+            background-color: white;
+
+            ion-card-header {
+                background-color: white;
+            }
+        }
+
+        .margin-bottom-mobile {
+            margin-bottom: 11px;
+        }
+
+        .meta-description-comments {
+            max-width: 100%;
+            width: 100%;
+            padding: 0;
+
+            ion-card {
+                border-radius: 0;
+                box-shadow: none;
+                margin-bottom: 0;
+                border-top: 3px solid var(--ion-color-medium);
+            }
+        }
+    }
+}

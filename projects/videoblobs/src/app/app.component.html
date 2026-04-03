@@ -1,0 +1,13 @@
+<ion-app>
+  <ion-split-pane when="xl" contentId="split-pane-content">
+    <ion-menu contentId="split-pane-content">
+      <app-side-menu></app-side-menu>
+    </ion-menu>
+    <ion-content id="split-pane-content" class="ion-page" main>
+      <app-toolbar></app-toolbar>
+      <ion-router-outlet class="main-router"></ion-router-outlet>
+    </ion-content>
+  </ion-split-pane>
+  <app-popover-animation *ngIf="heartAnimation" (close)="heartAnimation = false"></app-popover-animation>
+  <app-mini-player [style.display]="displayStyle" (displayChange)="displayStyle = $event"></app-mini-player>
+</ion-app>

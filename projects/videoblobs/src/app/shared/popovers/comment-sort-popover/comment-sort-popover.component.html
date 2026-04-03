@@ -1,0 +1,17 @@
+<ion-list color="primary" class="full-width transparent-background ion-no-padding">
+  <ion-list-header color="primary">
+    {{ 'Comments.Sort' | translate }}
+  </ion-list-header>
+  <ion-item button color="light" (click)="orderBy(CommentSort.Latest); close();">
+    <ion-icon slot="start" name="time"></ion-icon>
+    <ion-label>
+      {{ 'Comments.SortNewest' | translate }}
+    </ion-label>
+  </ion-item>
+  <ion-item button color="light" (click)="orderBy(CommentSort.Rating); close();">
+    <ion-icon slot="start" name="trophy"></ion-icon>
+    <ion-label>
+      {{ 'Comments.SortTop' | translate }}
+    </ion-label>
+  </ion-item>
+</ion-list>

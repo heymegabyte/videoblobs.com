@@ -1,0 +1,61 @@
+<ion-header slot="fixed">
+  <ion-toolbar color="tertiary" class="hidden-sm">
+    <ion-buttons slot="start">
+      <ion-button (click)="close()">
+        <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>
+      {{ 'Generic.Back' | translate }}
+    </ion-title>
+    <ion-buttons></ion-buttons>
+  </ion-toolbar>
+  <ion-segment [(ngModel)]="segment">
+    <ion-segment-button layout="icon-start" value="default" class="min-width-100">
+      <ion-icon color="light" name="megaphone"></ion-icon>
+      <ion-label>{{ 'Feedback.SubmitFeedbackTitle' | translate }}</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+</ion-header>
+
+<ion-content>
+
+
+  <ion-grid class="animated fadeIn faster">
+    <ion-row>
+      <ion-col>
+        <p class="ion-text-center ion-no-margin ion-margin-horizontal ion-margin-top">{{ 'Feedback.Introduction' | translate }}</p>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <h5 class="ion-text-center">{{ 'Feedback.EnterFeedbackHere' | translate }}</h5>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <form [formGroup]="feedbackForm">
+          <ion-list class="ion-no-padding">
+            <ion-item>
+              <ion-label color="primary" position="stacked">{{ 'Feedback.InputTitle' | translate }}</ion-label>
+              <ion-textarea formControlName="feedback" rows="4" placeholder="{{ 'Feedback.Placeholder' | translate }}">
+              </ion-textarea>
+            </ion-item>
+            <div class="form-error-message ion-padding-horizontal">
+              <small>{{ formErrors.feedback }}</small>
+            </div>
+          </ion-list>
+          <h5 class="ion-text-center">{{ 'Feedback.WhatRating' | translate }}</h5>
+          <app-star-rating (selectedRating)="setRating($event)"></app-star-rating>
+          <app-error-message *ngIf="feedbackError" [error]="feedbackError"></app-error-message>
+          <ion-button class="ion-margin-top" color="primary" expand="block"
+            [disabled]="feedbackError || submitInProgress || (!feedbackForm.valid && !rating)" (click)="submitFeedback()">
+            <ion-icon slot="start" name="megaphone"></ion-icon>
+            {{ 'Generic.Submit' | translate }}
+          </ion-button>
+        </form>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
+<app-modal-legal-footer (close)="close()"></app-modal-legal-footer>

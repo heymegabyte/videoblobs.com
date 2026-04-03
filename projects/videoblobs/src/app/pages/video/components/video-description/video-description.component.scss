@@ -1,0 +1,18 @@
+:host {
+    .video-description-container {
+        overflow: hidden;
+        display: block;
+    }
+
+    p {
+        white-space: pre-line;
+    }
+
+    .read-more {
+        height: auto;
+    }
+
+    .read-more-button {
+        margin-left: 0;
+    }
+}

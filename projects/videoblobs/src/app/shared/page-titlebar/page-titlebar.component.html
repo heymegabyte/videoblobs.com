@@ -1,0 +1,78 @@
+<ion-toolbar class="always-visible page-titlebar" color="dark">
+  <ion-buttons slot="start" *ngIf="pageType !== pageTypes.Settings">
+    <ion-button class="optional-xxs" color="rss" (click)="openRSS($event)" [appTooltip]="'TitleBar.RSS' | translate">
+      <ion-icon slot="icon-only" name="logo-rss"></ion-icon>
+    </ion-button>
+    <ion-button color="tertiary" (click)="showShareMenu($event)" [appTooltip]="'TitleBar.Share' | translate">
+      <ion-icon slot="icon-only" name="share"></ion-icon>
+    </ion-button>
+  </ion-buttons>
+  <ion-buttons slot="primary">
+    <ion-button *ngIf="pageType === pageTypes.Category" color="yellow" (click)="togglePreference()"
+      [appTooltip]="preferenceTooltip | translate">
+      <ion-icon *ngIf="preferenceLevel === 'full'" name="star" slot="icon-only"></ion-icon>
+      <ion-icon *ngIf="preferenceLevel === 'half'" name="star-half" slot="icon-only"></ion-icon>
+      <ion-icon *ngIf="preferenceLevel === 'none'" name="star-outline" slot="icon-only"></ion-icon>
+    </ion-button>
+    <ion-button *ngIf="pageType === pageTypes.Favorites && !otherUser" color="medium"
+      [appTooltip]="'TitleBar.FavoritesReorder' | translate">
+      <ion-icon name="reorder" slot="icon-only"></ion-icon>
+    </ion-button>
+    <ion-button
+      *ngIf="(pageType === pageTypes.Favorites || pageType === pageTypes.History || pageType === pageTypes.Playlists) && otherUser"
+      color="brown" [appTooltip]="'TitleBar.FollowUser' | translate:followUserParams">
+      <ion-icon name="paw" slot="icon-only"></ion-icon>
+    </ion-button>
+    <ion-button *ngIf="pageType === pageTypes.History && !otherUser" color="medium"
+      [appTooltip]="(user.features.publicHistory ? 'TitleBar.MakePlayHistoryPrivate' : 'TitleBar.MakePlayHistoryPublic') | translate"
+      (click)="toggleHistoryVisibility()">
+      <ion-icon [name]="user.features.publicHistory ? 'eye' : 'eye-off'" slot="icon-only"></ion-icon>
+    </ion-button>
+    <ion-button *ngIf="pageType === pageTypes.Playlists && !otherUser" color="success"
+      [appTooltip]="'TitleBar.CreateEmptyPlaylist' | translate">
+      <ion-icon name="add-circle" slot="icon-only"></ion-icon>
+    </ion-button>
+    <ion-button [class.optional-xxs]="pageType !== pageTypes.Search" color="light"
+      [appTooltip]="'TitleBar.More' | translate" (click)="openMoreMenu($event)">
+      <ion-icon slot="icon-only" name="more"></ion-icon>
+    </ion-button>
+  </ion-buttons>
+  <ion-title class="ion-no-padding">
+    <ion-row [class.title-padding]="pageType !== pageTypes.Settings">
+      <ion-col [class.no-left-icon]="pageType === pageTypes.Settings" class="ion-text-center ion-no-padding">
+        <ion-icon *ngIf="iconName && showIcon" class="page-title-icon animated" [name]="iconName" [color]="iconColor" [ngClass]="hoveringIcon ? iconAnimation : null" (mouseenter)="hoveringIcon = true" (mouseleave)="hoveringIcon = false"></ion-icon>
+        <h1 [class.page-title]="iconName" class="ion-no-margin">
+          {{ title }}<span *ngIf="pageType === pageTypes.Search && searchQuery" class="title-highlighted">
+            {{ searchQuery }}</span>
+        </h1>
+      </ion-col>
+    </ion-row>
+    <ion-row *ngIf="pageType === pageTypes.Category" class="meta-row">
+      <ion-col class="ion-text-center ion-no-padding">
+        <ion-badge color="tertiary">
+          {{ filterType }}
+        </ion-badge>
+      </ion-col>
+    </ion-row>
+    <ion-row
+      *ngIf="pageType === pageTypes.Favorites || pageType === pageTypes.History || pageType === pageTypes.Playlists"
+      class="meta-row">
+      <ion-col class="ion-text-center ion-no-padding">
+        <ion-badge color="tertiary">
+          {{ (trackingCount === 1 ? 'TitleBar.' + pageType + 'CountText' : 'TitleBar.' + pageType + 'CountTextPlural') | translate:trackingCountParams }}
+        </ion-badge>
+      </ion-col>
+    </ion-row>
+    <ion-row *ngIf="pageType === pageTypes.Search" class="meta-row">
+      <ion-col class="ion-text-center ion-no-padding">
+        <ion-badge color="tertiary">
+          {{ (searchCountParams.count === 1 ? 'TitleBar.SearchCountText' : 'TitleBar.SearchCountTextPlural') | translate:searchCountParams }}
+        </ion-badge>
+      </ion-col>
+    </ion-row>
+  </ion-title>
+</ion-toolbar>
+<div class="progress-bar-container">
+  <mat-progress-bar color="accent" [mode]="loading ? 'indeterminate' : 'determinate'" value="100"></mat-progress-bar>
+</div>
+<app-ad type="leaderboard" *ngIf="!hideLeaderboard" listing="true"></app-ad>

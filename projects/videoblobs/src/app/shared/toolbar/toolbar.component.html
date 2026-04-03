@@ -1,0 +1,31 @@
+<ion-header>
+  <app-site-switcher *ngIf="!title"></app-site-switcher>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-toggle>
+        <ion-button class="large-image-button">
+          <ion-icon class="large-image" slot="icon-only" name="list"></ion-icon>
+        </ion-button>
+      </ion-menu-toggle>
+    </ion-buttons>
+    <ion-title *ngIf="title">{{ title }}</ion-title>
+    <ion-buttons class="right-buttons" slot="end">
+      <ion-searchbar animated class="ion-text-left" (ionChange)="searchQueryChange($event)" [(ngModel)]="query">
+      </ion-searchbar>
+      <ion-button class="large-image-button" *ngIf="user.uid; else notSignedIn;" (click)="userMenuPopover($event)"
+        [appTooltip]="'Toolbar.LoggedIn' | translate">
+        <ion-avatar class="large-image" *ngIf="user.photoURL; else noPhotoURL">
+          <img [src]="user.photoURL">
+        </ion-avatar>
+        <ng-template #noPhotoURL>
+          <ion-icon class="large-image" slot="icon-only" name="contact" color="light"></ion-icon>
+        </ng-template>
+      </ion-button>
+      <ng-template #notSignedIn>
+        <ion-button class="large-image-button" (click)="openLoginModal()" [appTooltip]="'Toolbar.Login' | translate" color="light">
+          <ion-icon class="large-image" slot="icon-only" name="log-in"></ion-icon>
+        </ion-button>
+      </ng-template>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>

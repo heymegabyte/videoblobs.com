@@ -1,0 +1,53 @@
+<ion-content class="settings-page page-content" [class.logged-out]="!user.uid" appMiniPlayer>
+  <app-page-titlebar class="relative" [barTitle]="'TitleBar.CustomizeSettings' | translate" iconName="notifications"
+    [pageType]="pageType" [hideLeaderboard]="true"></app-page-titlebar>
+  <app-logged-out-banner *ngIf="!user.uid; else displayPage"></app-logged-out-banner>
+  <ng-template #displayPage>
+    <ion-grid class="animated fadeIn faster">
+      <ion-row>
+        <ion-col class="cards-left" size="12" size-md="6">
+          <ion-card>
+            <ion-card-header>
+              <ion-card-title class="ion-text-center">{{ 'SettingsPage.PreferencesTitle' | translate }}</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <p>{{ 'SettingsPage.PreferencesText' | translate }}</p>
+              <ion-list>
+                <ion-item *ngFor="let topic of topics; let i = index; trackBy: trackByIndex">
+                  <ion-label>{{ topic.title }}</ion-label>
+                  <ion-toggle [(ngModel)]="preferences[topic.tag]" (click)="preferenceChange(topic.tag, topic.title)">
+                  </ion-toggle>
+                </ion-item>
+              </ion-list>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        <ion-col class="cards-right" size="12" size-md="6">
+          <ion-card>
+            <ion-card-header>
+              <ion-card-title class="ion-text-center">{{ 'SettingsPage.SetAvatarTitle' | translate }}</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <p>{{ 'SettingsPage.SetAvatarText' | translate }}</p>
+              <h4 class="ion-text-center ion-padding-vertical">{{ 'SettingsPage.YourCurrentAvatar' | translate }}</h4>
+              <ion-avatar class="avatar-image" *ngIf="user.photoURL; else noPhotoURL">
+                <img [src]="user.photoURL">
+              </ion-avatar>
+              <ng-template #noPhotoURL>
+                <ion-icon class="avatar-image block" slot="icon-only" name="contact"></ion-icon>
+              </ng-template>
+              <app-error-message class="ion-margin-top" *ngIf="fileSelectError" [error]="fileSelectError"></app-error-message>
+              <div class="upload-button ion-margin-top">
+                <input #fileInput type="file" (change)="fileSelected($event)" accept=".jpg, .jpeg, .png">
+                <ion-button color="cyan" [disabled]="!user.uid" expand="block">
+                  <ion-icon slot="start" name="image"></ion-icon>
+                  {{ 'SettingsPage.SetAvatarButtonText' | translate }}
+                </ion-button>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ng-template>
+</ion-content>

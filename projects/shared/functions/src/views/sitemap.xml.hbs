@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    {{#each pages}}
+    <url>
+        <loc>{{{ url }}}</loc>
+        {{#each alternate}}
+        <xhtml:link rel="alternate" hreflang="{{ hreflang }}" href="{{ href }}" />
+        {{/each}}
+        {{#if lastmod}}
+        <lastmod>{{ lastmod }}</lastmod>
+        {{/if}}
+        <changefreq>{{ changefreq }}</changefreq>
+        <priority>{{ priority }}</priority>
+        {{#each image}}
+        <image:image>
+            {{#if caption}}
+            <image:caption>{{ caption }}</image:caption>
+            {{/if}}
+            <image:loc>{{ loc }}</image:loc>
+            {{#if title}}
+            <image:title>{{ title }}</image:title>
+            {{/if}}
+        </image:image>
+        {{/each}}
+        {{#each video}}
+        <video:video>
+            <video:thumbnail_loc>{{ thumbnail }}</video:thumbnail_loc>
+            <video:title>{{ title }}</video:title>
+            <video:description>{{ description }}</video:description>
+            <video:content_loc>{{ content }}</video:content_loc>
+            {{#if player}}
+            <video:player_loc>{{ player }}</video:player_loc>
+            {{/if}}
+            <video:duration>{{ duration }}</video:duration>
+            <video:rating>{{ rating }}</video:rating>
+            <video:view_count>{{ views }}</video:view_count>
+            <video:publication_date>{{ publishDate }}</video:publication_date>
+            <video:uploader info="{{ creditUrl }}">{{ creditName }}</video:uploader>
+            <video:family_friendly>{{ familyFriendly }}</video:family_friendly>
+            <video:requires_subscription>no</video:requires_subscription>
+            <video:live>{{ live }}</video:live>
+            <video:category>{{ category }}</video:category>
+        </video:video>
+        {{/each}}
+    </url>
+    {{/each}}
+</urlset>

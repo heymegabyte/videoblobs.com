@@ -1,0 +1,67 @@
+<ion-list class="transparent-background ion-no-padding tab-index" color="primary">
+  <ion-list-header color="primary">
+    {{ shareData.dialogTitle }}
+  </ion-list-header>
+  <ion-row class="background-light icon-container-padding">
+    <ion-col class="ion-no-padding">
+      <ion-button #tabIndex color="facebook" expand="block" (click)="share.facebook($event, shareData, delayed)" matTooltip="Facebook">
+        <ion-icon color="light" name="logo-facebook" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-col>
+    <ion-col class="ion-no-padding">
+      <ion-button color="twitter" expand="block" (click)="share.twitter($event, shareData, delayed)" matTooltip="Twitter">
+        <ion-icon color="light" name="logo-twitter" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-col>
+    <ion-col class="ion-no-padding">
+      <ion-button color="pinterest" expand="block" (click)="share.pinterest($event, shareData, delayed)" matTooltip="Pinterest">
+        <ion-icon color="light" name="logo-pinterest" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-col>
+    <ion-col class="ion-no-padding">
+      <ion-button color="linkedin" expand="block" (click)="share.linkedIn($event, shareData, delayed)" matTooltip="LinkedIn">
+        <ion-icon color="light" name="logo-linkedin" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-col>
+    <ion-col class="ion-no-padding">
+      <ion-button color="tumblr" expand="block" (click)="share.tumblr($event, shareData, delayed)" matTooltip="Tumblr">
+        <ion-icon color="light" name="logo-tumblr" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-col>
+    <ion-col class="ion-no-padding">
+      <ion-button color="reddit" expand="block" (click)="share.reddit($event, shareData, delayed)" matTooltip="Reddit">
+        <ion-icon color="light" name="logo-reddit" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-col>
+    <ion-col class="ion-no-padding">
+      <ion-button color="digg" expand="block" (click)="share.digg($event, shareData, delayed)" matTooltip="Digg">
+        <ion-icon color="light" slot="icon-only" src="/svg/digg.svg"></ion-icon>
+      </ion-button>
+    </ion-col>
+    <ion-col class="ion-no-padding">
+      <ion-button color="buffer" expand="block" (click)="share.buffer($event, shareData, delayed)" matTooltip="Buffer">
+        <ion-icon color="light" name="logo-buffer" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-col>
+    <ion-col class="ion-no-padding">
+      <ion-button color="blogger" expand="block" (click)="share.blogger($event, shareData, delayed)" matTooltip="Blogger">
+        <ion-icon color="light" slot="icon-only" src="/svg/blogger.svg"></ion-icon>
+      </ion-button>
+    </ion-col>
+    <ion-col class="ion-no-padding">
+      <ion-button color="skype" expand="block" (click)="share.skype($event, shareData, delayed)" matTooltip="Skype">
+        <ion-icon color="light" name="logo-skype" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-col>
+    <ion-col class="ion-no-padding">
+      <ion-button color="telegram" expand="block" (click)="share.telegram($event, shareData, delayed)" matTooltip="Telegram">
+        <ion-icon color="light" slot="icon-only" src="/svg/telegram.svg"></ion-icon>
+      </ion-button>
+    </ion-col>
+    <ion-col class="ion-no-padding">
+      <ion-button #tabEnd color="dark" expand="block" (click)="share.email($event, shareData, delayed)" matTooltip="E-mail">
+        <ion-icon color="light" name="mail" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-col>
+  </ion-row>
+</ion-list>

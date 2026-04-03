@@ -1,0 +1,1 @@
+../../../../shared/app/constants/browser.constant.ts

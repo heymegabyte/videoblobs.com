@@ -1,0 +1,1 @@
+../../../../shared/app/utils/user-page.base.ts

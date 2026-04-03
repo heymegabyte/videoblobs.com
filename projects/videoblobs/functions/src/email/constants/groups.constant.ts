@@ -1,0 +1,47 @@
+export const Groups = {
+    'https://megabyte.space': {
+    },
+    'https://musicblobs.com': {
+        'all-music': ''
+    },
+    'https://thebestsites.com': {
+        'all-sites': ''
+    },
+    'https://videoblobs.com': {
+        'following': '965a1c2fe4',
+        'preferences': '900cb08cac',
+        'trending': 'a6cae065e3',
+        'all-videos': 'fb2301766e',
+        'film-animation': '58358ce2c9',
+        'autos-vehicles': 'e158962ef7',
+        'music': 'd46ce68723',
+        'pets-animals': '0061e50cfe',
+        'sports': '184bfa2fd6',
+        'short-movies': 'd6fd202e3b',
+        'travel-events': 'e52b849bb5',
+        'gaming': 'e139eacd7b',
+        'video-blogging': '75b634ac1f',
+        'people-blogs': 'a38746c98b',
+        'comedy': '6105ec6496',
+        'entertainment': 'e0cfeb2318',
+        'news-politics': 'e7d513b40b',
+        'how-to-style': '4b0f687ae2',
+        'education': '212e638a9e',
+        'science-technology': '5bc0d3b767',
+        'non-profits-activism': '037bf1a6a9',
+        'movies': '2f1418555c',
+        'anime-animation': '9906570099',
+        'action-adventure': '8bda0da37c',
+        'classics': '1f48f9a098',
+        'documentary': '225ff98ad9',
+        'drama': 'd079f00115',
+        'family': '03dac37406',
+        'foreign': '9f371c37d9',
+        'horror': 'e155106fd9',
+        'sci-fi-fantasy': '5144e7786d',
+        'thriller': '5a75a6d5b6',
+        'shorts': '86d98385dc',
+        'shows': 'bd5b14ac5d',
+        'trailers': 'd005fa3fd2',
+    },
+};

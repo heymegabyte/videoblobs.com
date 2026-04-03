@@ -1,0 +1,507 @@
+{
+  "$schema": "./node_modules/@angular-devkit/core/src/workspace/workspace-schema.json",
+  "version": 1,
+  "defaultProject": "videoblobs",
+  "newProjectRoot": "projects",
+  "projects": {
+    "videoblobs": {
+      "root": "projects/videoblobs/",
+      "sourceRoot": "projects/videoblobs/src",
+      "projectType": "application",
+      "prefix": "app",
+      "schematics": {},
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "projects/videoblobs/www",
+            "index": "projects/videoblobs/src/index.html",
+            "main": "projects/videoblobs/src/main.ts",
+            "polyfills": "projects/videoblobs/src/polyfills.ts",
+            "tsConfig": "projects/videoblobs/tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/videoblobs/src/assets",
+                "output": "assets"
+              },
+              {
+                "glob": "**/*.svg",
+                "input": "projects/videoblobs/src/assets/svg",
+                "output": "./svg"
+              },
+              {
+                "glob": "**/*.svg",
+                "input": "node_modules/ionicons/dist/ionicons/svg",
+                "output": "./svg"
+              },
+              "projects/videoblobs/src/assets/html/pinterest-49ae3.html",
+              "projects/videoblobs/src/assets/icons/apple-touch-icon.png",
+              "projects/videoblobs/src/browserconfig.xml",
+              "projects/videoblobs/src/assets/icons/favicon.ico",
+              "projects/videoblobs/src/manifest.json",
+              "projects/videoblobs/src/opensearch.xml",
+              "projects/videoblobs/src/robots.txt",
+              "projects/videoblobs/src/sw.js"
+            ],
+            "styles": [
+              "projects/videoblobs/src/base.scss",
+              "projects/videoblobs/src/global.scss",
+              "projects/videoblobs/src/material.scss",
+              "projects/videoblobs/src/theme.scss",
+              "projects/videoblobs/src/styles.scss"
+            ],
+            "scripts": [
+              "node_modules/shaka-player/dist/shaka-player.compiled.js"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "fileReplacements": [
+                {
+                  "replace": "projects/videoblobs/src/environments/environment.ts",
+                  "with": "projects/videoblobs/src/environments/environment.prod.ts"
+                }
+              ],
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": true,
+              "extractCss": true,
+              "namedChunks": false,
+              "aot": true,
+              "extractLicenses": true,
+              "vendorChunk": false,
+              "buildOptimizer": true,
+              "serviceWorker": true,
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "4mb",
+                  "maximumError": "8mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "10kb"
+                }
+              ]
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "videoblobs:build"
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "videoblobs:build:production"
+            },
+            "ci": {
+              "progress": false
+            }
+          }
+        },
+        "server": {
+          "builder": "@angular-devkit/build-angular:server",
+          "options": {
+            "outputPath": "projects/videoblobs/server",
+            "main": "projects/videoblobs/server.ts",
+            "tsConfig": "projects/videoblobs/tsconfig.server.json"
+          },
+          "configurations": {
+            "production": {
+              "outputHashing": "all",
+              "fileReplacements": [
+                {
+                  "replace": "projects/videoblobs/src/environments/environment.ts",
+                  "with": "src/environments/environment.prod.ts"
+                }
+              ],
+              "sourceMap": false,
+              "optimization": true
+            }
+          }
+        },
+        "serve-ssr": {
+          "builder": "@nguniversal/builders:ssr-dev-server",
+          "options": {
+            "browserTarget": "videoblobs:build",
+            "serverTarget": "videoblobs:server"
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "videoblobs:build:production",
+              "serverTarget": "videoblobs:server:production"
+            }
+          }
+        },
+        "prerender": {
+          "builder": "@nguniversal/builders:prerender",
+          "options": {
+            "browserTarget": "videoblobs:build:production",
+            "serverTarget": "videoblobs:server:production",
+            "routes": []
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/videoblobs/src/test.ts",
+            "polyfills": "projects/videoblobs/src/polyfills.ts",
+            "tsConfig": "projects/videoblobs/tsconfig.spec.json",
+            "karmaConfig": "projects/videoblobs/karma.conf.js",
+            "styles": [
+              "projects/videoblobs/src/styles.css"
+            ],
+            "scripts": [],
+            "assets": [
+              "projects/videoblobs/src/favicon.ico",
+              "projects/videoblobs/src/assets"
+            ]
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/videoblobs/tsconfig.app.json",
+              "projects/videoblobs/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        },
+        "ionic-cordova-build": {
+          "builder": "@ionic/angular-toolkit:cordova-build",
+          "options": {
+            "browserTarget": "videoblobs:build"
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "videoblobs:build:production"
+            }
+          }
+        },
+        "ionic-cordova-serve": {
+          "builder": "@ionic/angular-toolkit:cordova-serve",
+          "options": {
+            "cordovaBuildTarget": "videoblobs:ionic-cordova-build",
+            "devServerTarget": "videoblobs:serve"
+          },
+          "configurations": {
+            "production": {
+              "cordovaBuildTarget": "videoblobs:ionic-cordova-build:production",
+              "devServerTarget": "videoblobs:serve:production"
+            }
+          }
+        }
+      }
+    },
+    "musicblobs": {
+      "root": "projects/musicblobs/",
+      "sourceRoot": "projects/musicblobs/src",
+      "projectType": "application",
+      "prefix": "app",
+      "schematics": {},
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "aot": true,
+            "outputPath": "dist/musicblobs",
+            "index": "projects/musicblobs/src/index.html",
+            "main": "projects/musicblobs/src/main.ts",
+            "polyfills": "projects/musicblobs/src/polyfills.ts",
+            "tsConfig": "projects/musicblobs/tsconfig.app.json",
+            "assets": [
+              "projects/musicblobs/src/favicon.ico",
+              "projects/musicblobs/src/assets"
+            ],
+            "styles": [
+              "projects/musicblobs/src/styles.css"
+            ],
+            "scripts": []
+          },
+          "configurations": {
+            "production": {
+              "fileReplacements": [
+                {
+                  "replace": "projects/musicblobs/src/environments/environment.ts",
+                  "with": "projects/musicblobs/src/environments/environment.prod.ts"
+                }
+              ],
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": false,
+              "aot": true,
+              "extractLicenses": true,
+              "vendorChunk": false,
+              "buildOptimizer": true,
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "2mb",
+                  "maximumError": "5mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "6kb"
+                }
+              ]
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "musicblobs:build"
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "musicblobs:build:production"
+            }
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/musicblobs/src/test.ts",
+            "polyfills": "projects/musicblobs/src/polyfills.ts",
+            "tsConfig": "projects/musicblobs/tsconfig.spec.json",
+            "karmaConfig": "projects/musicblobs/karma.conf.js",
+            "styles": [
+              "projects/musicblobs/src/styles.css"
+            ],
+            "scripts": [],
+            "assets": [
+              "projects/musicblobs/src/favicon.ico",
+              "projects/musicblobs/src/assets"
+            ]
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/musicblobs/tsconfig.app.json",
+              "projects/musicblobs/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "thebestsites": {
+      "root": "projects/thebestsites/",
+      "sourceRoot": "projects/thebestsites/src",
+      "projectType": "application",
+      "prefix": "app",
+      "schematics": {},
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "aot": true,
+            "outputPath": "dist/thebestsites",
+            "index": "projects/thebestsites/src/index.html",
+            "main": "projects/thebestsites/src/main.ts",
+            "polyfills": "projects/thebestsites/src/polyfills.ts",
+            "tsConfig": "projects/thebestsites/tsconfig.app.json",
+            "assets": [
+              "projects/thebestsites/src/favicon.ico",
+              "projects/thebestsites/src/assets"
+            ],
+            "styles": [
+              "projects/thebestsites/src/styles.css"
+            ],
+            "scripts": []
+          },
+          "configurations": {
+            "production": {
+              "fileReplacements": [
+                {
+                  "replace": "projects/thebestsites/src/environments/environment.ts",
+                  "with": "projects/thebestsites/src/environments/environment.prod.ts"
+                }
+              ],
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": false,
+              "aot": true,
+              "extractLicenses": true,
+              "vendorChunk": false,
+              "buildOptimizer": true,
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "2mb",
+                  "maximumError": "5mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "6kb"
+                }
+              ]
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "thebestsites:build"
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "thebestsites:build:production"
+            }
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/thebestsites/src/test.ts",
+            "polyfills": "projects/thebestsites/src/polyfills.ts",
+            "tsConfig": "projects/thebestsites/tsconfig.spec.json",
+            "karmaConfig": "projects/thebestsites/karma.conf.js",
+            "styles": [
+              "projects/thebestsites/src/styles.css"
+            ],
+            "scripts": [],
+            "assets": [
+              "projects/thebestsites/src/favicon.ico",
+              "projects/thebestsites/src/assets"
+            ]
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/thebestsites/tsconfig.app.json",
+              "projects/thebestsites/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "memezone": {
+      "root": "projects/memezone/",
+      "sourceRoot": "projects/memezone/src",
+      "projectType": "application",
+      "prefix": "app",
+      "schematics": {},
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "aot": true,
+            "outputPath": "dist/memezone",
+            "index": "projects/memezone/src/index.html",
+            "main": "projects/memezone/src/main.ts",
+            "polyfills": "projects/memezone/src/polyfills.ts",
+            "tsConfig": "projects/memezone/tsconfig.app.json",
+            "assets": [
+              "projects/memezone/src/favicon.ico",
+              "projects/memezone/src/assets"
+            ],
+            "styles": [
+              "projects/memezone/src/styles.css"
+            ],
+            "scripts": []
+          },
+          "configurations": {
+            "production": {
+              "fileReplacements": [
+                {
+                  "replace": "projects/memezone/src/environments/environment.ts",
+                  "with": "projects/memezone/src/environments/environment.prod.ts"
+                }
+              ],
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": false,
+              "aot": true,
+              "extractLicenses": true,
+              "vendorChunk": false,
+              "buildOptimizer": true,
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "2mb",
+                  "maximumError": "5mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "6kb"
+                }
+              ]
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "memezone:build"
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "memezone:build:production"
+            }
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/memezone/src/test.ts",
+            "polyfills": "projects/memezone/src/polyfills.ts",
+            "tsConfig": "projects/memezone/tsconfig.spec.json",
+            "karmaConfig": "projects/memezone/karma.conf.js",
+            "styles": [
+              "projects/memezone/src/styles.css"
+            ],
+            "scripts": [],
+            "assets": [
+              "projects/memezone/src/favicon.ico",
+              "projects/memezone/src/assets"
+            ]
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/memezone/tsconfig.app.json",
+              "projects/memezone/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "cli": {
+    "defaultCollection": "@ionic/angular-toolkit"
+  },
+  "schematics": {
+    "@ionic/angular-toolkit:component": {
+      "styleext": "scss"
+    },
+    "@ionic/angular-toolkit:page": {
+      "styleext": "scss"
+    }
+  }
+}

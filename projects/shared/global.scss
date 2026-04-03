@@ -1,0 +1,530 @@
+// http://ionicframework.com/docs/theming/
+@import '~@ionic/angular/css/core.css';
+@import '~@ionic/angular/css/normalize.css';
+@import '~@ionic/angular/css/structure.css';
+@import '~@ionic/angular/css/typography.css';
+
+@import '~@ionic/angular/css/padding.css';
+@import '~@ionic/angular/css/float-elements.css';
+@import '~@ionic/angular/css/text-alignment.css';
+@import '~@ionic/angular/css/text-transformation.css';
+@import '~@ionic/angular/css/flex-utils.css';
+
+@import '@angular/material/prebuilt-themes/deeppurple-amber.css';
+
+@import '~croppie/croppie.css';
+
+/* Utility Classes */
+
+.animated {
+    -webkit-animation-duration: 1s;
+    animation-duration: 1s;
+    -webkit-animation-fill-mode: both;
+    animation-fill-mode: both;
+}
+
+.animated.infinite {
+    -webkit-animation-iteration-count: infinite;
+    animation-iteration-count: infinite;
+}
+
+.animated.delay-1s {
+    -webkit-animation-delay: 1s;
+    animation-delay: 1s;
+}
+
+.animated.delay-2s {
+    -webkit-animation-delay: 2s;
+    animation-delay: 2s;
+}
+
+.animated.delay-3s {
+    -webkit-animation-delay: 3s;
+    animation-delay: 3s;
+}
+
+.animated.delay-4s {
+    -webkit-animation-delay: 4s;
+    animation-delay: 4s;
+}
+
+.animated.delay-5s {
+    -webkit-animation-delay: 5s;
+    animation-delay: 5s;
+}
+
+.animated.fast {
+    -webkit-animation-duration: 800ms;
+    animation-duration: 800ms;
+}
+
+.animated.faster {
+    -webkit-animation-duration: 500ms;
+    animation-duration: 500ms;
+}
+
+.animated.fastest {
+    -webkit-animation-duration: 240ms;
+    animation-duration: 240ms;
+}
+
+.animated.slow {
+    -webkit-animation-duration: 2s;
+    animation-duration: 2s;
+}
+
+.animated.slower {
+    -webkit-animation-duration: 3s;
+    animation-duration: 3s;
+}
+
+@media (prefers-reduced-motion) {
+    .animated {
+        -webkit-animation: unset !important;
+        animation: unset !important;
+        -webkit-transition: none !important;
+        transition: none !important;
+    }
+}
+
+@-webkit-keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.fadeIn {
+    -webkit-animation-name: fadeIn;
+    animation-name: fadeIn;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.background-light {
+    background-color: var(--ion-color-light);
+}
+
+.block {
+    display: block;
+}
+
+.bold {
+    font-weight: bold;
+}
+
+.center-table {
+    display: table;
+    width: 100%;
+    height: 100%;
+
+    .center-cell {
+        display: table-cell;
+        vertical-align: middle;
+    }
+}
+
+.force-scrollbar,
+.page-content {
+    --overflow: scroll;
+}
+
+.grab {
+    cursor: grab;
+}
+
+.half-margin-top {
+    margin-top: 8px;
+}
+
+.icon-container-padding {
+    padding: 10px;
+    padding-top: 6px;
+}
+
+.no-padding-top .padding-5 {
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+.relative {
+    position: relative !important;
+}
+
+.small-text {
+    font-size: small;
+}
+
+.takeover-ad {
+    position: sticky;
+    top: 10px;
+}
+
+.takeover-ad-left {
+    left: -539px;
+}
+
+.takeover-ad-right {
+    left: 521px;
+}
+
+.transparent-background {
+    background: transparent;
+    --background: transparent;
+}
+
+.x-large-text {
+    font-size: x-large;
+}
+
+.x-small-text {
+    font-size: x-small;
+}
+
+.min-width-50 {
+    min-width: 50%;
+}
+
+.min-width-100 {
+    min-width: 100%;
+}
+
+.overlay {
+    background-color: rgba(0, 0, 0, 0.69);
+}
+
+.no-outline {
+    outline: 0;
+    border: none;
+    -moz-outline-style: none;
+}
+
+.active-page-link {
+    --ion-color-base: var(--ion-color-light-shade-light) !important;
+    cursor: pointer;
+    pointer-events: none;
+}
+
+a {
+    position: relative;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+a.light {
+    color: var(--ion-color-light);
+}
+
+a:before {
+    content: "";
+    position: absolute;
+    left: 51%;
+    right: 51%;
+    bottom: 0;
+    background: var(--ion-color-primary);
+    height: 2px;
+    -webkit-transition-property: left, right;
+    transition-property: left, right;
+    -webkit-transition-duration: 0.3s;
+    transition-duration: 0.3s;
+    -webkit-transition-timing-function: ease-out;
+    transition-timing-function: ease-out;
+}
+
+a.light:before {
+    background: var(--ion-color-light);
+}
+
+a:hover {
+    color: var(--ion-color-primary-hover);
+}
+
+a.light:hover {
+    color: var(--ion-color-light-hover);
+}
+
+a:active {
+    color: var(--ion-color-primary-active);
+}
+
+a.light:active {
+    color: var(--ion-color-light-active);
+}
+
+a:hover:before,
+a:focus:before,
+a:active:before {
+    left: 0;
+    right: 0;
+}
+
+@media (min-width: 768px) {
+    .hidden-sm {
+        display: none;
+    }
+}
+
+/* Ionic modifications */
+
+#app-root,
+.ion-page {
+    width: 100%;
+    display: initial;
+    height: 100%;
+}
+
+.default-action-sheet {
+    --background: white;
+    --background-activated: #EBEBEB;
+    --background-selected: #E0E0E0;
+
+    .action-sheet-title {
+        font-family: var(--ion-title-font-family);
+        height: auto;
+        color: black;
+        text-align: center;
+        font-size: 21px;
+
+        .action-sheet-sub-title {
+            text-align: left;
+            font-family: var(--ion-font-family);
+            font-size: 14px;
+        }
+    }
+
+    [aria-label=people] {
+        color: var(--ion-color-blue);
+    }
+
+    [aria-label=paw] {
+        color: var(--ion-color-brown);
+    }
+
+    [aria-label=sync] {
+        color: var(--ion-color-dark);
+    }
+}
+
+.alert-wrapper {
+    .alert-title {
+        color: white;
+    }
+
+    .alert-message {
+        color: var(--ion-color-light);
+    }
+
+    .alert-button-inner {
+        color: white;
+        font-weight: bold;
+    }
+}
+
+.cdk-virtual-scroll-content-wrapper {
+    max-width: 100%;
+}
+
+.croppie-container .cr-slider-wrap {
+    float: left;
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.infinite-loading {
+    margin-top: 32px;
+}
+
+.styled-background .infinite-scroll-content-md .infinite-loading,
+.styled-background .infinite-scroll-content-md .infinite-loading-text {
+    color: var(--ion-color-light);
+}
+
+.infinite-scroll-content-md .infinite-loading-text {
+    font-family: var(--ion-title-font-family);
+}
+
+.item .sc-ion-label-md-h {
+    white-space: normal;
+}
+
+.split-pane-md.split-pane-visible>.split-pane-side {
+    max-width: 320px;
+}
+
+.sc-ion-label-md-s p {
+    margin-bottom: 0;
+}
+
+ion-button {
+    font-family: var(--ion-title-font-family);
+}
+
+ion-infinite-scroll.styled-background {
+    background-color: var(--ion-color-primary);
+    background-image: var(--zig-zag-pattern);
+}
+
+ion-segment-button {
+    font-size: 21px;
+    font-family: var(--ion-title-font-family);
+    --color: var(--ion-color-light);
+    --color-checked: var(--ion-color-tertiary);
+    --background: var(--ion-color-dark) !important;
+    --background-activated: rgba(var(--ion-color-dark-active), 0.85) !important;
+    --background-hover: var(--ion-color-dark-hover) !important;
+    --background-checked: var(--ion-color-dark-active) !important;
+    --ripple-color: rgba(var(--ion-color-tertiary-rgb), 0.85) !important;
+    transition: all 0.14s ease-in-out !important;
+}
+
+@media only screen and (min-height: 768px) and (min-width: 768px) {
+    .sc-ion-modal-md-h {
+        --height: 699px;
+    }
+}
+
+/* Custom classes */
+
+#animation-popover,
+#app-mini-player {
+    top: 0;
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    pointer-events: none;
+    opacity: 0;
+}
+
+#app-mini-player {
+    video {
+        width: 350px;
+        position: absolute;
+        bottom: 67px;
+        right: 24px;
+        pointer-events: all;
+    }
+}
+
+.cards-left,
+.cards-right {
+    ion-card {
+        margin-bottom: 20px;
+    }
+}
+
+.card-title {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 17px;
+}
+
+.follow-title {
+    span {
+        display: inherit;
+        color: var(--ion-color-light);
+    }
+}
+
+.form-error-message {
+    line-height: 1.14;
+    min-height: 22px;
+}
+
+.last-modified {
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.legal-page {
+    h3:after {
+        margin-top: 5px;
+        margin-bottom: 14px;
+        content: ' ';
+        display: block;
+        border: 2px solid var(--ion-color-tertiary);
+        border-radius: 4px;
+        -webkit-border-radius: 4px;
+        -moz-border-radius: 4px;
+        box-shadow: inset 0 1px 1px rgba(0, 0, 0, .14);
+        -webkit-box-shadow: inset 0 1px 1px rgba(0, 0, 0, .14);
+        -moz-box-shadow: inset 0 1px 1px rgba(0, 0, 0, .14);
+        max-width: 69px;
+    }
+}
+
+.main-router {
+    top: 56px;
+}
+
+.popover-background-primary {
+    .popover-content {
+        background-color: var(--ion-color-primary);
+    }
+}
+
+.popover-title-back-arrow {
+    cursor: pointer;
+    transform: translate(-14%, -12%);
+    font-size: 24px;
+    position: absolute;
+}
+
+.popover-title-text {
+    padding-left: 24px;
+}
+
+.progress-spinner {
+    margin-left: 6px;
+}
+
+.side-bar-legal {
+    line-height: 1;
+    font-size: 14px;
+    color: var(--ion-color-light);
+}
+
+.text-page {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.upload-progress-bar {
+    opacity: 0;
+    position: absolute;
+    pointer-events: all;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    z-index: 999;
+    cursor: pointer;
+    transition: all 0.333s ease-in-out;
+    background-color: rgba(0, 0, 0, 0.59);
+    opacity: 1;
+    pointer-events: none;
+}
+
+/* Material modifications */
+
+.mat-tooltip {
+    background-color: rgba(var(--ion-color-primary-rgb), 0.85) !important;
+    font-size: 11px !important;
+    margin-top: 5px !important;
+}

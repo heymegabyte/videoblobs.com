@@ -1,0 +1,9 @@
+<ion-content class="page-content" appMiniPlayer scrollEvents="true" (ionScroll)="ionScroll($event)">
+    <app-waiting-animation *ngIf="!animationComplete" class="animated fastest" [class.fadeOut]="hasData">
+    </app-waiting-animation>
+    <app-video-listing [items]="items" (nextBatch)="nextBatch($event.e, $event.items)" [scrollTop]="scrollTop">
+        <app-page-titlebar [barTitle]="title" [filterType]="'Popular' | translate" [iconName]="iconName"
+            [loading]="gettingBatch" [hideLeaderboard]="!hasData" [pageType]="pageType" [preferenceTag]="category">
+        </app-page-titlebar>
+    </app-video-listing>
+</ion-content>

@@ -1,0 +1,72 @@
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    function existingData() {
+      return resource.data;
+    }
+    function incomingData() {
+      return request.resource.data;
+    }
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+    function isSingleFieldUpdate() {
+      return request.writeFields.size() == 1;
+    }
+    function isThrottled() {
+      return request.time < resource.data.lastUpdate + duration.value(1, 'm');
+    }
+    function isUpdatingFavorites() {
+      return incomingData().favorites is number && (incomingData().favorites == (existingData().favorites + 1) || incomingData().favorites == (existingData().favorites - 1));
+    }
+    function isUpdatingFinishes() {
+      return incomingData().finishes is number && incomingData().finishes == (existingData().finishes + 1);
+    }
+    function isUpdatingPlays() {
+      return incomingData().plays is number && incomingData().plays == (existingData().plays + 1);
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+    match /email-list/{emailHash} {
+      allow read: if true;
+    }
+    match /feedback/{uniqueId} {
+      allow create: if true;
+    }
+    match /media/{videoId} {
+      allow read: if true;
+      allow update: if isSingleFieldUpdate() && (isUpdatingFavorites() || isUpdatingFinishes() || isUpdatingPlays());
+    }
+    match /meta/{metaDoc} {
+      allow read: if true;
+    }
+    match /tokens/{token} {
+      allow read, create, update: if true;
+    }
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+    match /users/{userId}/history/{timeStamp} {
+      allow read, write: if isOwner(userId);
+    }
+    match /users/{userId}/oauth/{provider} {
+      allow read, write: if isOwner(userId);
+    }
+    match /users/{userId}/tokens/{token} {
+      allow create, update: if isOwner(userId);
+    }
+    match /users/{userId}/topics/{topic} {
+      allow create, update: if true;
+    }
+    match /users-public/{userId} {
+      allow read: if true;
+      allow create, delete, update: if isOwner(userId);
+    }
+  }
+}

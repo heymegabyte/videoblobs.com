@@ -1,0 +1,412 @@
+<ion-content class="page-content settings-page" [class.logged-out]="!user.uid" appMiniPlayer>
+  <app-page-titlebar color="tertiary" [barTitle]="'TitleBar.GeneralSettings' | translate"
+    iconName="settings" [pageType]="pageType" [hideLeaderboard]="true"></app-page-titlebar>
+  <app-logged-out-banner *ngIf="!user.uid; else displayPage"></app-logged-out-banner>
+  <ng-template #displayPage>
+    <ion-grid class="animated fadeIn faster">
+      <ion-row>
+        <ion-col class="cards-left" size="12" size-md="6">
+          <ion-card>
+            <ion-card-header>
+              <ion-card-title class="ion-text-center">{{ 'SettingsPage.LinkedAccountsTitle' | translate }}
+              </ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <p>{{ 'SettingsPage.LinkedAccountsText' | translate }}</p>
+              <ng-container *ngIf="shouldShowConnectMoreAccounts">
+                <h4 class="ion-text-center ion-padding-vertical">{{ 'SettingsPage.ConnectMoreAccounts' | translate }}
+                </h4>
+                <ion-row>
+                  <ion-col *ngIf="!user.provider.email && loginProviders.email" class="ion-no-padding">
+                    <ion-button color="tertiary" expand="block" (click)="connectAccount('Email')"
+                      [disabled]="!user.uid">
+                      <ion-icon slot="start" name="mail"></ion-icon>
+                      Email
+                    </ion-button>
+                  </ion-col>
+                  <ion-col *ngIf="!user.provider.facebook && loginProviders.facebook" class="ion-no-padding">
+                    <ion-button color="facebook" expand="block" (click)="connectAccount('Facebook')"
+                      [disabled]="!user.uid">
+                      <ion-icon slot="start" name="logo-facebook"></ion-icon>
+                      Facebook
+                    </ion-button>
+                  </ion-col>
+                  <ion-col *ngIf="!user.provider.twitter && loginProviders.twitter" class="ion-no-padding">
+                    <ion-button color="twitter" expand="block" (click)="connectAccount('Twitter')"
+                      [disabled]="!user.uid">
+                      <ion-icon slot="start" name="logo-twitter"></ion-icon>
+                      Twitter
+                    </ion-button>
+                  </ion-col>
+                  <ion-col *ngIf="!user.provider.google && loginProviders.google" class="ion-no-padding">
+                    <ion-button color="google" expand="block" (click)="connectAccount('Google')" [disabled]="!user.uid">
+                      <ion-icon slot="start" name="logo-google"></ion-icon>
+                      Google
+                    </ion-button>
+                  </ion-col>
+                  <ion-col *ngIf="!user.provider.yahoo && loginProviders.yahoo" class="ion-no-padding">
+                    <ion-button color="yahoo" expand="block" (click)="connectAccount('Yahoo')" [disabled]="!user.uid">
+                      <ion-icon slot="start" name="logo-yahoo"></ion-icon>
+                      Yahoo
+                    </ion-button>
+                  </ion-col>
+                  <ion-col *ngIf="!user.provider.microsoft && loginProviders.microsoft" class="ion-no-padding">
+                    <ion-button color="microsoft" expand="block" (click)="connectAccount('Microsoft')"
+                      [disabled]="!user.uid">
+                      <ion-icon slot="start" name="logo-windows"></ion-icon>
+                      Microsoft
+                    </ion-button>
+                  </ion-col>
+                </ion-row>
+                <app-error-message class="block half-margin-top" *ngIf="connectAccountError"
+                  [error]="connectAccountError">
+                </app-error-message>
+              </ng-container>
+              <h4 class="ion-text-center ion-padding-vertical">
+                {{ 'SettingsPage.ConnectedAccountDetails' | translate }}</h4>
+              <ion-list class="ion-no-padding ion-padding-bottom">
+                <ion-item-sliding [disabled]="sliderDisabled" [class.grab]="!sliderDisabled"
+                  *ngIf="user.provider.email">
+                  <ion-item>
+                    <ion-icon slot="start" name="mail" color="tertiary"></ion-icon>
+                    <ion-label>{{ 'SettingsPage.LinkedWithEmail' | translate }}.
+                      ({{ user.email.address }})</ion-label>
+                  </ion-item>
+                  <ion-item-options side="end">
+                    <ion-item-option (click)="unlinkAccount('Email')" color="danger">
+                      <ion-icon class="x-large-text" name="close" slot="start"></ion-icon>
+                      <ion-label>{{ 'SettingsPage.LinkedWithUnlink' | translate }}</ion-label>
+                    </ion-item-option>
+                  </ion-item-options>
+                </ion-item-sliding>
+                <ion-item-sliding [disabled]="sliderDisabled" [class.grab]="!sliderDisabled"
+                  *ngIf="user.provider.facebook">
+                  <ion-item>
+                    <ion-icon slot="start" name="logo-facebook" color="facebook"></ion-icon>
+                    <ion-label>{{ 'SettingsPage.LinkedWithFacebook' | translate }}.</ion-label>
+                  </ion-item>
+                  <ion-item-options slide="end">
+                    <ion-item-option (click)="unlinkAccount('Facebook')" color="danger">
+                      <ion-icon class="x-large-text" name="close" slot="start"></ion-icon>
+                      <ion-label>{{ 'SettingsPage.LinkedWithUnlink' | translate }}</ion-label>
+                    </ion-item-option>
+                  </ion-item-options>
+                </ion-item-sliding>
+                <ion-item-sliding [disabled]="sliderDisabled" [class.grab]="!sliderDisabled"
+                  *ngIf="user.provider.twitter">
+                  <ion-item>
+                    <ion-icon slot="start" name="logo-twitter" color="twitter"></ion-icon>
+                    <ion-label>{{ 'SettingsPage.LinkedWithTwitter' | translate }}.</ion-label>
+                  </ion-item>
+                  <ion-item-options slide="end">
+                    <ion-item-option (click)="unlinkAccount('Twitter')" color="danger">
+                      <ion-icon class="x-large-text" name="close" slot="start"></ion-icon>
+                      <ion-label>{{ 'SettingsPage.LinkedWithUnlink' | translate }}</ion-label>
+                    </ion-item-option>
+                  </ion-item-options>
+                </ion-item-sliding>
+                <ion-item-sliding [disabled]="sliderDisabled" [class.grab]="!sliderDisabled"
+                  *ngIf="user.provider.google">
+                  <ion-item>
+                    <ion-icon slot="start" name="logo-google" color="google"></ion-icon>
+                    <ion-label>{{ 'SettingsPage.LinkedWithGoogle' | translate }}.</ion-label>
+                  </ion-item>
+                  <ion-item-options slide="end">
+                    <ion-item-option (click)="unlinkAccount('Google')" color="danger">
+                      <ion-icon class="x-large-text" name="close" slot="start"></ion-icon>
+                      <ion-label>{{ 'SettingsPage.LinkedWithUnlink' | translate }}</ion-label>
+                    </ion-item-option>
+                  </ion-item-options>
+                </ion-item-sliding>
+                <ion-item-sliding [disabled]="sliderDisabled" [class.grab]="!sliderDisabled"
+                  *ngIf="user.provider.github">
+                  <ion-item>
+                    <ion-icon slot="start" name="logo-github" color="github"></ion-icon>
+                    <ion-label>{{ 'SettingsPage.LinkedWithGitHub' | translate }}.</ion-label>
+                  </ion-item>
+                  <ion-item-options slide="end">
+                    <ion-item-option (click)="unlinkAccount('GitHub')" color="danger">
+                      <ion-icon class="x-large-text" name="close" slot="start"></ion-icon>
+                      <ion-label>{{ 'SettingsPage.LinkedWithUnlink' | translate }}</ion-label>
+                    </ion-item-option>
+                  </ion-item-options>
+                </ion-item-sliding>
+                <ion-item-sliding [disabled]="sliderDisabled" [class.grab]="!sliderDisabled"
+                  *ngIf="user.provider.yahoo">
+                  <ion-item>
+                    <ion-icon slot="start" name="logo-yahoo" color="yahoo"></ion-icon>
+                    <ion-label>{{ 'SettingsPage.LinkedWithYahoo' | translate }}.</ion-label>
+                  </ion-item>
+                  <ion-item-options slide="end">
+                    <ion-item-option (click)="unlinkAccount('Yahoo')" color="danger">
+                      <ion-icon class="x-large-text" name="close" slot="start"></ion-icon>
+                      <ion-label>{{ 'SettingsPage.LinkedWithUnlink' | translate }}</ion-label>
+                    </ion-item-option>
+                  </ion-item-options>
+                </ion-item-sliding>
+                <ion-item-sliding [disabled]="sliderDisabled" [class.grab]="!sliderDisabled"
+                  *ngIf="user.provider.microsoft">
+                  <ion-item>
+                    <ion-icon slot="start" name="logo-windows" color="microsoft"></ion-icon>
+                    <ion-label>{{ 'SettingsPage.LinkedWithMicrosoft' | translate }}.</ion-label>
+                  </ion-item>
+                  <ion-item-options slide="end">
+                    <ion-item-option (click)="unlinkAccount('Microsoft')" color="danger">
+                      <ion-icon class="x-large-text" name="close" slot="start"></ion-icon>
+                      <ion-label>{{ 'SettingsPage.LinkedWithUnlink' | translate }}</ion-label>
+                    </ion-item-option>
+                  </ion-item-options>
+                </ion-item-sliding>
+              </ion-list>
+              <app-error-message class="block half-margin-top" *ngIf="disconnectAccountError"
+                [error]="disconnectAccountError"></app-error-message>
+            </ion-card-content>
+          </ion-card>
+          <ion-card>
+            <ion-card-header>
+              <ion-card-title class="ion-text-center">{{ 'SettingsPage.AccountDetailsTitle' | translate }}
+              </ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <p>{{ 'SettingsPage.AccountDetailsText' | translate }}</p>
+              <form [formGroup]="infoForm" (submit)="updateInfo()">
+                <ion-list class="ion-no-padding">
+                  <ion-item [class.valid]="infoEmail.valid" [class.invalid]="infoEmail.invalid">
+                    <ion-label color="primary" position="stacked">{{ 'Generic.EmailAddress' | translate }}</ion-label>
+                    <ion-input formControlName="email" type="email" autocomplete="true"
+                      placeholder="{{ 'Generic.EmailAddress' | translate }}"></ion-input>
+                  </ion-item>
+                  <div class="form-error-message ion-padding-horizontal">
+                    <small *ngIf="formErrors.email; else noErrorsEmail">{{ formErrors.email }}</small>
+                    <ng-template #noErrorsEmail>
+                      <small *ngIf="infoEmail.invalid && infoEmail.dirty">{{ infoEmail.value }} {{
+                        'LoginModal.IsAlreadyTaken' | translate }}.</small>
+                      <small *ngIf="infoEmail.valid && infoEmail.value !== user.email.address">{{ infoEmail.value }} {{ 'LoginModal.IsAvailable' | translate
+                        }}!</small>
+                      <small *ngIf="infoEmail.valid && infoEmail.value === user.email.address">{{ infoEmail.value }}
+                        {{ 'SettingsPage.CurrentEmailAddress' | translate }}.</small>
+                      <small *ngIf="infoEmail.pending">{{ 'LoginModal.CheckingAvailability' | translate }} {{
+                        infoEmail.value }}.</small>
+                    </ng-template>
+                  </div>
+                  <ion-item [class.valid]="infoUsername.valid" [class.invalid]="infoUsername.invalid">
+                    <ion-label color="primary" position="stacked">{{ 'Generic.Username' | translate }}</ion-label>
+                    <ion-input formControlName="username" type="text"
+                      placeholder="{{ 'Generic.Username' | translate }}">
+                    </ion-input>
+                  </ion-item>
+                  <div class="form-error-message ion-padding-horizontal">
+                    <small *ngIf="formErrors.username; else noErrorsUsername">{{ formErrors.username }}</small>
+                    <ng-template #noErrorsUsername>
+                      <small *ngIf="infoUsername.invalid && infoUsername.dirty">{{ infoUsername.value }} {{
+                        'LoginModal.IsAlreadyTaken' | translate }}.</small>
+                      <small *ngIf="infoUsername.valid && infoUsername.value !== user.username">{{ infoUsername.value }} {{ 'LoginModal.IsAvailable' |
+                        translate }}!</small>
+                      <small *ngIf="infoUsername.valid && infoUsername.value === user.username">{{ infoUsername.value }}
+                        {{ 'SettingsPage.CurrentUsername' | translate }}.</small>
+                      <small *ngIf="infoUsername.pending">{{ 'LoginModal.CheckingAvailability' | translate }} {{
+                        infoUsername.value }}</small>
+                    </ng-template>
+                  </div>
+                  <ion-item [class.valid]="infoFirstname.valid" [class.invalid]="infoFirstname.invalid">
+                    <ion-label color="primary" position="stacked">{{ 'Generic.FirstName' | translate }}</ion-label>
+                    <ion-input formControlName="firstname" type="text"
+                      placeholder="{{ 'Generic.FirstName' | translate }}"></ion-input>
+                  </ion-item>
+                  <div class="form-error-message ion-padding-horizontal">
+                    <small *ngIf="formErrors.firstname; else noErrorsFirstname">{{ formErrors.firstname }}</small>
+                    <ng-template #noErrorsFirstname>
+                      <small
+                        *ngIf="infoFirstname.valid && infoFirstname.value !== user.displayName">{{ 'SettingsPage.ClickUpdateAccountInformation' | translate }}
+                        {{ infoFirstname.value }}.</small>
+                      <small
+                        *ngIf="infoFirstname.valid && infoFirstname.value === user.displayName">{{ infoFirstname.value }}
+                        {{ 'SettingsPage.CurrentFirstname' | translate }}.</small>
+                    </ng-template>
+                  </div>
+                </ion-list>
+                <app-error-message *ngIf="infoError" [error]="infoError"></app-error-message>
+                <ion-button class="ion-margin-top" color="blue" expand="block" type="submit"
+                  [disabled]="!infoForm.valid || infoError || submitInProgress || (infoFirstname.value === user.displayName && infoUsername.value === user.username && infoEmail.value === user.email)">
+                  <ion-icon name="information-circle" slot="start"></ion-icon>
+                  <ion-label class="update-info-label">
+                    {{ 'SettingsPage.UpdateInfo' | translate }}
+                  </ion-label>
+                  <ion-label class="update-info-label-mobile">
+                    {{ 'SettingsPage.UpdateInfoMobile' | translate }}
+                  </ion-label>
+                </ion-button>
+              </form>
+            </ion-card-content>
+          </ion-card>
+          <ion-card>
+            <ion-card-header>
+              <ion-card-title class="ion-text-center">{{ 'SettingsPage.EmailPreferenceTitle' | translate }}
+              </ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <p>{{ 'SettingsPage.EmailPreferenceText' | translate }}</p>
+              <h4 class="ion-text-center ion-padding-vertical">{{ 'SettingsPage.EmailPreferencesBasedOn' | translate }}
+              </h4>
+              <ion-list class="ion-no-padding ion-padding-bottom">
+                <ion-item>
+                  <ion-label>{{ 'SettingsPage.EmailPreferencesTrending' | translate }}</ion-label>
+                  <ion-checkbox slot="start" [(ngModel)]="user.email.trending" [disabled]="!user.email.subscribed">
+                  </ion-checkbox>
+                </ion-item>
+                <ion-item>
+                  <ion-label>{{ 'SettingsPage.EmailPreferencesPreference' | translate }}</ion-label>
+                  <ion-checkbox slot="start" [(ngModel)]="user.email.preferences" [disabled]="!user.email.subscribed">
+                  </ion-checkbox>
+                </ion-item>
+                <ion-item>
+                  <ion-label>{{ 'SettingsPage.EmailPreferencesFollowing' | translate }}</ion-label>
+                  <ion-checkbox slot="start" [(ngModel)]="user.email.following" [disabled]="!user.email.subscribed">
+                  </ion-checkbox>
+                </ion-item>
+              </ion-list>
+              <ng-container *ngIf="user.tracking && user.tracking.initialized">
+                <h4 class="ion-text-center ion-padding-vertical">
+                  {{ 'SettingsPage.EmailPreferencesUnsubscribeTitle' | translate }}</h4>
+                <ion-list class="ion-no-padding">
+                  <ion-item>
+                    <ion-label>{{ 'SettingsPage.EmailPreferencesOptOut' | translate }}</ion-label>
+                    <ion-checkbox slot="start" [(ngModel)]="emailSubscribed" (ionChange)="emailOptOut($event)">
+                    </ion-checkbox>
+                  </ion-item>
+                </ion-list>
+              </ng-container>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        <ion-col class="cards-right" size="12" size-md="6">
+          <ion-card>
+            <ion-card-header>
+              <ion-card-title class="ion-text-center">{{ 'SettingsPage.AccountStatsTitle' | translate }}
+              </ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <p>{{ 'SettingsPage.AccountStatsText' | translate }}</p>
+              <ion-list>
+                <ion-item [routerLink]="['/', 'user', user.slug, 'history'] | localize">
+                  <ion-icon color="success" name="play" slot="start"></ion-icon>
+                  <ion-label>{{ 'SettingsPage.VideosFinished' | translate }}</ion-label>
+                  <ion-badge slot="end">{{ user.tracking.plays }}</ion-badge>
+                </ion-item>
+                <ion-item [routerLink]="['/', 'user', user.slug, 'favorites'] | localize">
+                  <ion-icon color="danger" name="heart" slot="start"></ion-icon>
+                  <ion-label>{{ 'SettingsPage.VideosFavorited' | translate }}</ion-label>
+                  <ion-badge slot="end">{{ user.tracking.favorites }}</ion-badge>
+                </ion-item>
+                <ion-item [routerLink]="['/', 'settings', 'customize'] | localize">
+                  <ion-icon color="dark-yellow" name="star" slot="start"></ion-icon>
+                  <ion-label>{{ 'SettingsPage.StarredItems' | translate }}</ion-label>
+                  <ion-badge slot="end">{{ starredItemsCount }}</ion-badge>
+                </ion-item>
+                <ion-item [routerLink]="" (click)="openFollowersModal()" class="mock-hover">
+                  <ion-icon color="blue" name="people" slot="start"></ion-icon>
+                  <ion-label>{{ 'SettingsPage.Followers' | translate }}</ion-label>
+                  <ion-badge slot="end">{{ user.tracking.followers }}</ion-badge>
+                </ion-item>
+                <ion-item [routerLink]="" (click)="openFollowingModal()" class="mock-hover">
+                  <ion-icon color="brown" name="paw" slot="start"></ion-icon>
+                  <ion-label>{{ 'SettingsPage.Following' | translate }}</ion-label>
+                  <ion-badge slot="end">{{ user.tracking.following }}</ion-badge>
+                </ion-item>
+                <ion-item>
+                  <ion-icon color="tertiary" name="share" slot="start"></ion-icon>
+                  <ion-label>{{ 'SettingsPage.TimesShared' | translate }}</ion-label>
+                  <ion-badge slot="end">{{ user.tracking.shares }}</ion-badge>
+                </ion-item>
+                <ion-item>
+                  <ion-icon color="dark" name="time" slot="start"></ion-icon>
+                  <ion-label>{{ 'SettingsPage.AccountAge' | translate }}</ion-label>
+                  <ion-badge slot="end">{{ accountAge }}</ion-badge>
+                </ion-item>
+              </ion-list>
+            </ion-card-content>
+          </ion-card>
+          <ion-card>
+            <ion-card-header>
+              <ion-card-title class="ion-text-center">{{ 'SettingsPage.PublicLinksTitle' | translate }}</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <p>{{ 'SettingsPage.PublicLinksText' | translate }}</p>
+              <h4 class="ion-text-center ion-padding-vertical">{{ 'SettingsPage.ManagePublicHistoryLink' | translate }}
+              </h4>
+              <ion-item lines="none">
+                <ion-label *ngIf="publicHistory; else notPublic">
+                  {{ 'SettingsPage.YourHistoryPublicTrue' | translate }}
+                </ion-label>
+                <ng-template #notPublic>
+                  <ion-label>
+                    {{ 'SettingsPage.YourHistoryPublicFalse' | translate }}
+                  </ion-label>
+                </ng-template>
+                <ion-toggle slot="start" [(ngModel)]="publicHistory" (ionChange)="publicHistoryChange($event)">
+                </ion-toggle>
+              </ion-item>
+              <h4 class="ion-text-center ion-padding-vertical">{{ 'SettingsPage.PublicLinksList' | translate }}</h4>
+              <ion-list class="public-links-list">
+                <ion-item>
+                  <ion-icon color="danger" name="heart" slot="start"></ion-icon>
+                  <ion-label>
+                    <h5>{{ 'SettingsPage.YourFavorites' | translate }}</h5>
+                    <p>{{ 'SettingsPage.YourFavoritesDescription' | translate }}</p>
+                    <a class="small-text"
+                      [routerLink]="['/', 'user', user.slug, 'favorites'] | localize">{{ baseUrl + '/user/' + user.slug + '/favorites' }}</a>
+                  </ion-label>
+                </ion-item>
+                <ion-item *ngIf="user.features.publicHistory">
+                  <ion-icon color="success" name="play" slot="start"></ion-icon>
+                  <ion-label>
+                    <h5>{{ 'SettingsPage.YourHistory' | translate }}</h5>
+                    <p>{{ 'SettingsPage.YourHistoryDescription' | translate }}</p>
+                    <a class="small-text"
+                      [routerLink]="['/', 'user', user.slug, 'history'] | localize">{{ baseUrl + '/user/' + user.slug + '/history' }}</a>
+                  </ion-label>
+                </ion-item>
+                <!--<ion-item>
+                  <ion-icon color="blue" name="people" slot="start"></ion-icon>
+                  <ion-label>
+                    <h5>{{ 'SettingsPage.YourFollowers' | translate }}</h5>
+                    <p>{{ 'SettingsPage.YourFollowersDescription' | translate }}</p>
+                    <a class="small-text"
+                      [routerLink]="['/', 'user', user.slug, 'followers'] | localize">{{ baseUrl + '/user/' + user.slug + '/followers' }}</a>
+                  </ion-label>
+                </ion-item>
+                <ion-item>
+                  <ion-icon color="brown" name="paw" slot="start"></ion-icon>
+                  <ion-label>
+                    <h5>{{ 'SettingsPage.YourFollowing' | translate }}</h5>
+                    <p>{{ 'SettingsPage.YourFollowingDescription' | translate }}</p>
+                    <a class="small-text"
+                      [routerLink]="['/', 'user', user.slug, 'following'] | localize">{{ baseUrl + '/user/' + user.slug + '/following' }}</a>
+                  </ion-label>
+                </ion-item>-->
+                <ion-item>
+                  <ion-icon color="rss" name="logo-rss" slot="start"></ion-icon>
+                  <ion-label>
+                    <h5>{{ 'SettingsPage.YourFavoritesRSS' | translate }}</h5>
+                    <p>{{ 'SettingsPage.YourFavoritesRSSDescription' | translate }}</p>
+                    <a class="small-text" [href]="baseUrl + '/users/' + user.slug + '/favorites/rss.xml'"
+                      target="_blank">{{ baseUrl + '/users/' + user.slug + '/favorites/rss.xml' }}</a>
+                  </ion-label>
+                </ion-item>
+                <ion-item *ngIf="user.features.publicHistory">
+                  <ion-icon color="rss" name="logo-rss" slot="start"></ion-icon>
+                  <ion-label class="line-height-one">
+                    <h5>{{ 'SettingsPage.YourHistoryRSS' | translate }}</h5>
+                    <p>{{ 'SettingsPage.YourHistoryRSSDescription' | translate }}</p>
+                    <a class="small-text" [href]="baseUrl + '/users/' + user.slug + '/history/rss.xml'"
+                      target="_blank">{{ baseUrl + '/users/' + user.slug + '/history/rss.xml' }}</a>
+                  </ion-label>
+                </ion-item>
+              </ion-list>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ng-template>
+</ion-content>

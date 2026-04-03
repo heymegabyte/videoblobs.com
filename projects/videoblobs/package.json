@@ -1,0 +1,64 @@
+{
+  "name": "videoblobs",
+  "version": "0.0.4",
+  "author": "Brian Louis Zalewski",
+  "company": "Megabyte LLC",
+  "email": "help@videoblobs.com",
+  "homepage": "https://videoblobs.com",
+  "description": "An app that showcases the best videos from YouTube",
+  "scripts": {
+    "afterdeploy": "tsc -p ./../../scripts/postdeploy/tsconfig.json && node ./../../scripts/postdeploy/build/post-deploy.js --project videoblobs",
+    "analyze": "ng build --stats-json --project videoblobs && webpack-bundle-analyzer www/stats.json",
+    "analyze:prod": "ng build --stats-json --prod --project videoblobs && webpack-bundle-analyzer www/stats.json",
+    "build": "ionic build --prod --source-map",
+    "build:dev": "ionic build --source-map",
+    "deploy": "npm run build && firebase deploy --only firestore && firebase deploy --only hosting && firebase deploy --only functions",
+    "deploy:dev": "npm run build:dev && firebase deploy --only firestore && firebase deploy --only hosting && firebase deploy --only functions",
+    "e2e": "ng e2e --project videoblobs",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "ionic:serve:before": "npm run pre:build",
+    "ionic:build:before": "npm run format && npm run pre:build",
+    "ionic:build:after": "npm run sw",
+    "lint": "ng lint --project videoblobs",
+    "ng": "ng",
+    "pre:build": "bash ../../scripts/prebuild/prepare.sh && tsc -p ./../../scripts/prebuild/tsconfig.json && node ./../../scripts/prebuild/build/pre-build.js --project videoblobs",
+    "ssr:build": "npm run build && ng run videoblobs:server:production",
+    "ssr:dev": "node --max_old_space_size=8048 ../../node_modules/@angular/cli/bin/ng run videoblobs:serve-ssr",
+    "ssr:prerender": "ng run videoblobs:prerender",
+    "ssr:start": "node dist/server/main.js",
+    "start": "ng serve --project videoblobs",
+    "sw": "concat www/ngsw-worker.js src/assets/js/firebase-messaging-sw.js -o www/sw.js && rm www/ngsw-worker.js",
+    "test": "ng test --project videoblobs"
+  },
+  "importSort": {
+    ".ts": {
+      "style": "eslint"
+    }
+  },
+  "private": true,
+  "dependencies": {
+    "cordova-launch-review": "^3.1.1"
+  },
+  "devDependencies": {},
+  "cordova": {
+    "plugins": {
+      "cordova-plugin-appavailability": {},
+      "cordova-plugin-facebook4": {
+        "APP_ID": "1034918173382507",
+        "APP_NAME": "Video Honk"
+      },
+      "twitter-connect-plugin": {
+        "FABRIC_KEY": "***REDACTED-SECRET***",
+        "TWITTER_KEY": "***REDACTED-SECRET***",
+        "TWITTER_SECRET": "***REDACTED-SECRET***"
+      },
+      "cordova-plugin-googleplus": {
+        "REVERSED_CLIENT_ID": "com.googleusercontent.apps.406916999690-vda0e3apphuai54gc8kt4eqdsp6rs25r",
+        "WEB_APPLICATION_CLIENT_ID": "406916999690-vda0e3apphuai54gc8kt4eqdsp6rs25r.apps.googleusercontent.com"
+      },
+      "cordova-plugin-firebase": {},
+      "cordova-plugin-x-socialsharing": {},
+      "cordova-launch-review": {}
+    }
+  }
+}

@@ -1,0 +1,25 @@
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/"
+    xmlns:moz="http://www.mozilla.org/2006/browser/search/">
+    <ShortName>Meme Zone</ShortName>
+    <LongName></LongName>
+    <Developer>Brian Zalewski @ https://megabyte.space</Developer>
+    <Contact>help@videoblobs.com</Contact>
+    <Description></Description>
+    <Url type="text/html" rel="results" template="https://videoblobs.com/es/search/{searchTerms}" />
+    <Url type="application/json" rel="results" template="/api/opensearch/results?search={searchTerms}" />
+    <Url type="application/rss+xml" rel="results"
+        template="api/opensearch/results?search={searchTerms}&amp;format=rss" />
+    <Url type="application/json" rel="suggestions" template="https://videoblobs.com/api/opensearch/suggestions?search={searchTerms}" />
+    <Url type="application/opensearchdescription+xml" rel="self" template="https://videoblobs.com/opensearch-es.xml" />
+    <Language>es</Language>
+    <InputEncoding>UTF-8</InputEncoding>
+    <OutputEncoding>UTF-8</OutputEncoding>
+    <SyndicationRight>open</SyndicationRight>
+    <AdultContent>true</AdultContent>
+    <Language>es</Language>
+    <Image height="16" width="16" type="image/x-icon">https://memez.one/assets/icons/favicon-16x16.ico</Image>
+    <Image height="32" width="32" type="image/x-icon">https://memez.one/assets/icons/favicon-32x32.ico</Image>
+    <Image height="64" width="64" type="image/png">https://memez.one/assets/icons/favicon-64x64.png</Image>
+    <Tags></Tags>
+    <Attribution></Attribution>
+</OpenSearchDescription>

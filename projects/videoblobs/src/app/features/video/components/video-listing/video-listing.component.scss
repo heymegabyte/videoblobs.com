@@ -1,0 +1,50 @@
+:host {
+    --container-height: calc(100vh - 113px);
+    display: block;
+    height: var(--container-height);
+    --title-bar-height: 172px;
+
+    @media (max-width: 749px) {
+        --title-bar-height: 142px;
+    }
+
+    @media (max-width: 487px) {
+        --title-bar-height: 137px;
+    }
+
+    ion-infinite-scroll {
+        min-height: 140px;
+        display: block;
+    }
+
+    ion-virtual-scroll {
+        min-height: calc(var(--container-height) - var(--title-bar-height) - 57px - 56px - 32px);
+    }
+
+    .toolbar-container {
+        margin-bottom: 5px;
+    }
+
+    .infinite-scroll-block {
+        position: absolute;
+        width: 0;
+        height: 0;
+        border-top: 50px solid white;
+    }
+
+    .block-left {
+        left: 0;
+        border-right: 50vw solid transparent;
+    }
+
+    .block-right {
+        right: 0;
+        border-left: 50vw solid transparent;
+    }
+
+    @media (max-width: 480px) {
+        .infinite-scroll-block {
+            display: none;
+        }
+    }
+}

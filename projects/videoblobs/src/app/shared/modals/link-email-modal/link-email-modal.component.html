@@ -1,0 +1,68 @@
+<ion-header slot="fixed">
+  <ion-toolbar color="tertiary" class="hidden-sm">
+    <ion-buttons slot="start">
+      <ion-button (click)="close()">
+        <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>
+      {{ 'Generic.Back' | translate }}
+    </ion-title>
+    <ion-buttons></ion-buttons>
+  </ion-toolbar>
+  <ion-segment [(ngModel)]="segment">
+    <ion-segment-button value="default" layout="icon-start" class="min-width-100">
+      <ion-icon color="light" name="mail"></ion-icon>
+      <ion-label>{{ 'SettingsPage.LinkEmailModalTitle' | translate }}</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+</ion-header>
+
+<ion-content>
+
+
+  <ion-grid class="animated fadeIn faster">
+    <ion-row>
+      <ion-col>
+        <p class="ion-text-center ion-no-margin ion-margin-horizontal ion-margin-top">{{ 'SettingsPage.LinkEmailIntroduction' | translate }}</p>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <h5 class="ion-text-center">{{ 'SettingsPage.LinkEmailEnterDetails' | translate }}</h5>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <form [formGroup]="linkEmailForm">
+          <ion-list class="ion-no-padding">
+            <ion-item>
+              <ion-label color="primary" position="stacked">{{ 'Generic.EmailAddress' | translate }}</ion-label>
+              <ion-input formControlName="email" type="email" autocomplete="true"
+                placeholder="{{ 'Generic.EmailAddress' | translate }}">
+              </ion-input>
+            </ion-item>
+            <div class="form-error-message ion-padding-horizontal">
+              <small>{{ formErrors.email }}</small>
+            </div>
+            <ion-item>
+              <ion-label color="primary" position="stacked">{{ 'Generic.Password' | translate }}</ion-label>
+              <ion-input formControlName="password" type="password" placeholder="{{ 'Generic.Password' | translate }}">
+              </ion-input>
+            </ion-item>
+            <div class="form-error-message ion-padding-horizontal">
+              <small>{{ formErrors.password }}</small>
+            </div>
+          </ion-list>
+          <app-error-message *ngIf="linkEmailError" [error]="linkEmailError"></app-error-message>
+          <ion-button class="ion-margin-top" color="primary" expand="block"
+            [disabled]="!linkEmailForm.valid || linkEmailError || submitInProgress" (click)="linkEmail()">
+            <ion-icon slot="start" name="mail"></ion-icon>
+            {{ 'SettingsPage.LinkEmailSubmit' | translate }}
+          </ion-button>
+        </form>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
+<app-modal-legal-footer (close)="close()"></app-modal-legal-footer>

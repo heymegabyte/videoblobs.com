@@ -1,0 +1,5 @@
+<div class="flex-container">
+  <ng-container *ngFor="let media of items; let i = index;">
+    <app-video-block *ngIf="shouldShow(i)" #list [media]="media" [rank]="i + 1" [referenceBlock]="i === 0 && referenceGrid" (hasFocus)="onFocus(i)" (referenceElement)="referenceElement.emit($event)"></app-video-block>
+  </ng-container>
+</div>

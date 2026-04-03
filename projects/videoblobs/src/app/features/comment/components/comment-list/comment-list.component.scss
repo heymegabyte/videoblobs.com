@@ -1,0 +1,16 @@
+:host {
+    ion-item.comment-subscribe {
+        --inner-border-width: 0;
+        --min-height: 37px;
+        margin-top: 4px;
+
+        ion-label,
+        ion-checkbox {
+            margin: 0;
+        }
+
+        ion-label {
+            font-size: 14px;
+        }
+    }
+}
