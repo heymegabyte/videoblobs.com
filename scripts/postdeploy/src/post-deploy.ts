@@ -33,7 +33,7 @@ function getDirectories(path) {
 async function updateAssetIds(dir: string) {
     const config = require(dir + '/generator-config.json');
     const wwwDir = dir + '/www';
-    kv.init(config.cloudflare);
+    kv.init({ ...config.cloudflare, apiKey: process.env.CLOUDFLARE_API_KEY || config.cloudflare.apiKey });
     let mainFile;
     let polyfillsFile;
     let runtimeFile;

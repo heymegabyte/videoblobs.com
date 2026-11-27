@@ -88,7 +88,7 @@ class Site {
         this.translationDir = dir + '/src/assets/i18n';
         this.viewsDir = dir + '/views';
         this.tmpDir = dir + '/tmp';
-        tinify.key = this.config.tinifyKey;
+        tinify.key = process.env.TINIFY_API_KEY || this.config.tinifyKey;
     }
     initialize() {
         return tslib_1.__awaiter(this, void 0, void 0, function* () {

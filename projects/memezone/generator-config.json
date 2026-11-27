@@ -2,7 +2,7 @@
   "cloudflare": {
     "accountId": "84fa0d1b16ff8086dd958c468ce7fd59",
     "email": "brian@enviedsolutions.com",
-    "apiKey": "***REDACTED-SECRET***",
+    "apiKey": "",
     "namespaceId": "d5a772440c764a79994fdc5aa4cecfb6",
     "variableBinding": "html"
   },

@@ -3,13 +3,13 @@ import * as admin from 'firebase-admin';
 import { environment } from './environments/environment.prod';
 
 const api = 'https://videoblobs.com/api';
-const iftttKey = '***REDACTED-SECRET***';
+const iftttKey = process.env.IFTTT_KEY || '';
 const iftttMaker = 'https://maker.ifttt.com/trigger/';
 const site = 'https://videoblobs.com';
 
 export const AppConfig = {
   algolia: {
-    apiKey: '***REDACTED-SECRET***',
+    apiKey: process.env.ALGOLIA_API_KEY || '',
     id: environment.algolia.id,
     index: environment.algolia.index
   },
@@ -18,16 +18,16 @@ export const AppConfig = {
     id: environment.android.id
   },
   coconut: {
-    key: '***REDACTED-SECRET***',
+    key: process.env.COCONUT_API_KEY || '',
     webhook: api + '/coconut/webhook?videoId='
   },
   copyright: environment.company.copyright,
   digitalOcean: {
     space: {
       host: 'https://nyc3.digitaloceanspaces.com',
-      key: '***REDACTED-SECRET***',
+      key: process.env.DIGITALOCEAN_SPACES_ACCESS_KEY_ID || '',
       name: 'videoblobs',
-      secret: '***REDACTED-SECRET***'
+      secret: process.env.DIGITALOCEAN_SPACES_SECRET_ACCESS_KEY || ''
     }
   },
   email: environment.app.email,
@@ -73,7 +73,7 @@ export const AppConfig = {
   languages: environment.languages.supported,
   mailchimp: {
     listId: '2024e67058',
-    key: '***REDACTED-SECRET***'
+    key: process.env.MAILCHIMP_API_KEY || ''
   },
   media: {
     defaultMimeType: 'video/mp4',
@@ -96,7 +96,7 @@ export const AppConfig = {
   },
   pinterest: {
     en: {
-      key: 'Ak6I9_0TGDuF4Vn__KDu7iTfgmLxFbdGzNRUvVJF2WPNwSCtIwjiQDAAAfBIRgw4zfPAoKAAAAAA',
+      key: process.env.PINTEREST_API_KEY || '',
       shareTemplate: 'https://videoblobs.com/assets/html/pinterest-share.html'
     },
     viewports: {
@@ -127,7 +127,7 @@ export const AppConfig = {
     }
   },
   sentry: {
-    dsn: 'https://9d1a2aa2b3864595a14db9aa31e36c05@sentry.io/1794388'
+    dsn: process.env.SENTRY_DSN || ''
   },
   shortlink: {
     domainUriPrefix: environment.shortLink.url,
@@ -163,26 +163,15 @@ export const AppConfig = {
   },
   url: environment.url.site,
   wasabi: {
-    accessKey: '***REDACTED-SECRET***',
+    accessKey: process.env.WASABI_CLIENT_ID || '',
     options: {
       partSize: 10 * 1024 * 1024,
       queueSize: 10
     },
-    secretKey: '***REDACTED-SECRET***'
+    secretKey: process.env.WASABI_CLIENT_SECRET || ''
   },
   youtube: {
-    key: '***REDACTED-SECRET***',
-    keys: [
-      '***REDACTED-SECRET***',
-      '***REDACTED-SECRET***',
-      '***REDACTED-SECRET***',
-      '***REDACTED-SECRET***',
-      '***REDACTED-SECRET***',
-      '***REDACTED-SECRET***',
-      '***REDACTED-SECRET***',
-      '***REDACTED-SECRET***',
-      '***REDACTED-SECRET***',
-      '***REDACTED-SECRET***'
-    ]
+    key: process.env.YOUTUBE_API_KEY || '',
+    keys: (process.env.YOUTUBE_API_KEYS || '').split(',').filter(Boolean)
   }
 };

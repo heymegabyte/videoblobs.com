@@ -1,9 +1,9 @@
 {
-  "tinifyKey": "***REDACTED-SECRET***",
+  "tinifyKey": "",
   "cloudflare": {
     "accountId": "84fa0d1b16ff8086dd958c468ce7fd59",
     "email": "brian@enviedsolutions.com",
-    "apiKey": "***REDACTED-SECRET***",
+    "apiKey": "",
     "namespaceId": "93e81b0011af492b998a08ce465478fc",
     "variableBinding": "Hashes"
   },
@@ -405,12 +405,14 @@
         }
       }
     ],
-    "scenes": [{
-      "file": "/assets/images/scenes/welcome-scene.png",
-      "options": {
-        "split": 3
+    "scenes": [
+      {
+        "file": "/assets/images/scenes/welcome-scene.png",
+        "options": {
+          "split": 3
+        }
       }
-    }],
+    ],
     "screenshots": [
       {
         "file": "/assets/images/screenshots/app-screenshot-1.png",

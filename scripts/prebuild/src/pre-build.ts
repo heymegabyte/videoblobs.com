@@ -107,7 +107,7 @@ class Site {
     this.translationDir = dir + '/src/assets/i18n';
     this.viewsDir = dir + '/views';
     this.tmpDir = dir + '/tmp';
-    tinify.key = this.config.tinifyKey;
+    tinify.key = process.env.TINIFY_API_KEY || this.config.tinifyKey;
   }
 
   public async initialize() {

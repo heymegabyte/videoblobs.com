@@ -110,9 +110,9 @@
         "APP_NAME": "Video Honk"
       },
       "twitter-connect-plugin": {
-        "FABRIC_KEY": "***REDACTED-SECRET***",
-        "TWITTER_KEY": "***REDACTED-SECRET***",
-        "TWITTER_SECRET": "***REDACTED-SECRET***"
+        "FABRIC_KEY": "",
+        "TWITTER_KEY": "",
+        "TWITTER_SECRET": ""
       },
       "cordova-plugin-googleplus": {
         "REVERSED_CLIENT_ID": "com.googleusercontent.apps.406916999690-vda0e3apphuai54gc8kt4eqdsp6rs25r",

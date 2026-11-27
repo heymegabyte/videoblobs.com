@@ -1,12 +1,12 @@
 import * as admin from 'firebase-admin';
 
 const api = 'https://videoblobs.com/api';
-const iftttKey = '***REDACTED-SECRET***';
+const iftttKey = process.env.IFTTT_KEY || '';
 const iftttMaker = 'https://maker.ifttt.com/trigger/';
 
 export const AppConfig = {
     algolia: {
-        apiKey: '***REDACTED-SECRET***',
+        apiKey: process.env.ALGOLIA_API_KEY || '',
         id: 'JVGPCM20EN',
         index: 'videoblobs'
     },
@@ -16,16 +16,16 @@ export const AppConfig = {
     },
     appId: 'app.videoblobs.com',
     coconut: {
-        key: '***REDACTED-SECRET***',
+        key: process.env.COCONUT_API_KEY || '',
         webhook: api + '/coconut/webhook?videoId='
     },
     copyright: 'Megabyte LLC',
     digitalOcean: {
         space: {
             host: 'https://nyc3.digitaloceanspaces.com',
-            key: '***REDACTED-SECRET***',
+            key: process.env.DIGITALOCEAN_SPACES_ACCESS_KEY_ID || '',
             name: 'videoblobs',
-            secret: '***REDACTED-SECRET***'
+            secret: process.env.DIGITALOCEAN_SPACES_SECRET_ACCESS_KEY || ''
         }
     },
     email: 'help@videoblobs.com',
@@ -74,7 +74,7 @@ export const AppConfig = {
     },
     mailchimp: {
         listId: '2024e67058',
-        key: '***REDACTED-SECRET***',
+        key: process.env.MAILCHIMP_API_KEY || '',
     },
     meta: {
         description: 'Want to find the best new music before it\'s on the radio? Music Blobs is a new music \
@@ -94,7 +94,7 @@ export const AppConfig = {
     },
     pinterest: {
         en: {
-            key: 'Ak6I9_0TGDuF4Vn__KDu7iTfgmLxFbdGzNRUvVJF2WPNwSCtIwjiQDAAAfBIRgw4zfPAoKAAAAAA',
+            key: process.env.PINTEREST_API_KEY || '',
             shareTemplate: 'https://videoblobs.com/assets/html/pinterest-share.html'
         }
     },
@@ -132,18 +132,7 @@ export const AppConfig = {
     },
     url: 'https://videoblobs.com',
     youtube: {
-        key: '***REDACTED-SECRET***',
-        keys: [
-            '***REDACTED-SECRET***',
-            '***REDACTED-SECRET***',
-            '***REDACTED-SECRET***',
-            '***REDACTED-SECRET***',
-            '***REDACTED-SECRET***',
-            '***REDACTED-SECRET***',
-            '***REDACTED-SECRET***',
-            '***REDACTED-SECRET***',
-            '***REDACTED-SECRET***',
-            '***REDACTED-SECRET***'
-        ]
-    },
+    key: process.env.YOUTUBE_API_KEY || '',
+    keys: (process.env.YOUTUBE_API_KEYS || '').split(',').filter(Boolean)
+  },
 };
