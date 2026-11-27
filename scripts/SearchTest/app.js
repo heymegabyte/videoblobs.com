@@ -48,11 +48,11 @@ var tmpDir = './';
 //db.settings({ timestampsInSnapshots: true });
 //const storage = app.storage();
 var bucketProvider = new SolidBucket('wasabi', {
-    accessKeyId: '10KD4M8LZSLO4FV9VB0H',
-    secretAccessKey: '***REDACTED-SECRET***'
+    accessKeyId: process.env.WASABI_CLIENT_ID,
+    secretAccessKey: process.env.WASABI_CLIENT_SECRET
 });
 var youtube = new YouTube();
-youtube.setKey('***REDACTED-SECRET***');
+youtube.setKey(process.env.YOUTUBE_API_KEY);
 function search(searchTerm, resultCount, searchOptions) {
     return new Promise(function (resolve, reject) {
         youtube.search(searchTerm, resultCount, searchOptions, function (error, result) {

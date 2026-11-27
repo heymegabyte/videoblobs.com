@@ -4,18 +4,18 @@ import * as YouTubeDownload from '@microlink/youtube-dl';
 import * as rimraf from 'rimraf';
 import * as path from 'path';
 /*AWS.config.update({
-    accessKeyId: '6EXLLDTBKC7ZXPNTQKYM',
-    secretAccessKey: '***REDACTED-SECRET***'
+    accessKeyId: process.env.DIGITALOCEAN_SPACES_ACCESS_KEY_ID,
+    secretAccessKey: process.env.DIGITALOCEAN_SPACES_SECRET_ACCESS_KEY
 })*/
 const exec = require('child_process').exec;
 const spacesEndpoint = new AWS.Endpoint('nyc3.digitaloceanspaces.com');
 const s3 = new AWS.S3({
-    accessKeyId: '6EXLLDTBKC7ZXPNTQKYM',
+    accessKeyId: process.env.DIGITALOCEAN_SPACES_ACCESS_KEY_ID,
     endpoint: new AWS.Endpoint('nyc3.digitaloceanspaces.com'),
-    secretAccessKey: '***REDACTED-SECRET***'});
+    secretAccessKey: process.env.DIGITALOCEAN_SPACES_SECRET_ACCESS_KEY});
 /*const provider = new SolidBucket('digitalocean', {
-    accessKeyId: '***REDACTED-SECRET***',
-    secretAccessKey: '***REDACTED-SECRET***',
+    accessKeyId: process.env.DIGITALOCEAN_SPACES_ACCESS_KEY_ID,
+    secretAccessKey: process.env.DIGITALOCEAN_SPACES_SECRET_ACCESS_KEY,
     region: 'nyc3'
 });*/
 

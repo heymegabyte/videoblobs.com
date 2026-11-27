@@ -41,15 +41,15 @@ var YouTubeDownload = require("@microlink/youtube-dl");
 var rimraf = require("rimraf");
 var path = require("path");
 /*AWS.config.update({
-    accessKeyId: '6EXLLDTBKC7ZXPNTQKYM',
-    secretAccessKey: '***REDACTED-SECRET***'
+    accessKeyId: process.env.DIGITALOCEAN_SPACES_ACCESS_KEY_ID,
+    secretAccessKey: process.env.DIGITALOCEAN_SPACES_SECRET_ACCESS_KEY
 })*/
 var exec = require('child_process').exec;
 var spacesEndpoint = new AWS.Endpoint('nyc3.digitaloceanspaces.com');
 var s3 = new AWS.S3({
-    accessKeyId: '6EXLLDTBKC7ZXPNTQKYM',
+    accessKeyId: process.env.DIGITALOCEAN_SPACES_ACCESS_KEY_ID,
     endpoint: new AWS.Endpoint('nyc3.digitaloceanspaces.com'),
-    secretAccessKey: '***REDACTED-SECRET***'
+    secretAccessKey: process.env.DIGITALOCEAN_SPACES_SECRET_ACCESS_KEY
 });
 var audioFiles = [];
 var dashFiles = [];
