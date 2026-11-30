@@ -1,0 +1,87 @@
+{
+  "name": "videoblobs-brand-icons",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [
+    {
+      "pattern": "videoblobs.com/assets/icons/android-chrome-1024x1024.png",
+      "zone_name": "videoblobs.com"
+    },
+    {
+      "pattern": "videoblobs.com/assets/icons/android-chrome-128x128.png",
+      "zone_name": "videoblobs.com"
+    },
+    {
+      "pattern": "videoblobs.com/assets/icons/android-chrome-144x144.png",
+      "zone_name": "videoblobs.com"
+    },
+    {
+      "pattern": "videoblobs.com/assets/icons/android-chrome-192x192.png",
+      "zone_name": "videoblobs.com"
+    },
+    {
+      "pattern": "videoblobs.com/assets/icons/android-chrome-256x256.png",
+      "zone_name": "videoblobs.com"
+    },
+    {
+      "pattern": "videoblobs.com/assets/icons/android-chrome-384x384.png",
+      "zone_name": "videoblobs.com"
+    },
+    {
+      "pattern": "videoblobs.com/assets/icons/android-chrome-48x48.png",
+      "zone_name": "videoblobs.com"
+    },
+    {
+      "pattern": "videoblobs.com/assets/icons/android-chrome-512x512.png",
+      "zone_name": "videoblobs.com"
+    },
+    {
+      "pattern": "videoblobs.com/assets/icons/android-chrome-72x72.png",
+      "zone_name": "videoblobs.com"
+    },
+    {
+      "pattern": "videoblobs.com/assets/icons/android-chrome-96x96.png",
+      "zone_name": "videoblobs.com"
+    },
+    {
+      "pattern": "videoblobs.com/assets/icons/apple-touch-icon.png",
+      "zone_name": "videoblobs.com"
+    },
+    {
+      "pattern": "videoblobs.com/assets/icons/favicon-16x16.png",
+      "zone_name": "videoblobs.com"
+    },
+    {
+      "pattern": "videoblobs.com/assets/icons/favicon-194x194.png",
+      "zone_name": "videoblobs.com"
+    },
+    {
+      "pattern": "videoblobs.com/assets/icons/favicon-32x32.png",
+      "zone_name": "videoblobs.com"
+    },
+    {
+      "pattern": "videoblobs.com/assets/icons/favicon-48x48.png",
+      "zone_name": "videoblobs.com"
+    },
+    {
+      "pattern": "videoblobs.com/assets/icons/favicon.ico",
+      "zone_name": "videoblobs.com"
+    },
+    {
+      "pattern": "videoblobs.com/assets/icons/safari-pinned-tab.svg",
+      "zone_name": "videoblobs.com"
+    },
+    {
+      "pattern": "videoblobs.com/assets/images/logos/icon-color.svg",
+      "zone_name": "videoblobs.com"
+    },
+    {
+      "pattern": "videoblobs.com/favicon.ico",
+      "zone_name": "videoblobs.com"
+    }
+  ]
+}
