@@ -38,3 +38,15 @@ custom domain to start a new setup flow without approval.
 
 Firebase custom-domain procedure:
 https://firebase.google.com/docs/hosting/custom-domain
+
+The existing-domain editor exposes DNS records and Verify. It does not
+expose an in-place Advanced Setup selector. The apex already publishes
+the matching Firebase ownership TXT record. The Firebase Hosting API
+documents certificate preferences and DNS challenges for existing
+domains. The local Google CLI requires reauthentication to read that
+resource, so challenge availability remains unverified. The secondary
+vblobs Hosting site returns HTTP 400 on its default homepage and provides
+no viable fallback. The default video-blobs site returns 404 for its
+documented RSS and sitemap index. The published cutover probe checks
+those feeds, the icon and homepage, and strict direct apex TLS without
+following redirects or printing response content.
