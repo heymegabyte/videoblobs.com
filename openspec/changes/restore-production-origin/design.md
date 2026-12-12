@@ -50,3 +50,8 @@ no viable fallback. The default video-blobs site returns 404 for its
 documented RSS and sitemap index. The published cutover probe checks
 those feeds, the icon and homepage, and strict direct apex TLS without
 following redirects or printing response content.
+
+The public blog and icon routes have separate Worker coverage. Check their
+continued availability alongside the origin repair. The public www root
+and direct Firebase www listener both redirect to the apex. Assert the
+exact destination without following it, then verify the apex independently.
