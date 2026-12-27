@@ -16,7 +16,8 @@
     "lint": "ng lint",
     "e2e": "ng e2e",
     "ionic:serve:before": "tsc -p ./scripts/prebuild/tsconfig.json && node ./scripts/prebuild/build/pre-build.js",
-    "ionic:build:before": "tsc -p ./scripts/prebuild/tsconfig.json && node ./scripts/prebuild/build/pre-build.js"
+    "ionic:build:before": "tsc -p ./scripts/prebuild/tsconfig.json && node ./scripts/prebuild/build/pre-build.js",
+    "verify:theme-tools": "node --experimental-strip-types src/theme-tools-thin-shell.ts --verify"
   },
   "importSort": {
     ".ts": {
@@ -136,5 +137,11 @@
     "typescript": "~3.6.4",
     "webpack-bundle-analyzer": "^3.5.1",
     "webpack-cli": "^3.3.9"
+  },
+  "themeTools": {
+    "schemaVersion": 2,
+    "consumerMode": "thin-shell",
+    "canonicalPackages": 28,
+    "voiceProvider": "voicekit-17k-grant"
   }
 }
