@@ -40,3 +40,6 @@ $RECYCLE.BIN/
 Thumbs.db
 UserInterfaceState.xcuserstate
 serviceAccountKey.json
+
+# Serena MCP tool-local project state
+.serena/
