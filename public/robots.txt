@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /webhook/
+Disallow: /mcp/
+
+Sitemap: https://videoblobs.com/sitemap.xml
+# GEO / LLM Discovery: https://videoblobs.com/llms.txt
