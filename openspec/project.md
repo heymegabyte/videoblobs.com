@@ -17,3 +17,7 @@
 - **TypeScript Strict**: Zero `any`, Zod validation on all external inputs, RFC 9457 `application/problem+json` error responses with W3C `traceparent`.
 - **UI & Accessibility**: 6 Playwright breakpoints (`320px`, `375px`, `768px`, `1024px`, `1280px`, `1536px`), dark-first `#060610` palette, APCA contrast `Lc >= 60`, `CLS = 0`, `INP <= 200ms`.
 - **Telemetry**: Langfuse `2500ms` fail-open timeout (`AbortSignal.timeout(2500)`), GTM Consent Mode v2 default-deny (`gcs=G100`), and zero leaked credentials/PII.
+
+## Return from a saved video to the same list
+
+The [acceptance plan](changes/check-the-return-from-a-video/proposal.md) covers opening a video from a list and returning from the saved video address. The existing [origin repair](changes/restore-production-origin/proposal.md) owns transport and recovery. This check cannot authorize an origin change, weaken TLS, publish content or change a viewer account.
